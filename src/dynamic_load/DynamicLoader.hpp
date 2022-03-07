@@ -5,30 +5,32 @@
 ** Dynamic_loader
 */
 
-#ifndef DYNAMICLOADER_HPP_
-#define DYNAMICLOADER_HPP_
+#pragma once
 
 #include <iostream>
 #include <dlfcn.h>
 #include <string>
 
+#include "Arcade.hpp"
 
-class DynamicLoader {
+class Arcade::DynamicLoader {
     public:
         DynamicLoader(std::string const &file, int flags) :
             handle(dlopen(file.c_str(), flags)) {
-                std::cout << "Do dlopen" << std::endl;
+                std::cout << "Opening library" << std::endl;
             }
+
         ~DynamicLoader(){
-            std::cout << "Do dlclose" << std::endl;
+            std::cout << "Closing library" << std::endl;
             dlclose(handle);
         }
-        void *load_sym(std::string const &sym) {
-            return dlsym(handle, sym.c_str());
+
+    template<typename Type>
+        <Type> load_sym(std::string const &sym) {
+            return reinterpret_cast<Type>dlsym(handle, sym.c_str());
         }
 
     private:
         void *handle;
 };
 
-#endif /* !DYNAMIC_LOADER_HPP_ */
