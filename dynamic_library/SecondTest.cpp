@@ -1,0 +1,14 @@
+/*
+** EPITECH PROJECT, 2022
+** Project
+** File description:
+** Testing the creation of a dynamic library
+*/
+
+#include <iostream>
+
+extern "C" {
+void hello_world(std::string const &str) {
+    std::cout << "String is: " << str << std::endl;
+}
+}

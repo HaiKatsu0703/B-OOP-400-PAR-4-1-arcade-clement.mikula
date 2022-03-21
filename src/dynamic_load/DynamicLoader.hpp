@@ -1,6 +1,6 @@
 /*
 ** EPITECH PROJECT, 2022
-** B-OOP-400-PAR-4-1-arcade-clement.mikula
+** Arcade
 ** File description:
 ** Dynamic_loader
 */
@@ -12,12 +12,15 @@
 #include <string>
 
 #include "Arcade.hpp"
+#include "DynamicError.hpp"
 
-class Arcade::DynamicLoader {
+class arc::DynamicLoader {
     public:
         DynamicLoader(std::string const &file, int flags) :
             handle(dlopen(file.c_str(), flags)) {
                 std::cout << "Opening library" << std::endl;
+                if (handle == NULL)
+                    throw arc::DynamicError(dlerror());
             }
 
         ~DynamicLoader(){
@@ -25,10 +28,9 @@ class Arcade::DynamicLoader {
             dlclose(handle);
         }
 
-    template<typename Type>
-        <Type> load_sym(std::string const &sym) {
-            return reinterpret_cast<Type>dlsym(handle, sym.c_str());
-        }
+    template<typename TargetType>
+    TargetType load_sym(std::string const &sym)
+    { return reinterpret_cast<TargetType>(dlsym(handle, sym.c_str())); }
 
     private:
         void *handle;
