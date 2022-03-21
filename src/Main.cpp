@@ -22,12 +22,16 @@ int main(int ac, char **av)
         errorHandling(ac);
     } catch (const arc::CommandLineError &error) {
         std::cerr << error.what() << std::endl;
-        return(84);
+        return 84;
     }
 
     arc::Window win;
-    arc::DynamicLoader dl(av[1], RTLD_LAZY | RTLD_LOCAL);
-
+    try {
+        arc::DynamicLoader dl(av[1], RTLD_LAZY | RTLD_LOCAL);
+    } catch (const arc::DynamicError &e) {
+        std::cerr << e.what() << std::endl;
+        return 84;
+    }
     win.setWindow();
     win.windowsIsOpen();
     return 0;

@@ -7,8 +7,7 @@ set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ../)
 
 
 add_subdirectory(
-        dynamic_library
-        graphics/SFML
+        src/graphics/SFML
 )
 
 add_executable(
@@ -22,12 +21,15 @@ add_executable(
             include/Player.hpp
             include/Window.hpp
 
+            src/Main.cpp
+
             src/game/Bot.cpp
             src/game/Game.cpp
-            src/Main.cpp
             src/game/Player.cpp
-            src/graphics/Window.cpp
 
+            src/graphics/Window.cpp
+            src/graphics/SFML/SFMLWindow.hpp
+            src/graphics/SFML/SFMLWindow.cpp
 
             src/dynamic_load/DynamicError.hpp
             src/dynamic_load/DynamicLoader.hpp

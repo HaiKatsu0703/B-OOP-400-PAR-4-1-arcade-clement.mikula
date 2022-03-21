@@ -6,11 +6,14 @@
 */
 
 #include <iostream>
-#include "Arcade.hpp"
+#include "../../../include/Arcade.hpp"
+
 class arc::SFML::Window {
-    extern "C" HelloWorld {
-        void hello_world(std::string const &str) {
-            std::cout << "Hello" << str << std::endl;
-        }
-    }
+
 };
+
+extern "C" {
+    void hello_world(std::string const &str) {
+    std::cout << "Hello" << str << std::endl;
+    }
+}
