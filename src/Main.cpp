@@ -7,19 +7,16 @@
 
 #include <iostream>
 #include "Arcade.hpp"
-#include "dynamic_load/DynamicLoader.hpp"
+#include "DynamicLoader.hpp"
+#include "Window.hpp"
 
-int main(void)
+int main(int ac, char **av)
 {
-    void (*fun)(std::string const &);
-    std::string path = "";
-    do {
-        std::getline(std::cin, path);
-        arc::DynamicLoader dl(path, RTLD_LAZY | RTLD_LOCAL);
+    Window win;
 
-        fun = dl.load_sym < void(*)
-        (std::string const &) > ("hello_world");
-        fun("World");
-    } while (path != "stop");
+    if (ac == 1) {
+        win.setWindow();
+        win.windowsIsOpen();
+    }
     return 0;
 }

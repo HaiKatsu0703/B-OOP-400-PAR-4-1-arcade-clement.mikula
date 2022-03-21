@@ -12,8 +12,18 @@ add_subdirectory(
 
 add_executable(
         arcade
+        src/game/Bot.cpp
+        src/game/Game.cpp
             src/Main.cpp
+        src/game/Player.cpp
+        src/graphics/Window.cpp
+
             include/Arcade.hpp
+            include/Bot.hpp
+            include/Game.hpp
+            include/Player.hpp
+            include/Window.hpp
+
             src/dynamic_load/DynamicError.hpp
             src/dynamic_load/DynamicLoader.hpp
 )
@@ -28,6 +38,9 @@ target_compile_options(
 target_link_libraries(
         arcade PRIVATE
             dl
+            sfml-graphics
+            sfml-window
+            sfml-system
 )
 
 target_include_directories(

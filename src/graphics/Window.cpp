@@ -1,0 +1,41 @@
+/*
+** EPITECH PROJECT, 2021
+** main function
+** File description:
+** my rpg
+*/
+
+#include "Window.hpp"
+
+void Window::setWindow()
+{
+    sf::VideoMode video;
+
+    video.width = 800;
+    video.height = 600;
+    video.bitsPerPixel = 32;
+    this->_window.create(video, "Arcade");
+}
+
+void Window::checkEvents()
+{
+    sf::Event event;
+
+    while (this->_window.pollEvent(event))
+        if (event.type == sf::Event::Closed)
+            this->_window.close();
+        //else if (sf::Keyboard::isKeyPressed(sf::Keyboard::Up)) TEST IF CONDITION OF ENDGAME WORKING
+        //    this->_game._player.set_points(50);
+        else if (this->_game.getStatus() != 0)
+            this->_window.close();
+}
+
+void Window::windowsIsOpen()
+{
+    while (this->_window.isOpen()) {
+        this->checkEvents();
+        this->_game.checkGameState();
+        this->_window.clear();
+        this->_window.display();
+    }
+}
