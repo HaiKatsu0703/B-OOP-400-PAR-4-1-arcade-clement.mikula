@@ -1,6 +1,6 @@
 /*
 ** EPITECH PROJECT, 2022
-** delivery [WSL: Ubuntu]
+** Arcade
 ** File description:
 ** Window
 */
@@ -11,10 +11,11 @@
 #include <SFML/Graphics.hpp>
 #include <SFML/System.hpp>
 
+#include "Arcade.hpp"
 #include "Game.hpp"
 #include "Player.hpp"
 
-class Window
+class arc::Window
 {
     public:
         Window() {};

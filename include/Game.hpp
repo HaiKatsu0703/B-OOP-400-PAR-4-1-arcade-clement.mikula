@@ -8,9 +8,10 @@
 #pragma once
 
 #include <iostream>
+#include "Arcade.hpp"
 #include "Player.hpp"
 
-class Game
+class arc::Game
 {
     public:
         Game();
