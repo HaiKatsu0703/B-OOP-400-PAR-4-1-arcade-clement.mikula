@@ -11,9 +11,18 @@
 #include <stdexcept>
 #include <string>
 
-class arc::DynamicError : public std::exception
+/**
+ * @class acd::DynamicError
+ *
+ * @brief Handling errors related to the use of a shared library.
+ */
+class acd::DynamicError : public std::exception
 {
     public:
+
+        /**
+        * @param message to display when an error occurs
+        */
         DynamicError(std::string const &message): _message(message) {}
 
         const char *what() const noexcept

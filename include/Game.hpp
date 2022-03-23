@@ -11,7 +11,7 @@
 #include "Arcade.hpp"
 #include "Player.hpp"
 
-class arc::Game
+class acd::Game
 {
     public:
         Game();

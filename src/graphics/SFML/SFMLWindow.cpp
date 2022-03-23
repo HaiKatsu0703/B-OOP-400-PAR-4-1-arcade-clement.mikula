@@ -6,9 +6,9 @@
 */
 
 #include <iostream>
-#include "../../../include/Arcade.hpp"
+#include "Arcade.hpp"
 
-class arc::SFML::Window {
+class acd::SFML::Window {
 
 };
 

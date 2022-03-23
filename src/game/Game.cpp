@@ -7,12 +7,12 @@
 
 #include "Game.hpp"
 
-arc::Game::Game() : _status(0)
+acd::Game::Game() : _status(0)
 {
     std::cout << "The game has started." << std::endl;
 }
 
-arc::Game::~Game()
+acd::Game::~Game()
 {
     if (_status == 1)
         std::cout << "You don't have any life remaining :c" << std::endl;
@@ -20,7 +20,7 @@ arc::Game::~Game()
         std::cout << "You got the maximum score! :D" << std::endl;
 }
 
-void arc::Game::checkGameState()
+void acd::Game::checkGameState()
 {
     if (this->_player.getLife() == 0) {
         this->setStatus(1);
@@ -31,12 +31,12 @@ void arc::Game::checkGameState()
     }
 }
 
-int arc::Game::getStatus()
+int acd::Game::getStatus()
 {
     return this->_status;
 }
 
-void arc::Game::setStatus(int status)
+void acd::Game::setStatus(int status)
 {
     this->_status = status;
 }

@@ -8,10 +8,11 @@
 #include "CommandLineError.hpp"
 #include "DynamicLoader.hpp"
 #include "Window.hpp"
+
 void errorHandling(int ac)
 {
     if (ac != 2) {
-        throw arc::CommandLineError("Wrong number of arguments");
+        throw acd::CommandLineError("Wrong number of arguments");
     }
 
 }
@@ -20,15 +21,15 @@ int main(int ac, char **av)
 {
     try {
         errorHandling(ac);
-    } catch (const arc::CommandLineError &error) {
+    } catch (const acd::CommandLineError &error) {
         std::cerr << error.what() << std::endl;
         return 84;
     }
 
-    arc::Window win;
+    acd::Window win;
     try {
-        arc::DynamicLoader dl(av[1], RTLD_LAZY | RTLD_LOCAL);
-    } catch (const arc::DynamicError &e) {
+        acd::DynamicLoader dl(av[1], RTLD_LAZY | RTLD_LOCAL);
+    } catch (const acd::DynamicError &e) {
         std::cerr << e.what() << std::endl;
         return 84;
     }
