@@ -10,7 +10,7 @@
 #include <string>
 #include "Arcade.hpp"
 
-class arc::IDisplayModule {
+class acd::IDisplayModule {
     public:
         virtual ~IDisplayModule() = default;
         virtual void init() = 0;

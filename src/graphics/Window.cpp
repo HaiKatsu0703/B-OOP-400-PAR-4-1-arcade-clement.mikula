@@ -7,7 +7,7 @@
 
 #include "Window.hpp"
 
-void arc::Window::setWindow()
+void acd::Window::setWindow()
 {
     sf::VideoMode video;
 
@@ -17,7 +17,7 @@ void arc::Window::setWindow()
     this->_window.create(video, "Arcade");
 }
 
-void arc::Window::checkEvents()
+void acd::Window::checkEvents()
 {
     sf::Event event;
 
@@ -30,10 +30,10 @@ void arc::Window::checkEvents()
             this->_window.close();
 }
 
-void arc::Window::windowsIsOpen()
+void acd::Window::windowsIsOpen()
 {
     this->_game.init_player();
-    
+
     while (this->_window.isOpen()) {
         this->checkEvents();
         this->_game.checkGameState();

@@ -14,6 +14,11 @@
 #include "Arcade.hpp"
 #include "DynamicError.hpp"
 
+/**
+ * @class arc::DynamicLoader
+ *
+ * @brief This class loads shared libraries dynamically.
+ */
 class arc::DynamicLoader {
     public:
         DynamicLoader(std::string const &file, int flags) :

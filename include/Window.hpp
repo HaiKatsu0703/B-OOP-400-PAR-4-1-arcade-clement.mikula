@@ -15,7 +15,7 @@
 #include "Game.hpp"
 #include "Player.hpp"
 
-class arc::Window
+class acd::Window
 {
     public:
         Window() {};
