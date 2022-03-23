@@ -10,14 +10,13 @@
 #include <SFML/Window.hpp>
 #include <SFML/Graphics.hpp>
 #include <SFML/System.hpp>
-
+#include <vector>
 #include <iostream>
+
 #include "Arcade.hpp"
 #include "Player.hpp"
 
-#include <vector>
-
-class arc::Game
+class acd::Game
 {
     public:
         Game();
@@ -38,7 +37,7 @@ class arc::Game
 
     private:
         Player _player;
-        int _status;
         std::string _map;
+        int _status;
         int _coins;
 };

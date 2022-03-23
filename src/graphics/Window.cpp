@@ -7,7 +7,7 @@
 
 #include "Window.hpp"
 
-void arc::Window::setWindow()
+void acd::Window::setWindow()
 {
     sf::VideoMode video;
 
@@ -17,7 +17,7 @@ void arc::Window::setWindow()
     this->_window.create(video, "Arcade");
 }
 
-void arc::Window::checkEvents()
+void acd::Window::checkEvents()
 {
     sf::Event event;
     sf::Vector2f pos;
@@ -51,10 +51,9 @@ void arc::Window::checkEvents()
             this->_window.close();
 }
 
-void arc::Window::windowsIsOpen()
-{    
-    //this->_game.init_player();
-
+void acd::Window::windowsIsOpen()
+{
+    this->_game.init_player();
     sf::Texture texture;                                                        //
     sf::Sprite sprite;                                                          //
     sf::Clock clock;                                                            //
@@ -63,7 +62,7 @@ void arc::Window::windowsIsOpen()
 
     texture.loadFromFile("../assets/PacMan.png");                               //
     sprite.setTexture(texture);                                                 //
-    sprite.scale(sf::Vector2f(4, 4));   
+    sprite.scale(sf::Vector2f(4, 4));
 
 
     while (this->_window.isOpen()) {

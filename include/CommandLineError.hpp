@@ -11,9 +11,18 @@
 #include <stdexcept>
 #include <string>
 
-class arc::CommandLineError : public std::exception
+/**
+ * @class acd::CommandLineError
+ *
+ * @brief Parse command line and detect errors before running the main program.
+ */
+class acd::CommandLineError : public std::exception
 {
 public:
+
+    /**
+     * @param message to display when an error occurs
+     */
     CommandLineError(std::string const &message): _message(message) {}
 
     const char *what() const noexcept

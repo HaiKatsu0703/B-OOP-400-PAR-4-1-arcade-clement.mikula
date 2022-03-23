@@ -12,9 +12,7 @@ add_subdirectory(
 
 add_executable(
         arcade
-
             include/Arcade.hpp
-            include/Bot.hpp
             include/CommandLineError.hpp
             include/Game.hpp
             include/IDisplayModule.hpp
@@ -54,4 +52,7 @@ target_include_directories(
         arcade PRIVATE
             include
             src/dynamic_load
+            src/game
+            src/graphics
+            src/graphics/interfaces
 )

@@ -7,10 +7,15 @@
 
 #pragma once
 
-namespace arc {
+/**
+ * @mainpage Arcade
+ * @brief Arcade is a gaming platform: a program that lets the user choose
+ * a game to play and keeps a register of player scores.
+ *
+*/
+namespace acd {
 
     class CommandLineError;
-        //Parse command line and detect errors before running program
 
     class DynamicLoader;
     class DynamicError;
@@ -26,4 +31,4 @@ namespace arc {
     namespace NCurses {}
     class Window;
 
-}
+} //namespace acd
