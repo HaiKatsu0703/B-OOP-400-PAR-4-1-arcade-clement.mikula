@@ -20,6 +20,7 @@
 namespace acd {
 
     class CommandLineError;
+    class GraphicsError;
 
     class DynamicLoader;
     class DynamicError;
@@ -27,12 +28,28 @@ namespace acd {
     class Bot;
     class Game;
 
-    class IDisplayModule;
+    class IGraphicsModule;
+    class IWindow;
+
     namespace SFML{
         class Window;
     }
-    namespace SDL2 {}
-    namespace NCurses {}
-    class Window;
+    namespace SDL2 {
+        class SDL2Module;
+        class Window;
+    }
+    namespace NCurses {
+        class Window;
+    }
+
+
+    /**
+     * @enum This enum serves as a symbol to help the Core program to know
+     * if it's dealing with a Game Library or a Graphic Library.
+     */
+    enum LibType {
+        GRAPHIC_LIB,
+        GAME_LIB
+    };
 
 } //namespace acd

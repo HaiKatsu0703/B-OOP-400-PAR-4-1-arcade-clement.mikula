@@ -14,9 +14,9 @@ add_subdirectory(
 add_executable(
         arcade
             include/Arcade.hpp
-            include/CommandLineError.hpp
+        error_handling/CommandLineError.hpp
             include/Game.hpp
-            include/IDisplayModule.hpp
+        src/graphics/interfaces/IGraphicsModule.hpp
             include/Player.hpp
             include/Window.hpp
 
@@ -30,7 +30,7 @@ add_executable(
             src/graphics/SFML/SFMLWindow.hpp
             src/graphics/SFML/SFMLWindow.cpp
 
-            src/dynamic_load/DynamicError.hpp
+        error_handling/DynamicError.hpp
             src/dynamic_load/DynamicLoader.hpp
 )
 
@@ -44,13 +44,11 @@ target_compile_options(
 target_link_libraries(
         arcade PRIVATE
             dl
-            sfml-graphics
-            sfml-window
-            sfml-system
 )
 
 target_include_directories(
         arcade PRIVATE
+            error_handling
             include
             src/core
             src/dynamic_load
