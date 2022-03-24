@@ -23,7 +23,7 @@ namespace acd
     class IWindow
     {
         public:
-            virtual ~IWindow(void) = default;
+            virtual ~IWindow(void) = 0;
 
             /**
              * @brief Get the Resolution of the derived object class from the IWindow interface

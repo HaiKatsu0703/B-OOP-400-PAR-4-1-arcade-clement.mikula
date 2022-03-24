@@ -15,17 +15,17 @@
 #include "DynamicError.hpp"
 
 /**
- * @class arc::DynamicLoader
+ * @class acd::DynamicLoader
  *
  * @brief This class loads shared libraries dynamically.
  */
-class arc::DynamicLoader {
+class acd::DynamicLoader {
     public:
         DynamicLoader(std::string const &file, int flags) :
             handle(dlopen(file.c_str(), flags)) {
                 std::cout << "Opening library" << std::endl;
                 if (handle == NULL)
-                    throw arc::DynamicError(dlerror());
+                    throw acd::DynamicError(dlerror());
             }
 
         ~DynamicLoader(){
