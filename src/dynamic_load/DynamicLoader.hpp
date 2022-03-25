@@ -21,21 +21,25 @@
  */
 class acd::DynamicLoader {
     public:
-        DynamicLoader(std::string const &file, int flags) :
-            handle(dlopen(file.c_str(), flags)) {
-                std::cout << "Opening library" << std::endl;
-                if (handle == NULL)
-                    throw acd::DynamicError(dlerror());
-            }
+    /**
+     *
+     * @param file shared object containing the symbols of a module
+     * @param flags
+     */
+        DynamicLoader(std::string const &file, int flags);
 
-        ~DynamicLoader(){
-            std::cout << "Closing library" << std::endl;
-            dlclose(handle);
-        }
-
+        /**
+         * @brief frees memory associated with the dynamic loader
+         */
+        ~DynamicLoader();
+    /**
+     *
+     * @tparam TargetType in the form of (*)(target function arguments)
+     * @param sym name of the symbol to load
+     * @return TargetType
+     */
     template<typename TargetType>
-    TargetType load_sym(std::string const &sym)
-    { return reinterpret_cast<TargetType>(dlsym(handle, sym.c_str())); }
+    TargetType load_sym(std::string const &sym);
 
     private:
         void *handle;
