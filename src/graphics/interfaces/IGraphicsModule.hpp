@@ -13,8 +13,23 @@
 class acd::IGraphicsModule {
     public:
         virtual ~IGraphicsModule() = default;
+        /**
+         * @brief Loads prerequisites for a graphic module
+         */
         virtual void init() = 0;
+
+        /**
+         * @brief Unloads a graphic module from the memory
+         */
         virtual void stop() = 0;
 
-        //virtual const std::string &getName() const = 0;
+        /**
+         * @brief Tells the core this module is a Graphics Module
+         * @return acd::LibType GRAPHIC_LIB
+         */
+        virtual LibType getLibType() const
+            { return _type;}
+
+private:
+    LibType _type = GRAPHIC_LIB;
 };
