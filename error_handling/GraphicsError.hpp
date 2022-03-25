@@ -1,0 +1,33 @@
+/*
+** EPITECH PROJECT, 2022
+** Arcade
+** File description:
+** Errors linked to graphics modules
+*/
+
+#pragma once
+
+#include "Arcade.hpp"
+#include <stdexcept>
+#include <string>
+
+/**
+ * @class acd::GraphicsError
+ *
+ * @brief Detect errors related to the use of a graphic module.
+ */
+class acd::GraphicsError : public std::exception
+{
+public:
+
+    /**
+     * @param message to display when an error occurs
+     */
+    GraphicsError(std::string const &message): _message(message) {}
+
+    const char *what() const noexcept
+    { return _message.c_str(); }
+
+private:
+    std::string _message;
+};
