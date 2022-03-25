@@ -11,5 +11,6 @@ cmake_install.cmake
 pacman
 src/*.o
 EDIT.txt
+QUESTIONS.txt
 config
 *.tar
