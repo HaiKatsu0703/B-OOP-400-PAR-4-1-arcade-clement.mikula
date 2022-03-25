@@ -26,14 +26,12 @@ int main(int ac, char **av)
         return ERROR;
     }
 
-    acd::Window win;
+    acd::IWindow *win;
     try {
         acd::DynamicLoader dl(av[1], RTLD_LAZY | RTLD_LOCAL);
     } catch (const acd::DynamicError &e) {
         std::cerr << e.what() << std::endl;
         return ERROR;
     }
-    win.setWindow();
-    win.windowsIsOpen();
     return 0;
 }
