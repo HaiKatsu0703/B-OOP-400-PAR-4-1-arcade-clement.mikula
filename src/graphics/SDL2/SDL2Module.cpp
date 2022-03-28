@@ -9,20 +9,22 @@
 #include "SDL2Module.hpp"
 #include "GraphicsError.hpp"
 
-void acd::SDL_2::SDL2Module::init()
+acd::SDL_2::SDL2Module::SDL2Module()
 {
     if (SDL_Init(SDL_INIT_EVERYTHING) < 0) {
         throw GraphicsError(SDL_GetError());
     }
 }
 
-void acd::SDL_2::SDL2Module::stop()
+acd::SDL_2::SDL2Module::~SDL2Module()
 {
     SDL_Quit();
 }
 
-extern "C" void init_module() {
+extern "C" acd::IGraphicsModule *init_module() {
+    return new acd::SDL_2::SDL2Module;
 }
 
-extern "C" void stop_module() {
+extern "C" void stop_module(acd::SDL_2::SDL2Module *module) {
+    delete module;
 }

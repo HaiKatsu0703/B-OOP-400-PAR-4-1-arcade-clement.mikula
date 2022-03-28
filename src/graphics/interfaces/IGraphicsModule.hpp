@@ -9,6 +9,7 @@
 
 #include <string>
 #include "Arcade.hpp"
+#include "IWindow.hpp"
 
 /**
  * @class acd::IGraphicsModule
@@ -38,14 +39,11 @@ class acd::IGraphicsModule {
         virtual LibType getLibType() const
             { return _type;}
 
-private:
-    LibType _type = GRAPHIC_LIB;
+    private:
+        LibType _type = GRAPHIC_LIB;
+        IWindow *_window;
 };
 
-typedef acd::IGraphicsModule *create_module_t();
+typedef acd::IGraphicsModule *init_module_t();
 
-typedef void destroy_module_t(acd::IGraphicsModule *);
-
-typedef void init_module_t();
-
-typedef void stop_module_t();
+typedef void stop_module_t(acd::SDL_2::SDL2Module *module);

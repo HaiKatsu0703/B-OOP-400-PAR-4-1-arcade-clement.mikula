@@ -14,6 +14,7 @@
 class acd::SDL_2::SDL2Module : public acd::IGraphicsModule {
 public:
     SDL2Module();
+    ~SDL2Module();
 
     void init() override;
     void stop() override;
