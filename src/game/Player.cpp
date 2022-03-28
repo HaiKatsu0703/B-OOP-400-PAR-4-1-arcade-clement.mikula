@@ -35,3 +35,23 @@ void Player::movement()
 {
 
 }
+
+void Player::set_sprite(sf::Sprite sprite)
+{
+    this->_sprite = sprite;
+}
+
+void Player::set_texture(sf::Texture texture)
+{
+    this->_texture = texture;
+}
+
+sf::Sprite Player::get_sprite()
+{
+    return this->_sprite;
+}
+
+sf::Texture Player::get_texture()
+{
+    return this->_texture;
+}

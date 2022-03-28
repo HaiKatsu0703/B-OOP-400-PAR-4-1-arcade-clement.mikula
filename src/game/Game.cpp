@@ -40,3 +40,37 @@ void arc::Game::setStatus(int status)
 {
     this->_status = status;
 }
+
+void arc::Game::set_player_sprite(sf::Sprite sprite)
+{
+    this->_player.set_sprite(sprite);
+}
+
+void arc::Game::set_player_texture(sf::Texture texture)
+{
+    this->_player.set_texture(texture);
+}
+
+sf::Sprite arc::Game::get_player_sprite()
+{
+    return this->_player.get_sprite();
+}
+
+sf::Texture arc::Game::get_player_texture()
+{
+    return this->_player.get_texture();
+
+}
+
+void arc::Game::init_player()
+{
+    sf::Texture texture;
+    sf::Sprite sprite;
+
+    texture.loadFromFile("../assets/pacman.png", sf::IntRect(0, 0, 15, 15));
+    sprite.setTexture(texture);
+    sprite.scale(sf::Vector2f(4, 4));
+    sprite.setPosition(675, 345);
+    this->_player.set_texture(texture);
+    this->_player.set_sprite(sprite);
+}
