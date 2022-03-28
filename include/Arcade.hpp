@@ -25,16 +25,21 @@ namespace acd {
     class DynamicLoader;
     class DynamicError;
 
-    class Bot;
-    class Game;
+    class Core;
 
     class IGraphicsModule;
     class IWindow;
+    class IShape;
 
-    namespace SFML{
+    template <typename T>
+    class IRect;
+
+    class IGameModule;
+
+    namespace SFML_{
         class Window;
     }
-    namespace SDL2 {
+    namespace SDL_2 {
         class SDL2Module;
         class Window;
     }
@@ -44,12 +49,45 @@ namespace acd {
 
 
     /**
-     * @enum This enum serves as a symbol to help the Core program to know
+     * @brief This enum serves as a symbol to help the Core program to know
      * if it's dealing with a Game Library or a Graphic Library.
      */
     enum LibType {
         GRAPHIC_LIB,
         GAME_LIB
+    };
+
+    /**
+         * @brief All the possibles libraries for the arcade project
+         */
+    enum GraphicsLib
+    {
+        UNDEFINED = -1,
+        NCURSES = 0,
+        SDL2,
+        NDK_PLUS_PLUS,
+        AA_LIB,
+        LIBCACA,
+        ALLEGRO5,
+        XLIB,
+        GTK_PLUS,
+        SFML,
+        IRRLICHT,
+        OPENGL,
+        VULKAN,
+        QT5
+    };
+
+    /**
+     * @brief Games given by the arcade project
+     */
+    enum GameLib
+    {
+        NIBBLER = 0,
+        PACMAN,
+        QIX,
+        CENTIPEDE,
+        SOLARFOX
     };
 
 } //namespace acd

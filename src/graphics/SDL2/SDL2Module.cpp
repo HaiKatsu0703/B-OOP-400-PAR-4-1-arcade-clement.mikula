@@ -9,14 +9,20 @@
 #include "SDL2Module.hpp"
 #include "GraphicsError.hpp"
 
-void acd::SDL2::SDL2Module::init()
+void acd::SDL_2::SDL2Module::init()
 {
-    if (SDL_Init(SDL_INIT_VIDEO) < 0) {
+    if (SDL_Init(SDL_INIT_EVERYTHING) < 0) {
         throw GraphicsError(SDL_GetError());
     }
 }
 
-void acd::SDL2::SDL2Module::stop()
+void acd::SDL_2::SDL2Module::stop()
 {
     SDL_Quit();
+}
+
+extern "C" void init_module() {
+}
+
+extern "C" void stop_module() {
 }

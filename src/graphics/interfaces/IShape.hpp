@@ -7,18 +7,18 @@
 
 #pragma once
 
-namespace acd
+#include "Arcade.hpp"
+
+/**
+ * @class acd::IShape
+ *
+ * @brief Utility class for manipulating shapes
+ *
+ * @ingroup Graphic
+ */
+class acd::IShape
 {
-    /**
-     * @class acd::IShape
-     *
-     * @brief Utility class for manipulating shapes
-     *
-     * @ingroup Graphic
-     */
-    class IShape
-    {
-        public:
-            virtual ~IShape() = default;
-    };
-} // namespace acd
+    public:
+        virtual ~IShape() = default;
+};
+
