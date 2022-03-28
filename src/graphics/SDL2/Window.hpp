@@ -8,12 +8,17 @@
 #pragma once
 
 #include <string>
+#include <SDL2/SDL.h>
 #include "Arcade.hpp"
 #include "IWindow.hpp"
 #include "Vector2.hpp"
 
-class acd::SDL2::Window : public acd::IWindow {
+
+class acd::SDL_2::Window : public acd::IWindow {
 public:
+    Window(Vector2i resolution, const std::string &title);
+    ~Window();
+
     acd::Vector2i getResolution() const;
     void setResolution(acd::Vector2i new_resolution);
 
@@ -30,5 +35,6 @@ public:
 
 
 private:
-
+    SDL_Window *_window;
+    Vector2i _resolution;
 };

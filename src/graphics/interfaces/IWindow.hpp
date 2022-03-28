@@ -24,7 +24,7 @@ namespace acd
     class IWindow
     {
         public:
-        virtual ~IWindow(void) = default;
+        virtual ~IWindow() = default;
 
         /**
          * @brief Get the Resolution of the derived object class from the IWindow interface
@@ -99,10 +99,10 @@ namespace acd
  * @param resolution
  * @param title
 */
-typedef acd::IWindow* create_t(acd::Vector2i resolution, const std::string &title);
+typedef acd::IWindow* create_window_t(acd::Vector2i resolution, const std::string &title);
 
 /**
  * @typedef Destroy a window
  * @param window created with the @function create_t
  */
-typedef void destroy_t(acd::IWindow* window);
+typedef void destroy_window_t(acd::IWindow* window);

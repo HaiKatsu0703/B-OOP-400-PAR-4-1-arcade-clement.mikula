@@ -32,7 +32,7 @@ namespace acd
               * @tparam T
               * @param vectSrc
               */
-            Vector2(Vector2<T> &vectSrc) : x(vectSrc.x), y(vectSrc.y) {}
+            Vector2(Vector2<T> const &vectSrc) : x(vectSrc.x), y(vectSrc.y) {}
 
             /**
               * @brief Default constructor, creates a Vector2(0, 0)
@@ -50,4 +50,4 @@ namespace acd
     typedef Vector2<float>  Vector2f;
 } // namespace acd
 
-#include "Vector2.inl"
+// #include "Vector2.inl"

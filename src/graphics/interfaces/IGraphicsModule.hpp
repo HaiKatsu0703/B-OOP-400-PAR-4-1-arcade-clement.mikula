@@ -10,9 +10,17 @@
 #include <string>
 #include "Arcade.hpp"
 
+/**
+ * @class acd::IGraphicsModule
+ *
+ * @brief This class handles the use of a graphic module within
+ * the core of the Arcade Machine.
+ */
+
 class acd::IGraphicsModule {
     public:
         virtual ~IGraphicsModule() = default;
+
         /**
          * @brief Loads prerequisites for a graphic module
          */
@@ -33,3 +41,11 @@ class acd::IGraphicsModule {
 private:
     LibType _type = GRAPHIC_LIB;
 };
+
+typedef acd::IGraphicsModule *create_module_t();
+
+typedef void destroy_module_t(acd::IGraphicsModule *);
+
+typedef void init_module_t();
+
+typedef void stop_module_t();
