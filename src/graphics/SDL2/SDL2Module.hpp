@@ -11,8 +11,18 @@
 #include "Arcade.hpp"
 #include "IGraphicsModule.hpp"
 
-class acd::SDL2::SDL2Module : public acd::IGraphicsModule {
+class acd::SDL_2::SDL2Module : public acd::IGraphicsModule {
 public:
-    void init();
-    void stop();
+    SDL2Module();
+
+    void init() override;
+    void stop() override;
+
+    LibType getLibType() const override;
+    GraphicsLib getLibName() const;
+
+private:
+    LibType _type = GRAPHIC_LIB;
+    GraphicsLib _name = SDL2;
 };
+
