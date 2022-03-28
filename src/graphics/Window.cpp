@@ -30,35 +30,8 @@ void arc::Window::checkEvents()
             this->_window.close();
 }
 
-//void animated()
-//{
-//    if (sf::Time_asSeconds(sf::Clock_getElapsedTime(clock)) > 0.1) {
-//        player->offset += 135;
-//        if (player->offset == 810)
-//            player->offset = 0;
-//        sfClock_restart(player->clock);
-//    }
-//}
-
-//void player()
-//{
-//    sf::Texture texture;
-//    sf::Sprite sprite;
-//
-//    texture.loadFromFile("../assets/pacman.png", sf::IntRect(0, 0, 15, 15));
-//    this->_game.set_player_texture(texture);
-//    sprite.setTexture(texture);
-//    sprite.scale(sf::Vector2f(4, 4));
-//    sprite.setPosition(675, 345);
-//    this->_game.set_player_sprite(sprite);
-//}
-
 void arc::Window::windowsIsOpen()
 {
-    //texture.loadFromFile("../assets/pacman.png");
-    //sprite.setTexture(texture);
-    //this->_game.get_player_sprite().setPosition(sf::Vector2f(0, 0));
-    //this->_game.init_player();
     this->_game.init_player();
     
     while (this->_window.isOpen()) {

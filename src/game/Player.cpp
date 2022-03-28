@@ -55,3 +55,13 @@ sf::Texture Player::get_texture()
 {
     return this->_texture;
 }
+
+//void animated()
+//{
+//    if (sf::Time_asSeconds(sf::Clock_getElapsedTime(clock)) > 0.1) {
+//        player->offset += 135;
+//        if (player->offset == 810)
+//            player->offset = 0;
+//        sfClock_restart(player->clock);
+//    }
+//}
