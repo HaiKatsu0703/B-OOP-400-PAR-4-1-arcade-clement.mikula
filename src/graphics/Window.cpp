@@ -20,25 +20,70 @@ void arc::Window::setWindow()
 void arc::Window::checkEvents()
 {
     sf::Event event;
+    sf::Vector2f pos;
+
+    pos = this->_game.get_player_pos();
 
     while (this->_window.pollEvent(event))
         if (event.type == sf::Event::Closed)
             this->_window.close();
-        //else if (sf::Keyboard::isKeyPressed(sf::Keyboard::Up)) //TEST IF CONDITION OF ENDGAME WORKING
-        //    this->_game._player.set_points(50);
+        else if (sf::Keyboard::isKeyPressed(sf::Keyboard::Right)) {
+            pos.x += 20;
+            this->_game.set_player_pos(pos);
+        }
+
+        else if (sf::Keyboard::isKeyPressed(sf::Keyboard::Left)) {
+            pos.x -= 20;
+            this->_game.set_player_pos(pos);
+        }
+
+        else if (sf::Keyboard::isKeyPressed(sf::Keyboard::Up)) {
+            pos.y -= 20;
+            this->_game.set_player_pos(pos);
+        }
+
+        else if (sf::Keyboard::isKeyPressed(sf::Keyboard::Down)) {
+            pos.y += 20;
+            this->_game.set_player_pos(pos);
+        }
+
         else if (this->_game.getStatus() != 0)
             this->_window.close();
 }
 
 void arc::Window::windowsIsOpen()
-{
-    this->_game.init_player();
-    
+{    
+    //this->_game.init_player();
+
+    sf::Texture texture;                                                        //
+    sf::Sprite sprite;                                                          //
+    sf::Clock clock;
+    sf::Time tm;
+    int i = 0;
+
+    texture.loadFromFile("../assets/PacMan.png");    //
+    sprite.setTexture(texture);                                                 // Bad code position, juste here to test till fix texture problems
+    sprite.scale(sf::Vector2f(4, 4));                                           //
+    sprite.setPosition(this->_game.get_player_pos());                                               //
+
+
     while (this->_window.isOpen()) {
         this->checkEvents();
         this->_game.checkGameState();
         this->_window.clear();
-        this->_window.draw(this->_game.get_player_sprite());
+
+        tm = clock.getElapsedTime();
+        if (tm.asSeconds() > 0.1) {
+            if (i == 112)
+                i = 0;
+            else
+                i += 16;
+            clock.restart();
+        }
+        sprite.setTextureRect(sf::IntRect(0 + i, 0, 16, 16));
+        sprite.setPosition(this->_game.get_player_pos());
+
+        this->_window.draw(sprite);
         this->_window.display();
     }
 }

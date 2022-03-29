@@ -28,6 +28,8 @@ class arc::Game
         sf::Sprite get_player_sprite();
         sf::Texture get_player_texture();
         void init_player();
+        void set_player_pos(sf::Vector2f pos);
+        sf::Vector2f get_player_pos();
 
 
     private:

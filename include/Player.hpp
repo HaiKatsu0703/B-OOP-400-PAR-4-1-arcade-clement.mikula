@@ -26,10 +26,13 @@ class Player {
         void set_texture(sf::Texture texture);
         sf::Sprite get_sprite();
         sf::Texture get_texture();
+        void set_pos(sf::Vector2f pos);
+        sf::Vector2f get_pos();
 
     private:
         int _life;
         int _points;
+        sf::Vector2f _pos;
         sf::Sprite _sprite;
         sf::Texture _texture;
         sf::Clock _clock;

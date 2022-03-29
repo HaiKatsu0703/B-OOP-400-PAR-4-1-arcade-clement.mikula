@@ -9,6 +9,10 @@
 
 Player::Player() : _life(3), _points(0)
 {
+    sf::Vector2f pos;
+    pos.x = 0;
+    pos.y = 0;
+    this->_pos = pos;
 }
 
 void Player::setLife(int life)
@@ -43,7 +47,9 @@ void Player::set_sprite(sf::Sprite sprite)
 
 void Player::set_texture(sf::Texture texture)
 {
-    this->_texture = texture;
+    sf::Texture textures;
+    textures.loadFromFile("../assets/pacman.png", sf::IntRect(0, 0, 15, 15));
+    this->_texture = textures;
 }
 
 sf::Sprite Player::get_sprite()
@@ -56,12 +62,22 @@ sf::Texture Player::get_texture()
     return this->_texture;
 }
 
+void Player::set_pos(sf::Vector2f pos)
+{
+    this->_pos = pos;
+}
+
+sf::Vector2f Player::get_pos()
+{
+    return this->_pos;
+}
+
 //void animated()
 //{
 //    if (sf::Time_asSeconds(sf::Clock_getElapsedTime(clock)) > 0.1) {
-//        player->offset += 135;
-//        if (player->offset == 810)
-//            player->offset = 0;
-//        sfClock_restart(player->clock);
+//        this->offset += 20;
+//        if (this->offset == 40)
+//            this->offset = 0;
+//        sfClock_restart(this->clock);
 //    }
 //}
