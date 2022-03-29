@@ -11,9 +11,10 @@
 #include <SFML/Graphics.hpp>
 #include <SFML/System.hpp>
 
+#include "Arcade.hpp"
 #include <iostream>
 
-class Player {
+class acd::SFML_::Player {
     public:
         Player();
         ~Player() {};

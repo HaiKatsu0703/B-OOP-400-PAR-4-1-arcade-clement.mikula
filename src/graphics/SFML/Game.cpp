@@ -11,12 +11,12 @@
 #include <iostream>
 #include <filesystem>
 
-acd::Game::Game() : _status(0)
+acd::SFML_::Game::Game() : _status(0)
 {
     std::cout << "The game has started." << std::endl;
 }
 
-acd::Game::~Game()
+acd::SFML_::Game::~Game()
 {
     if (_status == 1)
         std::cout << "You don't have any life remaining :c" << std::endl;
@@ -24,7 +24,7 @@ acd::Game::~Game()
         std::cout << "You got the maximum score! :D" << std::endl;
 }
 
-void acd::Game::checkGameState()
+void acd::SFML_::Game::checkGameState()
 {
     if (this->_player.getLife() == 0) {
         this->setStatus(1);
@@ -35,38 +35,38 @@ void acd::Game::checkGameState()
     }
 }
 
-int acd::Game::getStatus()
+int acd::SFML_::Game::getStatus()
 {
     return this->_status;
 }
 
-void acd::Game::setStatus(int status)
+void acd::SFML_::Game::setStatus(int status)
 {
     this->_status = status;
 }
 
-void arc::Game::set_player_sprite(sf::Sprite sprite)
+void acd::SFML_::Game::set_player_sprite(sf::Sprite sprite)
 {
     this->_player.set_sprite(sprite);
 }
 
-void arc::Game::set_player_texture(sf::Texture texture)
+void acd::SFML_::Game::set_player_texture(sf::Texture texture)
 {
     this->_player.set_texture(texture);
 }
 
-sf::Sprite arc::Game::get_player_sprite()
+sf::Sprite acd::SFML_::Game::get_player_sprite()
 {
     return this->_player.get_sprite();
 }
 
-sf::Texture arc::Game::get_player_texture()
+sf::Texture acd::SFML_::Game::get_player_texture()
 {
     return this->_player.get_texture();
 
 }
 
-void arc::Game::init_player()
+void acd::SFML_::Game::init_player()
 {
     sf::Texture texture;
     sf::Sprite sprite;
@@ -79,17 +79,17 @@ void arc::Game::init_player()
     this->_player.set_sprite(sprite);
 }
 
-void arc::Game::set_player_pos(sf::Vector2f pos)
+void acd::SFML_::Game::set_player_pos(sf::Vector2f pos)
 {
     this->_player.set_pos(pos);;
 }
         
-sf::Vector2f arc::Game::get_player_pos()
+sf::Vector2f acd::SFML_::Game::get_player_pos()
 {
     return this->_player.get_pos();
 }
 
-bool arc::Game::get_map(int map)
+bool acd::SFML_::Game::get_map(int map)
 {
     int pos = 0;
     std::ifstream test_file("../assets/map_0.txt");
@@ -105,7 +105,7 @@ bool arc::Game::get_map(int map)
     return false;
 }
 
-bool arc::Game::check_map()
+bool acd::SFML_::Game::check_map()
 {
     int coins = 0;
     int player = 0;

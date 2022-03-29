@@ -7,7 +7,7 @@ set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ../)
 
 
 add_subdirectory(
-        # src/graphics/SFML
+        src/graphics/SFML
         src/graphics/SDL2
 )
 
@@ -21,6 +21,7 @@ add_executable(
 
             error_handling/DynamicError.hpp
             src/dynamic_load/DynamicLoader.hpp
+            src/dynamic_load/DynamicLoader.cpp
 )
 
 target_compile_options(

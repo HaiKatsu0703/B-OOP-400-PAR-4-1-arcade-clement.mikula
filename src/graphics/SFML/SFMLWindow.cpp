@@ -8,7 +8,7 @@
 #include <iostream>
 #include "Arcade.hpp"
 
-class acd::SFML::Window {
+class acd::SFML_::Window {
 
 };
 

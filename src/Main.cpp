@@ -9,6 +9,7 @@
 #include "CommandLineError.hpp"
 #include "DynamicLoader.hpp"
 #include "IWindow.hpp"
+#include "Window.hpp"
 
 void errorHandling(int ac)
 {
@@ -25,11 +26,11 @@ int main(int ac, char **av)
         std::cerr << error.what() << std::endl;
         return ERROR;
     }
-    acd::Core core;
+    acd::Core *core;
     acd::IWindow *win;
     try {
         acd::DynamicLoader dl(av[1], RTLD_LAZY | RTLD_LOCAL);
-        acd::IWindow *(*create)(acd::Vector2i res, const std::string &title)
+        acd::IWindow *(*create)(acd::Vector2i res, const std::string &title);
     } catch (const acd::DynamicError &e) {
         std::cerr << e.what() << std::endl;
         return ERROR;

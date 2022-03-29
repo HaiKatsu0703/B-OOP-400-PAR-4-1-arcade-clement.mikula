@@ -7,7 +7,7 @@
 
 #include "Window.hpp"
 
-void acd::Window::setWindow()
+void acd::SFML_::Window::setWindow()
 {
     sf::VideoMode video;
 
@@ -17,7 +17,7 @@ void acd::Window::setWindow()
     this->_window.create(video, "Arcade");
 }
 
-void acd::Window::checkEvents()
+void acd::SFML_::Window::checkEvents()
 {
     sf::Event event;
     sf::Vector2f pos;
@@ -51,7 +51,7 @@ void acd::Window::checkEvents()
             this->_window.close();
 }
 
-void acd::Window::windowsIsOpen()
+void acd::SFML_::Window::windowsIsOpen()
 {
     this->_game.init_player();
     sf::Texture texture;                                                        //

@@ -16,7 +16,7 @@
 #include "Arcade.hpp"
 #include "Player.hpp"
 
-class Game
+class acd::SFML_::Game
 {
     public:
         Game();

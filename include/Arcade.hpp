@@ -37,7 +37,10 @@ namespace acd {
     class IGameModule;
 
     namespace SFML_{
+        class SFMLWindow;
         class Window;
+        class Game;
+        class Player;
     }
     namespace SDL_2 {
         class SDL2Module;
