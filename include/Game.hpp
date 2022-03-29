@@ -15,6 +15,8 @@
 #include "Arcade.hpp"
 #include "Player.hpp"
 
+#include <vector>
+
 class arc::Game
 {
     public:
@@ -30,9 +32,13 @@ class arc::Game
         void init_player();
         void set_player_pos(sf::Vector2f pos);
         sf::Vector2f get_player_pos();
+        bool get_map(int map);
+        bool check_map();
 
 
     private:
         Player _player;
         int _status;
+        std::string _map;
+        int _coins;
 };

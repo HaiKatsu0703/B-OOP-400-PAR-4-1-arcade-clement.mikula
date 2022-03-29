@@ -1,0 +1,13 @@
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+x             o              x
+x  xxxxxx            xxxxxx  x
+x  x          o           x  x
+x  x                      x  x
+x         xxx   xxx          x
+xxxxx  o  x   P   x   o  xxxxx
+x         xxxxxxxxx          x
+x  x                      x  x
+x  x          o           x  x
+x  xxxxxx            xxxxxx  x
+x             o              x
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx

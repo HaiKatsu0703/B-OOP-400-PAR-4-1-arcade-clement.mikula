@@ -57,14 +57,13 @@ void arc::Window::windowsIsOpen()
 
     sf::Texture texture;                                                        //
     sf::Sprite sprite;                                                          //
-    sf::Clock clock;
-    sf::Time tm;
-    int i = 0;
+    sf::Clock clock;                                                            //
+    sf::Time tm;                                                                //
+    int i = 0;                                                                  //
 
-    texture.loadFromFile("../assets/PacMan.png");    //
-    sprite.setTexture(texture);                                                 // Bad code position, juste here to test till fix texture problems
-    sprite.scale(sf::Vector2f(4, 4));                                           //
-    sprite.setPosition(this->_game.get_player_pos());                                               //
+    texture.loadFromFile("../assets/PacMan.png");                               //
+    sprite.setTexture(texture);                                                 //
+    sprite.scale(sf::Vector2f(4, 4));   
 
 
     while (this->_window.isOpen()) {
@@ -72,16 +71,16 @@ void arc::Window::windowsIsOpen()
         this->_game.checkGameState();
         this->_window.clear();
 
-        tm = clock.getElapsedTime();
-        if (tm.asSeconds() > 0.1) {
-            if (i == 112)
-                i = 0;
-            else
-                i += 16;
-            clock.restart();
+        tm = clock.getElapsedTime();                                            //
+        if (tm.asSeconds() > 0.1) {                                             //
+            if (i == 112)                                                       //    Code that we need to move after solving the texture loading problem
+                i = 0;                                                          //
+            else                                                                //
+                i += 16;                                                        //
+            clock.restart();                                                    //
         }
-        sprite.setTextureRect(sf::IntRect(0 + i, 0, 16, 16));
-        sprite.setPosition(this->_game.get_player_pos());
+        sprite.setTextureRect(sf::IntRect(0 + i, 0, 16, 16));                   //
+        sprite.setPosition(this->_game.get_player_pos());                       //
 
         this->_window.draw(sprite);
         this->_window.display();

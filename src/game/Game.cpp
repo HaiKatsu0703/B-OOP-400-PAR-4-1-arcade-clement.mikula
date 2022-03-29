@@ -6,6 +6,10 @@
 */
 
 #include "Game.hpp"
+#include <fstream>
+#include <sstream>
+#include <iostream>
+#include <filesystem>
 
 arc::Game::Game() : _status(0)
 {
@@ -83,4 +87,43 @@ void arc::Game::set_player_pos(sf::Vector2f pos)
 sf::Vector2f arc::Game::get_player_pos()
 {
     return this->_player.get_pos();
+}
+
+bool arc::Game::get_map(int map)
+{
+    int pos = 0;
+    std::ifstream test_file("../assets/map_0.txt");
+    std::ostringstream data;
+    std::string str;
+
+    if (test_file)
+        if (test_file.is_open())
+            data << test_file.rdbuf();
+            str = data.str();
+            this->_map = str;
+            return true;
+    return false;
+}
+
+bool arc::Game::check_map()
+{
+    int coins = 0;
+    int player = 0;
+    int walls = 0;
+
+    for (int i = 0; this->_map[i] != '\0'; i++) {
+        this->_map[i] = 'o' ? coins += 1 : 0;
+        this->_map[i] = 'P' ? player += 1 : 0;
+        this->_map[i] = 'x' ? walls += 1 : 0;
+    }
+    this->_coins = coins;
+    if (player != 1) {
+        std::cout << "Too many player" << std::endl;
+        return false;
+        }
+    if (walls == 0) {
+        std::cout << "No walls" << std::endl;
+        return false;
+        }
+    return true;
 }
