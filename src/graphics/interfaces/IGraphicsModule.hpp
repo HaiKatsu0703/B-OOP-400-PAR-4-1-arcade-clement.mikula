@@ -36,12 +36,8 @@ class acd::IGraphicsModule {
          * @brief Tells the core this module is a Graphics Module
          * @return acd::LibType GRAPHIC_LIB
          */
-        virtual LibType getLibType() const
-            { return _type;}
+        virtual LibType getLibType() const = 0;
 
-    private:
-        LibType _type = GRAPHIC_LIB;
-        IWindow *_window;
 };
 
 typedef acd::IGraphicsModule *init_module_t();

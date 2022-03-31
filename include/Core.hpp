@@ -33,6 +33,9 @@ class acd::Core
         void switchLib(acd::GraphicsLib &lib_name);
         void switchLib(acd::GameLib &game_name);
 
+        //enum pour les inputs keyboards (récupérés par une lib graphiques puis
+        // transmis au Core et au GameModule)
+
 private:
     IGraphicsModule *_graphics;
     IGameModule *_game;
