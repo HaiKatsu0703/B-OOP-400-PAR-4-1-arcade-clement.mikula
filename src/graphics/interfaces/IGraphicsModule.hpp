@@ -25,13 +25,16 @@ class acd::IGraphicsModule {
         /**
          * @brief Loads prerequisites for a graphic module
          */
-        virtual void init() = 0;
+        virtual void init_window() = 0;
 
         /**
          * @brief Unloads a graphic module from the memory
          */
         virtual void stop() = 0;
 
+        virtual void display() = 0;
+
+        virtual Event getEvent() = 0;
         /**
          * @brief Tells the core this module is a Graphics Module
          * @return acd::LibType GRAPHIC_LIB
