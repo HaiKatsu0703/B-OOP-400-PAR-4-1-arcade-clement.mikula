@@ -93,12 +93,4 @@ namespace acd {
         SOLARFOX
     };
 
-    enum Event
-    {
-        MOVE_UP,
-        MOVE_DOWN,
-        MOVE_LEFT,
-        MOVE_RIGHT
-    };
-
 } //namespace acd

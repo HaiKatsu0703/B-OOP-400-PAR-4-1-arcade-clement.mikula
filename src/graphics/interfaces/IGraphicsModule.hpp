@@ -34,7 +34,7 @@ class acd::IGraphicsModule {
 
         virtual void display() = 0;
 
-        virtual Event getEvent() = 0;
+        virtual Event::Type getEvent() const = 0;
         /**
          * @brief Tells the core this module is a Graphics Module
          * @return acd::LibType GRAPHIC_LIB

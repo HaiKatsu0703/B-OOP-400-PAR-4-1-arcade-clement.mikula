@@ -21,6 +21,11 @@ acd::SDL_2::SDL2Module::~SDL2Module()
     SDL_Quit();
 }
 
+void acd::SDL_2::SDL2Module::display()
+{
+
+}
+
 extern "C" acd::IGraphicsModule *init_module() {
     return new acd::SDL_2::SDL2Module;
 }
