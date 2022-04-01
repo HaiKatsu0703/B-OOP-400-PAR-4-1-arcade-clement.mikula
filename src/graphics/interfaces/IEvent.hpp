@@ -10,25 +10,24 @@
 namespace acd
 {
     /**
-     * @class acd::Event
+     * @class acd::IEvent
      *
      * @brief Get different system events
      *
      * @ingroup Window
      */
-    class Event
+    class IEvent
     {
         public:
             enum Type
             {
-                UP,
-                DOWN,
-                LEFT,
-                RIGHT,
-                PREV_GAME,
-                NEXT_GAME,
-                PREV_GRAPHICS,
-                NEXT_GRAPHICS
+                UNDEFINED = -1,
+                CLOSED = 0,
+                KEY_PRESSED,
+                KEY_RELEASED,
+                MOUSE_BUTTON_PRESSED,
+                MOUSE_BUTTON_RELEASED,
+                MOUSE_MOVED
             };
     }; // class Event
 } // namespace acd

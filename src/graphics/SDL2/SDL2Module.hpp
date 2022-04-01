@@ -16,11 +16,9 @@ public:
     SDL2Module();
     ~SDL2Module();
 
-    void init_window() override;
+    void init() override;
     void stop() override;
-    void display() override;
 
-    acd::Event::Type getEvent() const override;
     LibType getLibType() const override;
     GraphicsLib getLibName() const;
 
