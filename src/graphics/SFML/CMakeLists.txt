@@ -36,5 +36,11 @@ target_link_libraries(
             sfml-window
             sfml-system
 )
+target_link_libraries(
+        sfml
+            sfml-graphics
+            sfml-window
+            sfml-system
+)
 
 set_target_properties(sfml PROPERTIES PREFIX "arcade_")
