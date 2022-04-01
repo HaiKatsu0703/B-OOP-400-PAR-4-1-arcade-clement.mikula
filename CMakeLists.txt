@@ -15,13 +15,15 @@ add_executable(
         arcade
             include/Arcade.hpp
             error_handling/CommandLineError.hpp
-            src/graphics/interfaces/IGraphicsModule.hpp
+        module/IGraphicsModule.hpp
 
             src/Main.cpp
 
             error_handling/DynamicError.hpp
             src/dynamic_load/DynamicLoader.hpp
             src/dynamic_load/DynamicLoader.cpp
+
+            src/core/core.hpp
 )
 
 target_compile_options(
@@ -40,9 +42,11 @@ target_include_directories(
         arcade PRIVATE
             error_handling
             include
+            module
             src/core
             src/dynamic_load
             src/game
             src/graphics
             src/graphics/interfaces
+            system
 )
