@@ -15,6 +15,8 @@ add_executable(
         arcade
             include/Arcade.hpp
             error_handling/CommandLineError.hpp
+            src/graphics/interfaces/IGraphicsModule.hpp
+            error_handling/CommandLineError.hpp
         module/IGraphicsModule.hpp
 
             src/Main.cpp
@@ -36,6 +38,9 @@ target_compile_options(
 target_link_libraries(
         arcade PRIVATE
             dl
+            sfml-graphics
+            sfml-window
+            sfml-system
 )
 
 target_include_directories(

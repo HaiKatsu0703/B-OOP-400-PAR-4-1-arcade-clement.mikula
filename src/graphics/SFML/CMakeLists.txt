@@ -30,5 +30,11 @@ target_include_directories(
             ../../../include
             ../interfaces
 )
+target_link_libraries(
+        sfml
+            sfml-graphics
+            sfml-window
+            sfml-system
+)
 
 set_target_properties(sfml PROPERTIES PREFIX "arcade_")
