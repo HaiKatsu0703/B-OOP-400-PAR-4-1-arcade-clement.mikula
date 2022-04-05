@@ -8,7 +8,7 @@
 #ifndef SFMLWINDOW_HPP_
 #define SFMLWINDOW_HPP_
 
-#include "IGraphicsModule.hpp"
+#include "../../Module/IGraphicsModule.hpp"
 //#include "DynamicLoader.hpp"
 #include "Arcade.hpp"
 #include <iostream>
@@ -18,8 +18,8 @@ class acd::SFML_::SFMLWindow : public acd::IGraphicsModule
     public:
         SFMLWindow();
         ~SFMLWindow();
-        void init() override;
-        void stop() override;
+        void init();
+        void stop();
 
         //LibType getLibType() const override;
         //GraphicsLib getLibName() const;

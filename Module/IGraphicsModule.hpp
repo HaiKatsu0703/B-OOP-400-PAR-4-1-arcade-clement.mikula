@@ -11,7 +11,7 @@
 
 #include "../System/Vector2.hpp"
 #include "../System/Rect.hpp"
-#include "../src/core.hpp"
+#include "../src/core/core.hpp"
 
 namespace acd
 {

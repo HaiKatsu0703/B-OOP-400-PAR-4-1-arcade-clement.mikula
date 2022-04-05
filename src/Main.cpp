@@ -9,7 +9,7 @@
 #include "CommandLineError.hpp"
 #include "DynamicLoader.hpp"
 #include "IWindow.hpp"
-#include "SFMLWindow.hpp"
+#include "graphics/SFML/SFMLWindow.hpp"
 
 void errorHandling(int ac)
 {

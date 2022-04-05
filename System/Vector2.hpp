@@ -247,4 +247,4 @@ namespace acd
     inline void operator --(const Vector2<T>& left);
 } // namespace acd
 
-#include "Vector2.inl"
+//#include "Vector2.inl"
