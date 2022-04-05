@@ -12,7 +12,7 @@ namespace acd
     /**
      * @class acd::Event
      *
-     * @brief Get different system events
+     * @brief Get different System events
      *
      * @ingroup Window
      */

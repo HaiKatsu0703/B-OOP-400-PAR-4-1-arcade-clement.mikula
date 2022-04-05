@@ -15,7 +15,7 @@ add_executable(
         arcade
             include/Arcade.hpp
             error_handling/CommandLineError.hpp
-        module/IGraphicsModule.hpp
+            Module/IGraphicsModule.hpp
 
             src/Main.cpp
 
@@ -42,11 +42,11 @@ target_include_directories(
         arcade PRIVATE
             error_handling
             include
-            module
+            Module
             src/core
             src/dynamic_load
             src/game
             src/graphics
             src/graphics/interfaces
-            system
+            System
 )

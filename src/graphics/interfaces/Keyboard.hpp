@@ -11,7 +11,7 @@ namespace acd {
     /**
      * @class acd::Keyboard
      *
-     * @brief Get different system events
+     * @brief Get different System events
      *
      * @ingroup Window
      */

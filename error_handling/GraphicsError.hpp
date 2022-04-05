@@ -14,7 +14,7 @@
 /**
  * @class acd::GraphicsError
  *
- * @brief Detect errors related to the use of a graphic module.
+ * @brief Detect errors related to the use of a graphic Module.
  */
 class acd::GraphicsError : public std::exception
 {
