@@ -7,23 +7,90 @@
 
 #pragma once
 
-namespace arc {
+#define ERROR   84
+#define SUCCESS 0
+
+/**
+ * @mainpage Arcade
+ *
+ * @brief Arcade is a gaming platform: a program that lets the user choose
+ * a game to play and keeps a register of player scores.
+ *
+*/
+namespace acd {
 
     class CommandLineError;
-        //Parse command line and detect errors before running program
+    class GraphicsError;
 
     class DynamicLoader;
     class DynamicError;
 
-    class Bot;
-    class Game;
+    class Core;
 
-    class IDisplayModule;
-    namespace SFML{
+    class IGraphicsModule;
+    class IWindow;
+    class IShape;
+
+    template <typename T>
+    class IRect;
+
+    class IGameModule;
+
+    namespace SFML_{
+        class SFMLWindow;
+        class Window;
+        class Game;
+        class Player;
+    }
+    namespace SDL_2 {
+        class SDL2Module;
         class Window;
     }
-    namespace SDL2 {}
-    namespace NCurses {}
-    class Window;
+    namespace NCurses {
+        class Window;
+    }
 
-}
+
+    /**
+     * @brief This enum serves as a symbol to help the Core program to know
+     * if it's dealing with a Game Library or a Graphic Library.
+     */
+    enum LibType {
+        GRAPHIC_LIB,
+        GAME_LIB
+    };
+
+    /**
+         * @brief All the possibles libraries for the arcade project
+         */
+    enum GraphicsLib
+    {
+        UNDEFINED = -1,
+        NCURSES = 0,
+        SDL2,
+        NDK_PLUS_PLUS,
+        AA_LIB,
+        LIBCACA,
+        ALLEGRO5,
+        XLIB,
+        GTK_PLUS,
+        SFML,
+        IRRLICHT,
+        OPENGL,
+        VULKAN,
+        QT5
+    };
+
+    /**
+     * @brief Games given by the arcade project
+     */
+    enum GameLib
+    {
+        NIBBLER = 0,
+        PACMAN,
+        QIX,
+        CENTIPEDE,
+        SOLARFOX
+    };
+
+} //namespace acd

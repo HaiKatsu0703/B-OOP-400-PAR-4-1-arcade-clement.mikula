@@ -4,13 +4,13 @@ CMakeFiles/
 build/
 html/
 latex/
+lib/*.so
 arcade
 CMakeCache.txt
 cmake_install.cmake
 pacman
 src/*.o
-config
 EDIT.txt
 QUESTIONS.txt
+config
 *.tar
-lib/*.so
