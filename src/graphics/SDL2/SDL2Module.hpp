@@ -9,7 +9,7 @@
 
 #include <string>
 #include "Arcade.hpp"
-#include "IGraphicsModule.hpp"
+#include "../module/IGraphicsModule.hpp"
 
 class acd::SDL_2::SDL2Module : public acd::IGraphicsModule {
 public:
