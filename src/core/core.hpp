@@ -9,14 +9,16 @@
 
 #include <string>
 
-// System directory
+#include "Arcade.hpp"
+
+// Graphics directory
 #include "../../system/Rect.hpp"
 #include "../../system/Vector2.hpp"
 #include "../../system/Color.hpp"
 
-// Module Directory
-#include "../../module/IGameModule.hpp"
-#include "../../module/IGraphicsModule.hpp"
+#define WINDOW_WIDTH 1000
+#define WINDOW_HEIGHT 1000
+#define WINDOW_TITLE "Arcade"
 
 namespace acd
 {
@@ -25,6 +27,7 @@ namespace acd
      */
     enum EventType
     {
+        NONE,
         CLOSE_WINDOW,
         MOVE_FORWARD,
         MOVE_BACKWARD,
@@ -41,6 +44,15 @@ namespace acd
     };
 
     /**
+     * @brief all types of shapes
+     */
+    enum ShapeType
+    {
+        CIRCLE,
+        RECTANGLE
+    };
+
+    /**
      * @brief Shape structure
      *
      * This structure is used by the game
@@ -49,8 +61,9 @@ namespace acd
         acd::Vector2i   position;
         acd::Vector2i   size;
         acd::IntRect    rect;
-        acd::Color      fillColor;
-        acd::Color      outlineColor;
+        acd::Color      fill_color;
+        acd::Color      outline_color;
+        ShapeType       type;
     } Shape;
 
     /**
@@ -58,7 +71,13 @@ namespace acd
      */
     typedef struct {
         acd::Vector2i   position;
-        std::string&    string;
+        std::string     string;
         acd::Color      color;
+        unsigned int    character_size;
     } Text;
 } // namespace acd
+
+
+// Module Directory
+#include "../../module/IGameModule.hpp"
+#include "../../module/IGraphicsModule.hpp"
