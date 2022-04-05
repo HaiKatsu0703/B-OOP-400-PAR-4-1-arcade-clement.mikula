@@ -1,8 +1,16 @@
 .idea/
 cmake-build-debug/
 CMakeFiles/
+build/
+html/
+latex/
 arcade
 CMakeCache.txt
 cmake_install.cmake
 pacman
 src/*.o
+config
+EDIT.txt
+QUESTIONS.txt
+*.tar
+lib/*.so
