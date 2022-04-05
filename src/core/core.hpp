@@ -10,13 +10,13 @@
 #include <string>
 
 // System directory
-#include "../../system/Rect.hpp"
-#include "../../system/Vector2.hpp"
-#include "../../system/Color.hpp"
+#include "../../System/Rect.hpp"
+#include "../../System/Vector2.hpp"
+#include "../../System/Color.hpp"
 
 // Module Directory
-#include "../../module/IGameModule.hpp"
-#include "../../module/IGraphicsModule.hpp"
+#include "../../Module/IGameModule.hpp"
+#include "../../Module/IGraphicsModule.hpp"
 
 namespace acd
 {
