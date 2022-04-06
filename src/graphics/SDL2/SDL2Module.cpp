@@ -97,6 +97,8 @@ bool SDL2Mod::pollEventWindow(const EventType &event)
 
 void SDL2Mod::drawShape(const Shape &shape)
 {
+    if (_renderer == nullptr)
+        throw std::logic_error("SDL2 Renderer not initialized.");
 
     if (shape.type == ShapeType::RECTANGLE) {
 

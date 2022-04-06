@@ -79,6 +79,9 @@ int main(int ac, char **av)
     } catch (const acd::GraphicsError &err) {
         std::cerr << err.what() << std::endl;
         return ERROR;
+    } catch (const std::logic_error &logic) {
+        std::cerr << logic.what() << std::endl;
+        return ERROR;
     }
     return SUCCESS;
 }
