@@ -33,7 +33,7 @@ namespace acd
             Rect(const Rect<T> &rectSrc) : height(rectSrc.height), width(rectSrc.width), position(rectSrc.position) {}
 
             /**
-             * @brief Default constructor, creates a Rect(height, wight, vectSrc)
+             * @brief Default constructor, creates a Rect(height, width, vectSrc)
              *
              * @param height
              * @param width
