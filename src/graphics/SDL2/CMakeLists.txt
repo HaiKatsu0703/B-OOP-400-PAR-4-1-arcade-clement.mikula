@@ -9,8 +9,7 @@ add_library(
         sdl2 SHARED
         SDL2Module.cpp
         SDL2Module.hpp
-        Window.hpp
-        Window.cpp
+        LibSymbols.cpp
 )
 
 target_link_libraries(
@@ -23,7 +22,6 @@ target_include_directories(
             ../../../error_handling
             ../../../src/core
             ../../../include
-            ../interfaces
 )
 
 set_target_properties(sdl2 PROPERTIES PREFIX "arcade_")

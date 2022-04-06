@@ -6,9 +6,10 @@
 */
 
 #include <SDL2/SDL_video.h>
-#include "IWindow.hpp"
+#include "../interfaces/IWindow.hpp"
 #include "Window.hpp"
 
+using SDL2Mod = acd::SDL_2::SDL2Module;
 using SDL2Win = acd::SDL_2::Window;
 
 SDL2Win::Window(acd::Vector2i resolution, const std::string &title)

@@ -25,8 +25,6 @@ namespace acd {
     class DynamicLoader;
     class DynamicError;
 
-    class Core;
-
     class IGraphicsModule;
     class IWindow;
     class IShape;
@@ -42,10 +40,12 @@ namespace acd {
         class Game;
         class Player;
     }
+
     namespace SDL_2 {
         class SDL2Module;
         class Window;
     }
+
     namespace NCurses {
         class Window;
     }

@@ -60,7 +60,7 @@ void acd::SFML_::Window::windowsIsOpen()
     sf::Time tm;                                                                //
     int i = 0;                                                                  //
 
-    texture.loadFromFile("../assets/PacMan.png");                               //
+    texture.loadFromFile("../../../assets/PacMan.png");                         //
     sprite.setTexture(texture);                                                 //
     sprite.scale(sf::Vector2f(4, 4));
 

@@ -11,7 +11,7 @@
 #include <SDL2/SDL.h>
 #include "Arcade.hpp"
 #include "IWindow.hpp"
-#include "Vector2.hpp"
+#include "../../System/Vector2.hpp"
 
 
 class acd::SDL_2::Window : public acd::IWindow {
@@ -30,7 +30,7 @@ public:
     void close();
     bool isOpen(void) const;
 
-    bool pollEvent(IEvent &event);
+    bool pollEvent(const EventType &event);
     void display();
 
 

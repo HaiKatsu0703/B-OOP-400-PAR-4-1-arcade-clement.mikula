@@ -5,17 +5,40 @@
 ** Main
 */
 
+#include <cstring>
 #include "Arcade.hpp"
 #include "CommandLineError.hpp"
+#include "GraphicsError.hpp"
 #include "DynamicLoader.hpp"
-#include "IWindow.hpp"
-#include "Window.hpp"
+#include "IGraphicsModule.hpp"
 
 void errorHandling(int ac)
 {
     if (ac != 2) {
         throw acd::CommandLineError("Wrong number of arguments");
     }
+}
+
+void usage()
+{
+    std::cout << "To start playing, use the command `./arcade library_name.so`." << std::endl;
+    std::cout << "Available libraries :" << std::endl
+                << "\tarcade_sdl2.so" << std::endl
+                << "\tarcade_ncurses.so" << std::endl
+                << "\tarcade_sfml.so" << std::endl;
+    std::cout << "For example : ./arcade arcade_sfml.so" << std::endl;
+
+}
+
+void initArcade(const std::string &firstLib)
+{
+    acd::DynamicLoader dl(firstLib, RTLD_LAZY | RTLD_LOCAL);
+    acd::IGraphicsModule *(*initModule)();
+
+    initModule = dl.load_sym<acd::IGraphicsModule *(*)()>("newGraphicsModule");
+    acd::IGraphicsModule * _graphics = initModule();
+    _graphics->initWindow();
+    delete _graphics;
 }
 
 int main(int ac, char **av)
@@ -26,14 +49,20 @@ int main(int ac, char **av)
         std::cerr << error.what() << std::endl;
         return ERROR;
     }
-    acd::Core *core;
-    acd::IWindow *win;
+
+    if (ac == 2 && strcmp(av[1], "-h") == 0) {
+        usage();
+        return SUCCESS;
+    }
+
     try {
-        acd::DynamicLoader dl(av[1], RTLD_LAZY | RTLD_LOCAL);
-        acd::IWindow *(*create)(acd::Vector2i res, const std::string &title);
+        initArcade(av[1]);
     } catch (const acd::DynamicError &e) {
         std::cerr << e.what() << std::endl;
         return ERROR;
+    } catch (const acd::GraphicsError &err) {
+        std::cerr << err.what() << std::endl;
+        return ERROR;
     }
-    return 0;
+    return SUCCESS;
 }

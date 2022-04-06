@@ -9,8 +9,8 @@
 
 #include <iostream>
 
-#include "IEvent.hpp"
-#include "Vector2.hpp"
+#include "../../System/Vector2.hpp"
+#include "core.hpp"
 
 namespace acd
 {
@@ -82,7 +82,7 @@ namespace acd
          * @return true
          * @return false
          */
-        virtual bool pollEvent(IEvent &event) = 0;
+        virtual bool pollEvent(const EventType &event) = 0;
 
         /**
          * @brief This function will be call in the main loop to refresh/display the window
