@@ -26,5 +26,4 @@ class Window
 
     private:
     sf::RenderWindow _window;
-    Game _game;
 };
