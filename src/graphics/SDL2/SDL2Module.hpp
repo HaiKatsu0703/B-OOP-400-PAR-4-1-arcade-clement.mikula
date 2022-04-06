@@ -8,7 +8,13 @@
 #pragma once
 
 #include <string>
+#include <map>
+#include <vector>
+
 #include <SDL2/SDL.h>
+#include <SDL2/SDL_ttf.h>
+#include <SDL2/SDL_render.h>
+
 #include "Arcade.hpp"
 #include "../Module/IGraphicsModule.hpp"
 
@@ -31,24 +37,32 @@ public:
 
     void initRenderer();
 
-    Vector2i getResolution() const;
-    void setResolution(Vector2i new_resolution);
-    void setFramerateLimit(unsigned int limit);
-    unsigned int getFramerateLimit() const;
-    void setTitle(const std::string &title);
+    SDL_Color convertColor(const Color &color);
 
+    void freeSurfaces(std::vector<SDL_Surface *> surfaces);
+    void freeTextures(std::vector<SDL_Texture *> textures);
+    void freeFonts(std::vector<TTF_Font *> fonts);
 
-
-    LibType getLibType() const;
-    GraphicsLib getLibName() const;
+    LibType getLibType() const
+        {return _libType;};
+    GraphicsLib getLibName() const
+        {return _libName;};
 
 private:
-    LibType _type = GRAPHIC_LIB;
-    GraphicsLib _name = SDL2;
+    LibType _libType = GRAPHIC_LIB;
+    GraphicsLib _libName = SDL2;
 
     SDL_Window *_window = nullptr;
-    SDL_Renderer *_renderer = nullptr;
     bool _isWindowOpen;
-    unsigned int _framerateLimit;
+
+    SDL_Renderer *_renderer = nullptr;
+
+    SDL_Event _event;
+    std::map<EventType, SDL_KeyboardEvent> _eventMap {
+
+    };
+
+    std::vector<SDL_Texture *> _allTextures;
+
 };
 
