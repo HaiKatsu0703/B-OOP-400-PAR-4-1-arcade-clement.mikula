@@ -7,9 +7,10 @@
 
 #pragma once
 
-#include "Arcade.hpp"
 #include <stdexcept>
 #include <string>
+#include <iostream>
+#include "Arcade.hpp"
 
 /**
  * @class acd::GraphicsError

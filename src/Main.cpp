@@ -40,19 +40,27 @@ void initArcade(const std::string &firstLib)
     _graphics->initWindow();
     _graphics->setOpenWindow(true);
 
-    acd::Vector2i rectSize(0, 0);
-    acd::Shape rect{{WINDOW_WIDTH / 2, WINDOW_HEIGHT / 2},
+    acd::Vector2i rectSize(50, 50);
+    acd::Shape rect{{WINDOW_WIDTH / 2 - rectSize.x / 2,
+                     WINDOW_HEIGHT / 2 - rectSize.y / 2},
                     {50, 50},
                     acd::IntRect(0, 0, rectSize),
                     acd::Color::CYAN(),
                     acd::Color::CYAN(),
                     acd::ShapeType::RECTANGLE};
 
+    acd::Vector2i menuTitlePosition{WINDOW_WIDTH, 0};
+    acd::Text menuTitle{menuTitlePosition,
+                        "Welcome to our Arcade machine !",
+                        acd::Color::WHITE(),
+                        50};
+
     while (_graphics->isOpenWindow()) {
         _graphics->pollEventWindow(acd::EventType::MOVE_FORWARD);
+        _graphics->clearWindow();
+        _graphics->drawText(menuTitle);
         _graphics->drawShape(rect);
         _graphics->displayWindow();
-        _graphics->clearWindow();
     }
     delete _graphics;
 }
@@ -76,8 +84,8 @@ int main(int ac, char **av)
     } catch (const acd::DynamicError &e) {
         std::cerr << e.what() << std::endl;
         return ERROR;
-    } catch (const acd::GraphicsError &err) {
-        std::cerr << err.what() << std::endl;
+    } catch (const acd::GraphicsError &graphicsError) {
+        std::cerr << graphicsError.what() << std::endl;
         return ERROR;
     } catch (const std::logic_error &logic) {
         std::cerr << logic.what() << std::endl;
