@@ -64,5 +64,35 @@ void SDL2Mod::initRenderer()
 
 void SDL2Mod::displayWindow()
 {
+    return;
+}
 
+void SDL2Mod::clearWindow()
+{
+    return;
+}
+
+void SDL2Mod::setOpenWindow(bool open)
+{
+    _isWindowOpen = open;
+}
+
+bool SDL2Mod::isOpenWindow()
+{
+    return _isWindowOpen;
+}
+
+bool SDL2Mod::pollEventWindow(const EventType &event)
+{
+    return true;
+}
+
+void SDL2Mod::drawShape(const Shape &shape)
+{
+    return;
+}
+
+void SDL2Mod::drawText(const Text &text)
+{
+    return;
 }
