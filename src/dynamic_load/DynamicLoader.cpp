@@ -25,8 +25,3 @@ acd::DynamicLoader::~DynamicLoader(){
     dlclose(handle);
 }
 
-template<typename TargetType>
-TargetType acd::DynamicLoader::load_sym(const std::string &sym)
-{
-    return reinterpret_cast<TargetType>(dlsym(handle, sym.c_str()));
-}

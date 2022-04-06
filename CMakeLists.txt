@@ -7,7 +7,7 @@ set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ../)
 
 
 add_subdirectory(
-        src/graphics/SFML
+        # src/graphics/SFML
         src/graphics/SDL2
 )
 
@@ -31,6 +31,7 @@ target_compile_options(
         -Wall
         -Wextra
         -Weffc++
+        -g3
 )
 
 target_link_libraries(
