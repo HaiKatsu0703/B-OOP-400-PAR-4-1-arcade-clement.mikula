@@ -38,6 +38,22 @@ void initArcade(const std::string &firstLib)
     initModule = dl.load_sym<acd::IGraphicsModule *(*)()>("newGraphicsModule");
     acd::IGraphicsModule * _graphics = initModule();
     _graphics->initWindow();
+    _graphics->setOpenWindow(true);
+
+    acd::Vector2i rectSize(0, 0);
+    acd::Shape rect{{WINDOW_WIDTH / 2, WINDOW_HEIGHT / 2},
+                    {50, 50},
+                    acd::IntRect(0, 0, rectSize),
+                    acd::Color::CYAN(),
+                    acd::Color::CYAN(),
+                    acd::ShapeType::RECTANGLE};
+
+    while (_graphics->isOpenWindow()) {
+        _graphics->pollEventWindow(acd::EventType::MOVE_FORWARD);
+        _graphics->drawShape(rect);
+        _graphics->displayWindow();
+        _graphics->clearWindow();
+    }
     delete _graphics;
 }
 

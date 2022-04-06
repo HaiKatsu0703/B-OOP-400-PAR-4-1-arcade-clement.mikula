@@ -13,7 +13,7 @@
 SDL2Mod::SDL2Module()
 {
     if (SDL_Init(SDL_INIT_EVERYTHING) < 0) {
-        std::string err = "Failed to initialize SDL2 Library: ";
+        std::string err = "Failed to load SDL2 Library: ";
         err.append(SDL_GetError());
         throw GraphicsError(err);
     }
@@ -30,7 +30,6 @@ SDL2Mod::SDL2Module::~SDL2Module()
 void SDL2Mod::initWindow()
 {
     Uint32 flags = SDL_WINDOW_RESIZABLE |
-                   SDL_WINDOW_FULLSCREEN |
                    SDL_WINDOW_OPENGL |
                    SDL_WINDOW_MOUSE_FOCUS;
 
@@ -47,6 +46,8 @@ void SDL2Mod::initWindow()
 
     SDL_SetWindowTitle(_window, WINDOW_TITLE);
     std::cout << "SDL2Window correctly initialized" << std::endl;
+
+    initRenderer();
 }
 
 void SDL2Mod::initRenderer()
@@ -64,12 +65,13 @@ void SDL2Mod::initRenderer()
 
 void SDL2Mod::displayWindow()
 {
-    return;
+    SDL_RenderPresent(_renderer);
 }
 
 void SDL2Mod::clearWindow()
 {
-    return;
+    SDL_SetRenderDrawColor(_renderer, 0, 0, 0, 255);
+    SDL_RenderClear(_renderer);
 }
 
 void SDL2Mod::setOpenWindow(bool open)
@@ -84,11 +86,29 @@ bool SDL2Mod::isOpenWindow()
 
 bool SDL2Mod::pollEventWindow(const EventType &event)
 {
+    while (SDL_PollEvent(&_event)) {
+        switch (_event.type)
+        case SDL_QUIT:
+            _isWindowOpen = false;
+            break;
+        }
     return true;
 }
 
 void SDL2Mod::drawShape(const Shape &shape)
 {
+
+    if (shape.type == ShapeType::RECTANGLE) {
+
+        SDL_Rect rectangle{shape.position.x, shape.position.y,
+                           shape.size.x, shape.size.y};
+
+        SDL_SetRenderDrawColor(_renderer, shape.fill_color.r,
+                               shape.fill_color.g,shape.fill_color.b,
+                               shape.fill_color.a);
+
+        SDL_RenderFillRect(_renderer, &rectangle);
+    }
     return;
 }
 

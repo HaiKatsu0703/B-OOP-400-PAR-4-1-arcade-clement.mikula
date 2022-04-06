@@ -9,6 +9,7 @@
 
 #include <string>
 #include <SDL2/SDL.h>
+#include <map>
 #include "Arcade.hpp"
 #include "../Module/IGraphicsModule.hpp"
 
@@ -50,5 +51,10 @@ private:
     SDL_Renderer *_renderer = nullptr;
     bool _isWindowOpen;
     unsigned int _framerateLimit;
+
+    SDL_Event _event;
+    std::map<EventType, SDL_KeyboardEvent> _eventMap {
+
+    };
 };
 
