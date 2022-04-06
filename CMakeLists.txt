@@ -7,7 +7,7 @@ set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ../)
 
 
 add_subdirectory(
-        src/graphics/SFML
+        # src/graphics/SFML
         src/graphics/SDL2
 )
 
@@ -15,9 +15,7 @@ add_executable(
         arcade
             include/Arcade.hpp
             error_handling/CommandLineError.hpp
-            src/graphics/interfaces/IGraphicsModule.hpp
-            error_handling/CommandLineError.hpp
-        module/IGraphicsModule.hpp
+            Module/IGraphicsModule.hpp
 
             src/Main.cpp
 
@@ -33,25 +31,23 @@ target_compile_options(
         -Wall
         -Wextra
         -Weffc++
+        -g3
 )
 
 target_link_libraries(
         arcade PRIVATE
             dl
-            sfml-graphics
-            sfml-window
-            sfml-system
 )
 
 target_include_directories(
         arcade PRIVATE
             error_handling
             include
-            module
+            Module
             src/core
             src/dynamic_load
             src/game
             src/graphics
             src/graphics/interfaces
-            system
+            System
 )

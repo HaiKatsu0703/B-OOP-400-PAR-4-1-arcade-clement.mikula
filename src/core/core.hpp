@@ -9,12 +9,10 @@
 
 #include <string>
 
-#include "Arcade.hpp"
-
-// Graphics directory
-#include "../../system/Rect.hpp"
-#include "../../system/Vector2.hpp"
-#include "../../system/Color.hpp"
+// System directory
+#include "../../System/Rect.hpp"
+#include "../../System/Vector2.hpp"
+#include "../../System/Color.hpp"
 
 #define WINDOW_WIDTH 1000
 #define WINDOW_HEIGHT 1000
@@ -77,7 +75,3 @@ namespace acd
     } Text;
 } // namespace acd
 
-
-// Module Directory
-#include "../../module/IGameModule.hpp"
-#include "../../module/IGraphicsModule.hpp"

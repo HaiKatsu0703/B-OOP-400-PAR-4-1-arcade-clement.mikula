@@ -25,8 +25,6 @@ namespace acd {
     class DynamicLoader;
     class DynamicError;
 
-    class Core;
-
     class IGraphicsModule;
     class IWindow;
     class IShape;
