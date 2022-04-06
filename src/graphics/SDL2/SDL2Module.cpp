@@ -5,24 +5,64 @@
 ** SDL2Module
 */
 
-#include <SDL2/SDL.h>
+#include <iostream>
 #include "SDL2Module.hpp"
 #include "GraphicsError.hpp"
+#include "../../src/core/core.hpp"
 
-void acd::SDL_2::SDL2Module::init()
+SDL2Mod::SDL2Module()
 {
     if (SDL_Init(SDL_INIT_EVERYTHING) < 0) {
-        throw GraphicsError(SDL_GetError());
+        std::string err = "Failed to initialize SDL2 Library: ";
+        err.append(SDL_GetError());
+        throw GraphicsError(err);
     }
+    std::cout << "Init SDL2 Module" << std::endl;
 }
 
-void acd::SDL_2::SDL2Module::stop()
+SDL2Mod::SDL2Module::~SDL2Module()
 {
+    SDL_DestroyWindow(_window);
+    SDL_DestroyRenderer(_renderer);
     SDL_Quit();
 }
 
-extern "C" void init_module() {
+void SDL2Mod::initWindow()
+{
+    Uint32 flags = SDL_WINDOW_RESIZABLE |
+                   SDL_WINDOW_FULLSCREEN |
+                   SDL_WINDOW_OPENGL |
+                   SDL_WINDOW_MOUSE_FOCUS;
+
+    _window = SDL_CreateWindow(WINDOW_TITLE,
+                               SDL_WINDOWPOS_CENTERED,
+                               SDL_WINDOWPOS_CENTERED,
+                               WINDOW_WIDTH, WINDOW_HEIGHT,
+                               flags);
+    if (_window == nullptr) {
+        std::string err = "Failed to create SDL2 Window.";
+        err.append(SDL_GetError());
+        throw GraphicsError(err);
+    }
+
+    SDL_SetWindowTitle(_window, WINDOW_TITLE);
+    std::cout << "SDL2Window correctly initialized" << std::endl;
 }
 
-extern "C" void stop_module() {
+void SDL2Mod::initRenderer()
+{
+    Uint32 flags = SDL_RENDERER_PRESENTVSYNC | SDL_RENDERER_TARGETTEXTURE;
+    Uint32 more_flags = SDL_RENDERER_ACCELERATED | SDL_RENDERER_SOFTWARE;
+    _renderer = SDL_CreateRenderer(_window, -1, flags);
+
+    if (_renderer == nullptr) {
+        std::string err = "Failed to create SDL2 renderer: ";
+        err.append(SDL_GetError());
+        throw GraphicsError(err);
+    }
+}
+
+void SDL2Mod::displayWindow()
+{
+
 }

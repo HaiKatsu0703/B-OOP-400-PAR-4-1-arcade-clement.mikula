@@ -23,7 +23,7 @@ class acd::DynamicLoader {
     public:
     /**
      *
-     * @param file shared object containing the symbols of a module
+     * @param file shared object containing the symbols of a Module
      * @param flags
      */
         DynamicLoader(std::string const &file, int flags);
@@ -39,9 +39,12 @@ class acd::DynamicLoader {
      * @return TargetType
      */
     template<typename TargetType>
-    TargetType load_sym(std::string const &sym);
+    TargetType load_sym(const std::string &sym)
+    {
+        return reinterpret_cast<TargetType>(dlsym(handle, sym.c_str()));
+    }
 
-    private:
+private:
         void *handle;
 };
 
