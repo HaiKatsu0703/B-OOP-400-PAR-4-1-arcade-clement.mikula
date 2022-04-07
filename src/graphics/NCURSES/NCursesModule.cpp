@@ -9,6 +9,7 @@
 
 NCursesModule::NCursesModule()
 {
+    
 }
 
 NCursesModule::~NCursesModule()

@@ -14,7 +14,7 @@ add_library(
 )
 target_link_libraries(
     ncurses
-        ncurses
+        # ncurses
 )
 
 set_target_properties(ncurses PROPERTIES PREFIX "arcade_")

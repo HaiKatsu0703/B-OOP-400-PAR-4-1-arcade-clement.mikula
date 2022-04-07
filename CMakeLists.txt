@@ -7,7 +7,10 @@ set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ../)
 
 
 add_subdirectory(
+        src/graphics/NCURSES
         src/graphics/SFML
+)
+add_subdirectory(
         src/graphics/SDL2
 )
 
