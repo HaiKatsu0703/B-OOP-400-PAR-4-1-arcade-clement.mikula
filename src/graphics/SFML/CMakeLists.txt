@@ -9,12 +9,13 @@ add_library(
         sfml SHARED
         SFMLWindow.hpp
         SFMLWindow.cpp
-        Window.hpp
-        Window.cpp
+        #Window.hpp
+        #Window.cpp
         Game.hpp
         Game.cpp
         Player.hpp
         Player.cpp
+        LibSymbols.cpp
 )
 
 target_link_libraries(

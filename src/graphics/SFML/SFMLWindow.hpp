@@ -13,6 +13,8 @@
 #include "Arcade.hpp"
 #include <iostream>
 
+using SFMLWindow = acd::SFML_::SFMLWindow;
+
 class acd::SFML_::SFMLWindow : public acd::IGraphicsModule
 {
     public:
@@ -20,6 +22,15 @@ class acd::SFML_::SFMLWindow : public acd::IGraphicsModule
         ~SFMLWindow();
         void init();
         void stop();
+
+        void initWindow() override;
+        void drawShape(const Shape &shape) override;
+        void drawText(const Text &text) override;
+        void clearWindow() override;
+        void displayWindow() override;
+        void setOpenWindow(bool open) override;
+        bool isOpenWindow() override;
+        bool pollEventWindow(EventType const &event) override;
 
         //LibType getLibType() const override;
         //GraphicsLib getLibName() const;
