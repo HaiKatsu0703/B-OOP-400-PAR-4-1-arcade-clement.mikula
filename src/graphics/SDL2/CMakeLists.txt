@@ -15,6 +15,8 @@ add_library(
 target_link_libraries(
         sdl2
             SDL2
+            SDL2_ttf
+            SDL2_image
 )
 
 target_include_directories(

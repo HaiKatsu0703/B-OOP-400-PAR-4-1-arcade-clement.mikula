@@ -9,6 +9,7 @@
 
 #define ERROR   84
 #define SUCCESS 0
+#define FONT_PATH "assets/ArcadeClassic.ttf"
 
 /**
  * @mainpage Arcade
