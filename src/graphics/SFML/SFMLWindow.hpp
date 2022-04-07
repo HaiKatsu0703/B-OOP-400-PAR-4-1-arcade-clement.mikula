@@ -8,6 +8,10 @@
 #ifndef SFMLWINDOW_HPP_
 #define SFMLWINDOW_HPP_
 
+#include <SFML/Window.hpp>
+#include <SFML/Graphics.hpp>
+#include <SFML/System.hpp>
+
 #include "../../Module/IGraphicsModule.hpp"
 //#include "DynamicLoader.hpp"
 #include "Arcade.hpp"
@@ -20,8 +24,6 @@ class acd::SFML_::SFMLWindow : public acd::IGraphicsModule
     public:
         SFMLWindow();
         ~SFMLWindow();
-        void init();
-        void stop();
 
         void initWindow() override;
         void drawShape(const Shape &shape) override;
@@ -36,6 +38,7 @@ class acd::SFML_::SFMLWindow : public acd::IGraphicsModule
         //GraphicsLib getLibName() const;
 
     private:
+        sf::RenderWindow _window;
         LibType _type = GRAPHIC_LIB;
         GraphicsLib _name = SFML;
         //acd::DynamicLoader _dynamicload;

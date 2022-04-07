@@ -9,8 +9,8 @@ add_library(
         sfml SHARED
         SFMLWindow.hpp
         SFMLWindow.cpp
-        #Window.hpp
-        #Window.cpp
+        Window.hpp
+        Window.cpp
         Game.hpp
         Game.cpp
         Player.hpp
