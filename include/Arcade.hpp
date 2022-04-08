@@ -22,6 +22,8 @@ namespace acd {
 
     class CommandLineError;
     class GraphicsError;
+    class GameError;
+    class SystemError;
 
     class DynamicLoader;
     class DynamicError;
@@ -50,6 +52,9 @@ namespace acd {
     namespace NCurses {
         class Window;
     }
+
+    class Nibbler;
+    class Player;
 
 
     /**

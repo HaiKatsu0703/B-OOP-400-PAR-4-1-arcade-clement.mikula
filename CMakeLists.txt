@@ -3,12 +3,13 @@ cmake_minimum_required(VERSION 3.17)
 project(arcade)
 
 set(CMAKE_CXX_STANDARD 20)
-set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ../)
+set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ..)
 
 
 add_subdirectory(
         # src/graphics/SFML
         src/graphics/SDL2
+        src/game/Nibbler
 )
 
 add_executable(
@@ -18,6 +19,7 @@ add_executable(
             Module/IGraphicsModule.hpp
 
             src/Main.cpp
+            src/game_loop.cpp
 
             error_handling/DynamicError.hpp
             src/dynamic_load/DynamicLoader.hpp

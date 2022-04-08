@@ -14,19 +14,19 @@
 #include "../error_handling/SystemError.hpp"
 
 template <typename T>
-inline acd::Vector2<T> operator +(const acd::Vector2<T> &left, const acd::Vector2<T> &right)
+acd::Vector2<T> operator +(const acd::Vector2<T> &left, const acd::Vector2<T> &right)
 {
     return {left.x + right.x, left.y + right.y};
 }
 
 template <typename T>
-inline acd::Vector2<T> operator -(const acd::Vector2<T> &left, const acd::Vector2<T> &right)
+acd::Vector2<T> operator -(const acd::Vector2<T> &left, const acd::Vector2<T> &right)
 {
     return {left.x - right.x, left.y - right.y};
 }
 
 template <typename T>
-inline acd::Vector2<T> operator +=(acd::Vector2<T> &left, const acd::Vector2<T> &right)
+acd::Vector2<T> operator +=(acd::Vector2<T> &left, const acd::Vector2<T> &right)
 {
     left.x += right.x;
     left.y += right.y;
@@ -34,7 +34,7 @@ inline acd::Vector2<T> operator +=(acd::Vector2<T> &left, const acd::Vector2<T> 
 }
 
 template <typename T>
-inline acd::Vector2<T> operator -=(acd::Vector2<T> &left, const acd::Vector2<T> &right)
+acd::Vector2<T> operator -=(acd::Vector2<T> &left, const acd::Vector2<T> &right)
 {
     left.x -= right.x;
     left.y -= right.y;
@@ -42,19 +42,19 @@ inline acd::Vector2<T> operator -=(acd::Vector2<T> &left, const acd::Vector2<T> 
 }
 
 template <typename T>
-inline acd::Vector2<T> operator *(const acd::Vector2<T> &left, T right)
+acd::Vector2<T> operator *(const acd::Vector2<T> &left, T right)
 {
     return {left.x * right, left.y * right};
 }
 
 template <typename T>
-inline acd::Vector2<T> operator *(T left, const acd::Vector2<T> &right)
+acd::Vector2<T> operator *(T left, const acd::Vector2<T> &right)
 {
     return {right.x * left, right.y * left};
 }
 
 template <typename T>
-inline acd::Vector2<T> operator /(const acd::Vector2<T> &left, T right)
+acd::Vector2<T> operator /(const acd::Vector2<T> &left, T right)
 {
     if (right == 0)
         throw acd::SystemError("Dividing by zero");
@@ -62,26 +62,26 @@ inline acd::Vector2<T> operator /(const acd::Vector2<T> &left, T right)
 }
 
 template <typename T>
-inline bool operator ==(const acd::Vector2<T> &left, const acd::Vector2<T> &right)
+bool operator ==(const acd::Vector2<T> &left, const acd::Vector2<T> &right)
 {
     return ((left.x == right.x) && (left.y == right.y));
 }
 
 template <typename T>
-inline bool operator !=(const acd::Vector2<T> &left, const acd::Vector2<T> &right)
+bool operator !=(const acd::Vector2<T> &left, const acd::Vector2<T> &right)
 {
     return !(left == right);
 }
 
 template <typename T>
-inline void operator ++(acd::Vector2<T>& left)
+void operator ++(acd::Vector2<T>& left)
 {
     left.x += 1;
     left.y += 1;
 }
 
 template <typename T>
-inline void operator --(acd::Vector2<T>& left)
+void operator --(acd::Vector2<T>& left)
 {
     left.x -= 1;
     left.y -= 1;

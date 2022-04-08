@@ -1,0 +1,24 @@
+cmake_minimum_required(VERSION 3.17)
+
+project(arcade)
+
+set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_LIBRARY_OUTPUT_DIRECTORY ../lib)
+
+add_library(
+        nibbler SHARED
+        Nibbler.cpp
+        Nibbler.hpp
+        LibSymbols.cpp
+)
+
+target_include_directories(
+        nibbler PRIVATE
+        ../../../error_handling
+        ../../../src/core
+        ../../../include
+        ../../../System
+        ../../../Module
+)
+
+set_target_properties(nibbler PROPERTIES PREFIX "arcade_")
