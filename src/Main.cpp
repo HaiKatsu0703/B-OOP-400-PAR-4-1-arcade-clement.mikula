@@ -14,19 +14,20 @@
 
 void errorHandling(int ac)
 {
-    if (ac != 2) {
+    if (ac != 2 && ac != 3) {
         throw acd::CommandLineError("Wrong number of arguments");
     }
 }
 
 void usage()
 {
-    std::cout << "To start playing, use the command `./arcade library_name.so`." << std::endl;
-    std::cout << "Available libraries :" << std::endl
-                << "\tarcade_sdl2.so" << std::endl
-                << "\tarcade_ncurses.so" << std::endl
-                << "\tarcade_sfml.so" << std::endl;
-    std::cout << "For example : ./arcade arcade_sfml.so" << std::endl;
+    std::cout << "To start playing, use the command `./arcade library_name.so`"
+        << "at the root of the repository." << std::endl
+        << "Available libraries :" << std::endl
+        << "\tarcade_sdl2.so" << std::endl
+        << "\tarcade_ncurses.so" << std::endl
+        << "\tarcade_sfml.so" << std::endl
+        << "For example : ./arcade arcade_sfml.so" << std::endl;
 
 }
 
@@ -54,9 +55,10 @@ void initArcade(const std::string &firstLib)
                         "Welcome to our Arcade machine !",
                         acd::Color::WHITE(),
                         50};
+    acd::EventType event;
 
     while (_graphics->isOpenWindow()) {
-        _graphics->pollEventWindow(acd::EventType::MOVE_FORWARD);
+        _graphics->pollEventWindow(event);
         _graphics->clearWindow();
         _graphics->drawText(menuTitle);
         _graphics->drawShape(rect);
