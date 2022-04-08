@@ -31,7 +31,7 @@ public:
     void clearWindow() override;
     void setOpenWindow(bool open) override;
     bool isOpenWindow() override;
-    bool pollEventWindow(EventType const &event) override;
+    bool pollEventWindow(EventType &event) override;
     void drawShape(const Shape &shape) override;
     void drawText(const Text &text) override;
 
@@ -56,13 +56,38 @@ private:
     bool _isWindowOpen;
 
     SDL_Renderer *_renderer = nullptr;
+    std::vector<SDL_Texture *> _allTextures;
 
-    SDL_Event _event;
-    std::map<EventType, SDL_KeyboardEvent> _eventMap {
 
+    std::map<SDL_Keycode, EventType> _eventMap {
+            {SDLK_UP, MOVE_FORWARD},
+            {SDLK_DOWN, MOVE_BACKWARD},
+            {SDLK_LEFT, MOVE_LEFT},
+            {SDLK_RIGHT, MOVE_RIGHT},
+            {SDLK_SPACE, ACTION},
+            {SDLK_RETURN, CONFIRM},
+            {SDLK_p, PAUSE},
+            {SDLK_r, RESTART},
+            {SDLK_f, PREV_GAME},
+            {SDLK_g, NEXT_GAME},
+            {SDLK_v, PREV_GRAPHICS},
+            {SDLK_b, NEXT_GRAPHICS}
     };
 
-    std::vector<SDL_Texture *> _allTextures;
+    std::map<SDL_Keycode, bool> _keyStates {
+            {SDLK_UP, false},       // MOVE_FORWARD
+            {SDLK_DOWN, false},     // MOVE_BACKWARD
+            {SDLK_LEFT, false},     // MOVE_LEFT
+            {SDLK_RIGHT, false},    // MOVE_RIGHT
+            {SDLK_SPACE, false},    // ACTION
+            {SDLK_RETURN, false},   // CONFIRM
+            {SDLK_p, false},        // PAUSE
+            {SDLK_r, false},        // RESTART
+            {SDLK_f, false},        // PREV_GAME
+            {SDLK_g, false},        // NEXT_GAME
+            {SDLK_v, false},        // PREV_GRAPHICS
+            {SDLK_b, false}         // NEXT_GRAPHICS
+    };
 
 };
 
