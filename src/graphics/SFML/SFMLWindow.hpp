@@ -13,8 +13,8 @@
 #include <SFML/System.hpp>
 
 #include "../../Module/IGraphicsModule.hpp"
-//#include "DynamicLoader.hpp"
 #include "Arcade.hpp"
+#include "Game.hpp"
 #include <iostream>
 
 using SFMLWindow = acd::SFML_::SFMLWindow;
@@ -26,22 +26,23 @@ class acd::SFML_::SFMLWindow : public acd::IGraphicsModule
         ~SFMLWindow();
 
         void initWindow() override;
-        void drawShape(const Shape &shape) override;
-        void drawText(const Text &text) override;
+        void drawShape(Shape &shape) override;
+        void drawText(Text &text) override;
         void clearWindow() override;
         void displayWindow() override;
         void setOpenWindow(bool open) override;
         bool isOpenWindow() override;
-        bool pollEventWindow(EventType const &event) override;
-
-        //LibType getLibType() const override;
-        //GraphicsLib getLibName() const;
+        bool pollEventWindow(EventType &event) override;
+        acd::EventType getKeyPressed(sf::Event &event);
+        void closeWindow() override;
+        void display_player();
 
     private:
         sf::RenderWindow _window;
         LibType _type = GRAPHIC_LIB;
         GraphicsLib _name = SFML;
-        //acd::DynamicLoader _dynamicload;
+        sf::Event _event;
+        Game _game;
 };
 
 #endif /* !SFMLWINDOW_HPP_ */

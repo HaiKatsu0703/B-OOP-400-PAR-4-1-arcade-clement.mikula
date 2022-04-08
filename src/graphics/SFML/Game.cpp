@@ -75,7 +75,7 @@ void acd::SFML_::Game::init_player()
     sprite.setTexture(texture);
     sprite.scale(sf::Vector2f(4, 4));
     sprite.setPosition(675, 345);
-    //this->_player.set_texture(texture);
+    this->_player.set_texture(texture);
     this->_player.set_sprite(sprite);
 }
 
@@ -126,4 +126,9 @@ bool acd::SFML_::Game::check_map()
         return false;
         }
     return true;
+}
+
+sf::Sprite acd::SFML_::Game::get_player()
+{
+    return this->_player.get_sprite();
 }

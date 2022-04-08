@@ -40,26 +40,37 @@ void initArcade(const std::string &firstLib)
     _graphics->initWindow();
     _graphics->setOpenWindow(true);
 
-    acd::Vector2i rectSize(50, 50);
-    acd::Shape rect{{WINDOW_WIDTH / 2 - rectSize.x / 2,
-                     WINDOW_HEIGHT / 2 - rectSize.y / 2},
-                    {50, 50},
-                    acd::IntRect(0, 0, rectSize),
-                    acd::Color::CYAN(),
-                    acd::Color::CYAN(),
-                    acd::ShapeType::RECTANGLE};
-
-    acd::Vector2i menuTitlePosition{WINDOW_WIDTH, 0};
-    acd::Text menuTitle{menuTitlePosition,
-                        "Welcome to our Arcade machine !",
-                        acd::Color::WHITE(),
-                        50};
-
+    //acd::Vector2i rectSize(50, 50);
+    //acd::Shape rect{{WINDOW_WIDTH / 2 - rectSize.x / 2,
+    //                 WINDOW_HEIGHT / 2 - rectSize.y / 2},
+    //                {50, 50},
+    //                acd::IntRect(0, 0, rectSize),
+    //                acd::Color::CYAN(),
+    //                acd::Color::CYAN(),
+    //                acd::ShapeType::RECTANGLE};
+//
+    //acd::Vector2i menuTitlePosition{WINDOW_WIDTH, 0};
+    //acd::Text menuTitle{menuTitlePosition,
+    //                    "Welcome to our Arcade machine !",
+    //                    acd::Color::WHITE(),
+    //                    50};
+    
+    acd::EventType event;
     while (_graphics->isOpenWindow()) {
-        _graphics->pollEventWindow(acd::EventType::MOVE_FORWARD);
+        
+        while (_graphics->pollEventWindow(event)) {
+            if (event == acd::EventType::CLOSE_WINDOW){
+                _graphics->closeWindow();
+                break;
+            }
+        }
+        if (event == acd::EventType::CLOSE_WINDOW)
+            break;
+
         _graphics->clearWindow();
-        _graphics->drawText(menuTitle);
-        _graphics->drawShape(rect);
+        _graphics->displayWindow();
+        //_graphics->drawText(menuTitle);
+        //_graphics->drawShape(rect);
         _graphics->displayWindow();
     }
     delete _graphics;
