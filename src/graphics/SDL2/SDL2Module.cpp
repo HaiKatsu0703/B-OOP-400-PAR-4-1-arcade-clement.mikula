@@ -5,31 +5,171 @@
 ** SDL2Module
 */
 
-#include <SDL2/SDL.h>
+#include <iostream>
 #include "SDL2Module.hpp"
 #include "GraphicsError.hpp"
 
-acd::SDL_2::SDL2Module::SDL2Module()
+SDL2Mod::SDL2Module()
 {
-    if (SDL_Init(SDL_INIT_EVERYTHING) < 0) {
+    if (SDL_Init(SDL_INIT_EVERYTHING) < 0)
+        throw GraphicsError(SDL_GetError());
+    std::cout << "Init SDL2 Module" << std::endl;
+
+    if (TTF_Init() < 0)
+        throw GraphicsError(SDL_GetError());
+    std::cout << "Init SDL2_ttf module" << std::endl;
+}
+
+SDL2Mod::SDL2Module::~SDL2Module()
+{
+    SDL_DestroyWindow(_window);
+    SDL_DestroyRenderer(_renderer);
+    SDL_Quit();
+
+    freeTextures(_allTextures);
+    TTF_Quit();
+}
+
+void SDL2Mod::initWindow()
+{
+    Uint32 flags = SDL_WINDOW_RESIZABLE
+                   | SDL_WINDOW_OPENGL
+                   | SDL_WINDOW_MOUSE_FOCUS;
+
+    _window = SDL_CreateWindow(WINDOW_TITLE,
+                               SDL_WINDOWPOS_CENTERED,
+                               SDL_WINDOWPOS_CENTERED,
+                               WINDOW_WIDTH, WINDOW_HEIGHT,
+                               flags);
+    if (_window == nullptr) {
+        std::string error = SDL_GetError();
+        throw GraphicsError(error);
+    }
+
+    SDL_SetWindowTitle(_window, WINDOW_TITLE);
+    std::cout << "SDL2Window correctly initialized" << std::endl;
+
+    initRenderer();
+    SDL_SetRenderDrawBlendMode(_renderer, SDL_BLENDMODE_BLEND);
+}
+
+void SDL2Mod::initRenderer()
+{
+    Uint32 flags = SDL_RENDERER_PRESENTVSYNC
+            | SDL_RENDERER_TARGETTEXTURE;
+    _renderer = SDL_CreateRenderer(_window, -1, flags);
+
+    if (_renderer == nullptr) {
         throw GraphicsError(SDL_GetError());
     }
 }
 
-acd::SDL_2::SDL2Module::~SDL2Module()
+
+SDL_Color SDL2Mod::convertColor(const acd::Color &color)
 {
-    SDL_Quit();
+    return {color.r, color.g, color.b, color.a};
 }
 
-void acd::SDL_2::SDL2Module::display()
+void SDL2Mod::displayWindow()
 {
-
+    SDL_RenderPresent(_renderer);
 }
 
-extern "C" acd::IGraphicsModule *init_module() {
-    return new acd::SDL_2::SDL2Module;
+void SDL2Mod::clearWindow()
+{
+    SDL_SetRenderDrawColor(_renderer, 0, 0, 0, 255);
+    SDL_RenderClear(_renderer);
 }
 
-extern "C" void stop_module(acd::SDL_2::SDL2Module *module) {
-    delete module;
+void SDL2Mod::setOpenWindow(bool open)
+{
+    _isWindowOpen = open;
+}
+
+bool SDL2Mod::isOpenWindow()
+{
+    return _isWindowOpen;
+}
+
+bool SDL2Mod::pollEventWindow(const EventType &event)
+{
+    while (SDL_PollEvent(&_event)) {
+        switch (_event.type)
+        case SDL_QUIT:
+            _isWindowOpen = false;
+            break;
+        }
+    return true;
+}
+
+void SDL2Mod::drawShape(const Shape &shape)
+{
+    if (_renderer == nullptr)
+        throw std::logic_error("SDL2 Renderer not initialized.");
+
+    if (shape.type == ShapeType::RECTANGLE) {
+
+        SDL_Rect rectangle{shape.position.x, shape.position.y,
+                           shape.size.x, shape.size.y};
+
+        SDL_SetRenderDrawColor(_renderer, shape.fill_color.r,
+                               shape.fill_color.g,shape.fill_color.b,
+                               shape.fill_color.a);
+
+        SDL_RenderFillRect(_renderer, &rectangle);
+    }
+    return;
+}
+
+void SDL2Mod::drawText(const Text &text)
+{
+    std::cout << "A\n";
+    TTF_Font *font = TTF_OpenFont(FONT_PATH, text.character_size);
+
+    if (font == nullptr)
+        throw GraphicsError("SDL2: Failed to open the specified font.");
+
+    std::cout << "B\n";
+    SDL_Surface *newText = TTF_RenderText_Blended(font,
+                                                text.string.c_str(),
+                                                convertColor(text.color));
+
+    if (newText == nullptr)
+        throw GraphicsError("SDL2: Failed to create a text Surface.");
+    std::cout << "C\n";
+    SDL_Texture *newTexture = SDL_CreateTextureFromSurface(_renderer,
+                                                           newText);
+
+    if (newTexture == nullptr)
+        throw GraphicsError("SDL2: Failed to create a text Texture.");
+
+    std::cout << "D\n";
+    SDL_Rect position{text.position.x,
+                      text.position.y};
+
+    if (SDL_QueryTexture(newTexture, nullptr, nullptr, &position.w, &position.h) < 0)
+        throw GraphicsError("SDL2: Failed to query the attributes of a texture");
+    _allTextures.push_back(newTexture);
+
+    position.x = (text.position.x - position.w) / 2;
+
+    TTF_CloseFont(font);
+    SDL_FreeSurface(newText);
+
+    SDL_RenderCopy(_renderer, newTexture, nullptr, &position);
+}
+
+void SDL2Mod::freeSurfaces(std::vector<SDL_Surface *> surfaces)
+{
+    for (std::vector<SDL_Surface *>::iterator i = surfaces.begin();
+    i != surfaces.end(); i++) {
+        SDL_FreeSurface(*i);
+    }
+}
+
+void SDL2Mod::freeTextures(std::vector<SDL_Texture *> textures) {
+    for (std::vector<SDL_Texture *>::iterator i = textures.begin();
+         i != textures.end(); i++) {
+        SDL_DestroyTexture(*i);
+    }
 }

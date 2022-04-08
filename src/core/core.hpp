@@ -75,7 +75,3 @@ namespace acd
     } Text;
 } // namespace acd
 
-
-// Module Directory
-#include "../Module/IGameModule.hpp"
-#include "../Module/IGraphicsModule.hpp"

@@ -46,7 +46,7 @@ namespace acd
                  *
                  * @param window
                  */
-                virtual void drawShape(Shape &shape) = 0;
+                virtual void drawShape(const Shape &shape) = 0;
             /// SHAPE MANAGEMENT <
 
             /// TEXT MANAGEMENT >
@@ -67,7 +67,7 @@ namespace acd
                  *
                  * @param window
                  */
-                virtual void drawText(Text &text) = 0;
+                virtual void drawText(const Text &text) = 0;
             /// TEXT MANAGEMENT <
 
             /// WINDOW MANAGEMENT >
@@ -107,7 +107,7 @@ namespace acd
                  * @return true if has event
                  * @return false is has not event
                  */
-                virtual bool pollEventWindow(EventType &event) = 0;
+                virtual bool pollEventWindow(EventType const &event) = 0;
 
             /// WINDOW MANAGEMENT <
     }; // class GraphicsModule
