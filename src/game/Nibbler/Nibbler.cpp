@@ -105,7 +105,7 @@ void acd::Nibbler::initSnake()
 
 void acd::Nibbler::moveSnake(const EventType &direction)
 {
-    size_t it = _snake.size();
+    size_t it = _snake.size() - 1;
     switch(direction) {
         case MOVE_FORWARD:
             if (_lastDirection != direction && _lastDirection != EventType::MOVE_BACKWARD) {
@@ -127,6 +127,7 @@ void acd::Nibbler::moveSnake(const EventType &direction)
         case MOVE_LEFT:
             if (_lastDirection != direction && _lastDirection != EventType::MOVE_RIGHT) {
                 for (; it > 0; --it) {
+                    std::cout << it << std::endl;
                     _snake.at(it).position = _snake.at(it - 1).position;
                 }
                 _snake.front().position.x -= SNAKE_BLOCK;
@@ -154,6 +155,7 @@ void acd::Nibbler::initFood()
 {
     _food.position = generateFoodPos();
 }
+
 acd::Vector2i acd::Nibbler::generateFoodPos()
 {
     return {0, 0};

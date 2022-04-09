@@ -27,7 +27,7 @@ void game_loop(acd::IGraphicsModule *graphics, acd::IGameModule *game)
 {
     std::vector<acd::Shape> shapeMap;
     std::vector<acd::Text> textMap;
-    acd::EventType event;
+    acd::EventType event = acd::EventType::NONE;
 
     while (graphics->isOpenWindow()) {
         graphics->pollEventWindow(event);
@@ -37,5 +37,6 @@ void game_loop(acd::IGraphicsModule *graphics, acd::IGameModule *game)
         drawShapes(graphics, shapeMap);
         drawTextLayer(graphics, textMap);
         graphics->displayWindow();
+        game->update(event);
     }
 }
