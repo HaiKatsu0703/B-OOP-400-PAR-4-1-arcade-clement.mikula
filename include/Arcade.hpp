@@ -51,6 +51,7 @@ namespace acd {
 
     namespace NCurses {
         class Window;
+        class Module;
     }
 
     class Nibbler;
