@@ -14,6 +14,7 @@
 #include <SDL2/SDL.h>
 #include <SDL2/SDL_ttf.h>
 #include <SDL2/SDL_render.h>
+#include <SDL2/SDL2_gfxPrimitives.h>
 
 #include "../../../include/Arcade.hpp"
 #include "../../../Module/IGraphicsModule.hpp"
@@ -39,6 +40,9 @@ public:
     void initRenderer();
 
     SDL_Color convertColor(const Color &color);
+
+    void drawRectangle(const Shape &shape);
+    void drawCircle(const Shape &shape);
 
     void freeSurfaces(std::vector<SDL_Surface *> surfaces);
     void freeTextures(std::vector<SDL_Texture *> textures);
