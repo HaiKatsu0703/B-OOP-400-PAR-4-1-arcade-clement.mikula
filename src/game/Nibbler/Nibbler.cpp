@@ -8,7 +8,7 @@
 #include <iostream>
 #include "Nibbler.hpp"
 
-acd::Nibbler::Nibbler() : _lastDirection(acd::EventType::MOVE_FORWARD)
+acd::Nibbler::Nibbler()
 {
 }
 
@@ -69,6 +69,7 @@ void acd::Nibbler::startGame()
     initFood();
     _inMenu = false;
     _inGame = true;
+    _lastDirection = EventType::MOVE_FORWARD;
 }
 
 void acd::Nibbler::addBlock(const Color &fillColor,
@@ -152,15 +153,10 @@ void acd::Nibbler::moveShape(Shape &shape, const Vector2i &position)
 void acd::Nibbler::initFood()
 {
     _food.position = generateFoodPos();
-    _food.size = {10, 10};
-    _food.rect = {10, 10, _food.position};
-    _food.outline_color = Color::DARK_RED();
-    _food.fill_color = Color::RED();
-    _food.type = ShapeType::RECTANGLE;
 }
 acd::Vector2i acd::Nibbler::generateFoodPos()
 {
-
+    return {0, 0};
 }
 
 void acd::Nibbler::initGameMap()

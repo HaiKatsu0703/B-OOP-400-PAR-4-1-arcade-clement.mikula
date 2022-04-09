@@ -10,6 +10,7 @@
 #include <string>
 #include <vector>
 
+#include "../../../System/Color.hpp"
 #include "../../../System/Vector2.hpp"
 #include "../../../System/Rect.hpp"
 #include "../../core/core.hpp"
@@ -55,7 +56,15 @@ namespace acd
 
     private:
         std::vector<Shape> _snake;
-        Shape _food;
+        Vector2i _foodSize{10, 10};
+        Shape _food {
+                {0, 0},
+                _foodSize,
+                {10, 10, _foodSize},
+                Color::DARK_RED(),
+                Color::RED(),
+                ShapeType::RECTANGLE
+        };
         std::vector<Shape> _map;
         std::vector<Text> _gameInfo;
         EventType _lastDirection;
