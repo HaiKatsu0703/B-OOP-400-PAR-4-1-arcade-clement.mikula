@@ -7,7 +7,6 @@
 
 #include <iostream>
 #include "SDL2Module.hpp"
-#include "GraphicsError.hpp"
 
 SDL2Mod::SDL2Module()
 {
@@ -91,13 +90,31 @@ bool SDL2Mod::isOpenWindow()
     return _isWindowOpen;
 }
 
-bool SDL2Mod::pollEventWindow(const EventType &event)
+bool SDL2Mod::pollEventWindow(EventType &event)
 {
+    SDL_Event _event;
     while (SDL_PollEvent(&_event)) {
-        switch (_event.type)
-        case SDL_QUIT:
-            _isWindowOpen = false;
-            break;
+        switch (_event.type) {
+            case SDL_QUIT:
+                _isWindowOpen = false;
+                event = acd::EventType::CLOSE_WINDOW;
+                break;
+
+            case SDL_KEYDOWN:
+                if (_keyStates.contains(_event.key.keysym.sym))
+                {
+                    _keyStates[_event.key.keysym.sym] = true;
+                }
+
+                break;
+
+            case SDL_KEYUP:
+                if (_keyStates.contains(_event.key.keysym.sym)){
+                    _keyStates[_event.key.keysym.sym] = false;
+                    event = _eventMap[_event.key.keysym.sym];
+                }
+                break;
+            }
         }
     return true;
 }
@@ -108,42 +125,57 @@ void SDL2Mod::drawShape(const Shape &shape)
         throw std::logic_error("SDL2 Renderer not initialized.");
 
     if (shape.type == ShapeType::RECTANGLE) {
+        drawRectangle(shape);
+    } else
+        drawCircle(shape);
+}
 
-        SDL_Rect rectangle{shape.position.x, shape.position.y,
-                           shape.size.x, shape.size.y};
+void SDL2Mod::drawRectangle(const Shape &shape)
+{
+    SDL_Rect rectangle{shape.position.x, shape.position.y,
+                       shape.size.x, shape.size.y};
 
-        SDL_SetRenderDrawColor(_renderer, shape.fill_color.r,
-                               shape.fill_color.g,shape.fill_color.b,
+    SDL_SetRenderDrawColor(_renderer, shape.fill_color.r,
+                               shape.fill_color.g, shape.fill_color.b,
                                shape.fill_color.a);
+    SDL_RenderFillRect(_renderer, &rectangle);
 
-        SDL_RenderFillRect(_renderer, &rectangle);
-    }
-    return;
+    SDL_SetRenderDrawColor(_renderer, shape.outline_color.r,
+                           shape.outline_color.g, shape.outline_color.b,
+                           shape.fill_color.a);
+    SDL_RenderDrawRect(_renderer, &rectangle);
+}
+
+void SDL2Mod::drawCircle(const Shape &shape)
+{
+    filledCircleRGBA(_renderer, shape.position.x, shape.position.y,
+                      shape.size.x, shape.fill_color.r, shape.fill_color.g,
+                      shape.fill_color.b, shape.fill_color.a);
+
+    circleRGBA(_renderer, shape.position.x, shape.position.y,
+                shape.size.x, shape.fill_color.r, shape.fill_color.g,
+               shape.fill_color.b, shape.fill_color.a);
 }
 
 void SDL2Mod::drawText(const Text &text)
 {
-    std::cout << "A\n";
     TTF_Font *font = TTF_OpenFont(FONT_PATH, text.character_size);
 
     if (font == nullptr)
         throw GraphicsError("SDL2: Failed to open the specified font.");
 
-    std::cout << "B\n";
     SDL_Surface *newText = TTF_RenderText_Blended(font,
                                                 text.string.c_str(),
                                                 convertColor(text.color));
 
     if (newText == nullptr)
         throw GraphicsError("SDL2: Failed to create a text Surface.");
-    std::cout << "C\n";
     SDL_Texture *newTexture = SDL_CreateTextureFromSurface(_renderer,
                                                            newText);
 
     if (newTexture == nullptr)
         throw GraphicsError("SDL2: Failed to create a text Texture.");
 
-    std::cout << "D\n";
     SDL_Rect position{text.position.x,
                       text.position.y};
 

@@ -107,7 +107,7 @@ namespace acd
                  * @return true if has event
                  * @return false is has not event
                  */
-                virtual bool pollEventWindow(EventType const &event) = 0;
+                virtual bool pollEventWindow(EventType &event) = 0;
 
             /// WINDOW MANAGEMENT <
     }; // class GraphicsModule
