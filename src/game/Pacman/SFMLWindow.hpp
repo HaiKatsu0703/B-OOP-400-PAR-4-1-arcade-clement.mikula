@@ -36,9 +36,11 @@ class acd::SFML_::SFMLWindow : public acd::IGraphicsModule
         acd::EventType getKeyPressed(sf::Event &event);
         void closeWindow() override;
         void player();
+        bool get_map();
 
     private:
         acd::Shape _player;
+        acd::Text _map;
         sf::RenderWindow _window;
         LibType _type = GRAPHIC_LIB;
         GraphicsLib _name = SFML;

@@ -36,11 +36,5 @@ target_include_directories(
         ../../../Module
             ../interfaces
 )
-target_link_libraries(
-        pacman
-            sfml-graphics
-            sfml-window
-            sfml-system
-)
 
 set_target_properties(pacman PROPERTIES PREFIX "arcade_")

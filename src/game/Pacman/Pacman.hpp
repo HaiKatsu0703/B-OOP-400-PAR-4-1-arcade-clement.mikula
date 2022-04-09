@@ -19,9 +19,9 @@
 namespace acd
 {
     /**
-     * @class acd::Nibbler
+     * @class acd::Pacman
      *
-     * @brief This class handles the rules of the Nibbler
+     * @brief This class handles the rules of the Pacman
      * game.
      */
     class Pacman : public IGameModule
@@ -29,12 +29,14 @@ namespace acd
     public:
         Pacman();
         ~Pacman();
-        void update() override;
-        void update(EventType last_event) override;
-        void startGame() override;
+        void update();
+        void update(EventType last_event);
+        void startGame();
         std::vector<Shape> getRenderShape() const;
         std::vector<Text> getRenderText() const;
+        void init_player();
+    
     private:
-
+        acd::Shape _player;
     }; // class GraphicsModule
 } // namespace acd

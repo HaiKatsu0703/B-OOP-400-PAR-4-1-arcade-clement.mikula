@@ -9,8 +9,8 @@ set(CMAKE_LIBRARY_OUTPUT_DIRECTORY  ../lib)
 
 add_subdirectory(
         src/game/Pacman
-        #src/graphics/SDL2
         src/game/Nibbler
+        #src/graphics/SDL2
 )
 
 add_executable(
@@ -55,22 +55,22 @@ target_include_directories(
             System
 )
 
-add_library(
-        nibbler SHARED
-        src/game/Nibbler/Nibbler.cpp
-        src/game/Nibbler/Nibbler.hpp
-        src/game/Nibbler/LibSymbols.cpp
-)
-
-target_include_directories(
-        nibbler PRIVATE
-        error_handling
-        include
-        Module
-        src/core
-        src/dynamic_load
-        src/game
-        System
-)
-
-set_target_properties(nibbler PROPERTIES PREFIX "arcade_")
+#add_library(
+#        nibbler SHARED
+#        src/game/Nibbler/Nibbler.cpp
+#        src/game/Nibbler/Nibbler.hpp
+#        src/game/Nibbler/LibSymbols.cpp
+#)
+#
+#target_include_directories(
+#        nibbler PRIVATE
+#        error_handling
+#        include
+#        Module
+#        src/core
+#        src/dynamic_load
+#        src/game
+#        System
+#)
+#
+#set_target_properties(nibbler PROPERTIES PREFIX "arcade_")
