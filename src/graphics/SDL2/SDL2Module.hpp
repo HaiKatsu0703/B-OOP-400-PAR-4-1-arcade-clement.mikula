@@ -34,8 +34,8 @@ public:
     void setOpenWindow(bool open) override;
     bool isOpenWindow() override;
     bool pollEventWindow(EventType &event) override;
-    void drawShape(const Shape &shape) override;
-    void drawText(const Text &text) override;
+    void drawShape(Shape &shape) override;
+    void drawText(Text &text) override;
 
     void initRenderer();
 

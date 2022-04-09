@@ -121,7 +121,7 @@ bool SDL2Mod::pollEventWindow(EventType &event)
     return true;
 }
 
-void SDL2Mod::drawShape(const Shape &shape)
+void SDL2Mod::drawShape(Shape &shape)
 {
     if (_renderer == nullptr)
         throw std::logic_error("SDL2 Renderer not initialized.");
@@ -159,7 +159,7 @@ void SDL2Mod::drawCircle(const Shape &shape)
                shape.fill_color.b, shape.fill_color.a);
 }
 
-void SDL2Mod::drawText(const Text &text)
+void SDL2Mod::drawText(Text &text)
 {
     TTF_Font *font = TTF_OpenFont(FONT_PATH, text.character_size);
 
