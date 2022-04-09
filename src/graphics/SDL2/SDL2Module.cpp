@@ -101,21 +101,23 @@ bool SDL2Mod::pollEventWindow(EventType &event)
                 break;
 
             case SDL_KEYDOWN:
-                if (_keyStates.contains(_event.key.keysym.sym))
-                {
+                if (_keyStates.contains(_event.key.keysym.sym)) {
                     _keyStates[_event.key.keysym.sym] = true;
                 }
 
                 break;
 
             case SDL_KEYUP:
-                if (_keyStates.contains(_event.key.keysym.sym)){
+                if (_keyStates.contains(_event.key.keysym.sym)) {
                     _keyStates[_event.key.keysym.sym] = false;
                     event = _eventMap[_event.key.keysym.sym];
                 }
                 break;
-            }
+            default:
+                event = acd::EventType::NONE;
+                break;
         }
+    }
     return true;
 }
 

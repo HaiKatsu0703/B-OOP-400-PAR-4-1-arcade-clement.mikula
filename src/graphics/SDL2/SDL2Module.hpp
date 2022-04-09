@@ -65,6 +65,7 @@ private:
 
 
     std::map<SDL_Keycode, EventType> _eventMap {
+            {SDLK_q, CLOSE_WINDOW},
             {SDLK_UP, MOVE_FORWARD},
             {SDLK_DOWN, MOVE_BACKWARD},
             {SDLK_LEFT, MOVE_LEFT},
@@ -80,6 +81,7 @@ private:
     };
 
     std::map<SDL_Keycode, bool> _keyStates {
+            {SDLK_q, false},
             {SDLK_UP, false},       // MOVE_FORWARD
             {SDLK_DOWN, false},     // MOVE_BACKWARD
             {SDLK_LEFT, false},     // MOVE_LEFT
