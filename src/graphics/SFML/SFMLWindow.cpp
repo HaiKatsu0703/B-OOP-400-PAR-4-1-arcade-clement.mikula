@@ -9,7 +9,6 @@
 #include "Arcade.hpp"
 #include "SFMLWindow.hpp"
 #include <map>
-//#include "DynamicLoader.hpp"
 #include "GraphicsError.hpp"
 
 acd::SFML_::SFMLWindow::SFMLWindow()
@@ -37,13 +36,18 @@ void acd::SFML_::SFMLWindow::initWindow()
     video.height = 720;
     video.bitsPerPixel = 32;
     this->_window.create(video, "Arcade");
+    this->player();
 }
 
 void acd::SFML_::SFMLWindow::drawShape(Shape &shape)
 {
-    //sf::CircleShape player;
+    shape = this->_player;
+
+    sf::CircleShape player(shape.size.x);
     
-    //player(shape.size);
+    player.setPosition(shape.position.x, shape.position.y);
+    player.setFillColor(sf::Color(255, 255, 0));
+    this->_window.draw(player);
 }
 
 void acd::SFML_::SFMLWindow::drawText(Text &text)
@@ -58,7 +62,6 @@ void acd::SFML_::SFMLWindow::clearWindow()
 
 void acd::SFML_::SFMLWindow::displayWindow()
 {
-    this->display_player();
     this->_window.display();
 }
 
@@ -85,15 +88,33 @@ bool acd::SFML_::SFMLWindow::pollEventWindow(EventType &event)
                 break;
 
             // key pressed
-            //case sf::Event::KeyPressed:
-            //    std::cout << "key pressed" << std::endl;
-            //    break;
+            case sf::Event::KeyPressed:
+                if (sf::Keyboard::isKeyPressed(sf::Keyboard::Up)) {
+                    this->_player.position.y -= 15;
+                    event = acd::EventType::MOVE_FORWARD;
+                }
+                if (sf::Keyboard::isKeyPressed(sf::Keyboard::Down)) {
+                    this->_player.position.y += 15;
+                    event = acd::EventType::MOVE_BACKWARD;
+                }
+                if (sf::Keyboard::isKeyPressed(sf::Keyboard::Left)) {
+                    this->_player.position.x -= 15;
+                    event = acd::EventType::MOVE_LEFT;
+                }
+                if (sf::Keyboard::isKeyPressed(sf::Keyboard::Right)) {
+                    this->_player.position.x += 15;
+                    event = acd::EventType::MOVE_RIGHT;
+                }
+                break;
             default:
                 event = acd::EventType::NONE;
                 break;
         }
     }
-    return event;
+    if (event == acd::EventType::NONE)
+        return false;
+    else
+        return true;
 }
 
 
@@ -117,21 +138,10 @@ acd::EventType acd::SFML_::SFMLWindow::getKeyPressed(sf::Event &event)
     }
 }
 
-void acd::SFML_::SFMLWindow::display_player()
+void acd::SFML_::SFMLWindow::player()
 {
-    sf::CircleShape player(10);
-
-    player.setFillColor(sf::Color(255, 255, 0));
-    player.setPosition(690, 360);
-    this->_window.draw(player);
-    //acd::Shape *player;
-    
-
-    //player->fill_color = acd::Color::DARK_YELLOW();
-    ////player_color->YELLOW;
-    ////player->fill_color = player_color;
-    //player->type = CIRCLE;
-    //player->position = (690, 360);
-    //player->size = 10;
-    //this->drawShape(*player);
+    this->_player.fill_color = acd::Color::DARK_YELLOW();
+    this->_player.position.x = 690;
+    this->_player.position.y = 360;
+    this->_player.size = 10;
 }

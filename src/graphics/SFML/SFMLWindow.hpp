@@ -35,9 +35,10 @@ class acd::SFML_::SFMLWindow : public acd::IGraphicsModule
         bool pollEventWindow(EventType &event) override;
         acd::EventType getKeyPressed(sf::Event &event);
         void closeWindow() override;
-        void display_player();
+        void player();
 
     private:
+        acd::Shape _player;
         sf::RenderWindow _window;
         LibType _type = GRAPHIC_LIB;
         GraphicsLib _name = SFML;

@@ -30,6 +30,24 @@ void usage()
 
 }
 
+//void game_loop(acd::IGraphicsModule *graphics, acd::IGameModule *game)
+//{
+//    //std::vector<acd::Shape> shapeMap;
+//    //std::vector<acd::Text> textMap;
+//    acd::EventType event;
+//
+//    while (graphics->isOpenWindow()) {
+//        graphics->pollEventWindow(event);
+//        //shapeMap = game->getRenderShape();
+//        //textMap = game->getRenderText();
+//        graphics->clearWindow();
+//        graphics->drawShape(graphics, shapeMap);
+//        graphics->drawTextLayer(graphics, textMap);
+//        graphics->displayWindow();
+//        game->update(event);
+//    }
+//}
+
 void initArcade(const std::string &firstLib)
 {
     acd::DynamicLoader dl(firstLib, RTLD_LAZY | RTLD_LOCAL);
@@ -56,8 +74,8 @@ void initArcade(const std::string &firstLib)
     //                    50};
     
     acd::EventType event;
+    acd::Shape shape;
     while (_graphics->isOpenWindow()) {
-        
         while (_graphics->pollEventWindow(event)) {
             if (event == acd::EventType::CLOSE_WINDOW){
                 _graphics->closeWindow();
@@ -68,10 +86,9 @@ void initArcade(const std::string &firstLib)
             break;
 
         _graphics->clearWindow();
+        _graphics->drawShape(shape);
         _graphics->displayWindow();
         //_graphics->drawText(menuTitle);
-        //_graphics->drawShape(rect);
-        _graphics->displayWindow();
     }
     delete _graphics;
 }
