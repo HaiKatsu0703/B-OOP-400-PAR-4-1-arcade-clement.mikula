@@ -14,9 +14,11 @@
 #include <SDL2/SDL.h>
 #include <SDL2/SDL_ttf.h>
 #include <SDL2/SDL_render.h>
+#include <SDL2/SDL2_gfxPrimitives.h>
 
-#include "Arcade.hpp"
-#include "../Module/IGraphicsModule.hpp"
+#include "../../../include/Arcade.hpp"
+#include "../../../Module/IGraphicsModule.hpp"
+#include "../../../error_handling/GraphicsError.hpp"
 
 using SDL2Mod = acd::SDL_2::SDL2Module;
 
@@ -38,6 +40,9 @@ public:
     void initRenderer();
 
     SDL_Color convertColor(const Color &color);
+
+    void drawRectangle(const Shape &shape);
+    void drawCircle(const Shape &shape);
 
     void freeSurfaces(std::vector<SDL_Surface *> surfaces);
     void freeTextures(std::vector<SDL_Texture *> textures);

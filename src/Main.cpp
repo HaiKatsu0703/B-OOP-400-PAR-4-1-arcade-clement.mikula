@@ -6,11 +6,17 @@
 */
 
 #include <cstring>
-#include "Arcade.hpp"
-#include "CommandLineError.hpp"
-#include "GraphicsError.hpp"
-#include "DynamicLoader.hpp"
-#include "IGraphicsModule.hpp"
+
+#include "../include/Arcade.hpp"
+#include "../error_handling/CommandLineError.hpp"
+#include "../error_handling/GraphicsError.hpp"
+#include "../error_handling/DynamicError.hpp"
+#include "../dynamic_load/DynamicLoader.hpp"
+#include "../error_handling/GameError.hpp"
+#include "../error_handling/SystemError.hpp"
+#include "../Module/IGameModule.hpp"
+#include "../Module/IGraphicsModule.hpp"
+#include "core/game_loop.hpp"
 
 void errorHandling(int ac)
 {
@@ -31,40 +37,29 @@ void usage()
 
 }
 
-void initArcade(const std::string &firstLib)
+void initArcade(const std::string &graphicLib, const std::string &gameLib)
 {
-    acd::DynamicLoader dl(firstLib, RTLD_LAZY | RTLD_LOCAL);
+    acd::DynamicLoader dl(graphicLib, RTLD_LAZY | RTLD_LOCAL);
+    acd::DynamicLoader gl(gameLib, RTLD_LAZY | RTLD_LOCAL);
     acd::IGraphicsModule *(*initModule)();
+    acd::IGameModule *(*initGame)();
 
     initModule = dl.load_sym<acd::IGraphicsModule *(*)()>("newGraphicsModule");
-    acd::IGraphicsModule * _graphics = initModule();
-    _graphics->initWindow();
-    _graphics->setOpenWindow(true);
+    acd::IGraphicsModule * graphics = initModule();
 
-    acd::Vector2i rectSize(50, 50);
-    acd::Shape rect{{WINDOW_WIDTH / 2 - rectSize.x / 2,
-                     WINDOW_HEIGHT / 2 - rectSize.y / 2},
-                    {50, 50},
-                    acd::IntRect(0, 0, rectSize),
-                    acd::Color::CYAN(),
-                    acd::Color::CYAN(),
-                    acd::ShapeType::RECTANGLE};
+    initGame = gl.load_sym<acd::IGameModule *(*)()>("newGameModule");
+    acd::IGameModule *game = initGame();
 
-    acd::Vector2i menuTitlePosition{WINDOW_WIDTH, 0};
-    acd::Text menuTitle{menuTitlePosition,
-                        "Welcome to our Arcade machine !",
-                        acd::Color::WHITE(),
-                        50};
-    acd::EventType event;
+    if (graphics == nullptr || game == nullptr)
+        throw acd::SystemError("Failed to initialize core modules.");
 
-    while (_graphics->isOpenWindow()) {
-        _graphics->pollEventWindow(event);
-        _graphics->clearWindow();
-        _graphics->drawText(menuTitle);
-        _graphics->drawShape(rect);
-        _graphics->displayWindow();
-    }
-    delete _graphics;
+    graphics->initWindow();
+    graphics->setOpenWindow(true);
+
+    game->startGame();
+    game_loop(graphics, game);
+    delete graphics;
+    delete game;
 }
 
 int main(int ac, char **av)
@@ -82,15 +77,21 @@ int main(int ac, char **av)
     }
 
     try {
-        initArcade(av[1]);
-    } catch (const acd::DynamicError &e) {
-        std::cerr << e.what() << std::endl;
+        initArcade(av[1], av[2]);
+    } catch (const acd::DynamicError &err){
+        std::cerr << err.what() << std::endl;
         return ERROR;
-    } catch (const acd::GraphicsError &graphicsError) {
-        std::cerr << graphicsError.what() << std::endl;
+    } catch (const acd::GameError &err){
+        std::cerr << err.what() << std::endl;
         return ERROR;
-    } catch (const std::logic_error &logic) {
-        std::cerr << logic.what() << std::endl;
+    } catch (const acd::GraphicsError &err){
+        std::cerr << err.what() << std::endl;
+        return ERROR;
+    } catch (const acd::SystemError &err){
+        std::cerr << err.what() << std::endl;
+        return ERROR;
+    } catch (const std::exception &err) {
+        std::cerr << err.what() << std::endl;
         return ERROR;
     }
     return SUCCESS;

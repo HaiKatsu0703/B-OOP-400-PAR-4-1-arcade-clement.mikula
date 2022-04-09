@@ -118,7 +118,7 @@ namespace acd
     inline Vector2<T>& operator -=(Vector2<T> &left, const Vector2<T> &right);
 
     /**
-     * @brief Multiplie Vector2<T> left by T right
+     * @brief Multiply Vector2<T> left by T right
      *
      * Usage example :
      * @code
@@ -137,7 +137,7 @@ namespace acd
     inline Vector2<T> operator *(const Vector2<T> &left, T right);
 
     /**
-     * @brief Multiplie Vector2<T> right by T left
+     * @brief Multiply Vector2<T> right by T left
      *
      * Usage example :
      * @code
@@ -155,7 +155,7 @@ namespace acd
     inline Vector2<T> operator *(T left, const Vector2<T> &right);
 
     /**
-     * @brief Div Vector2<T> left by T right
+     * @brief Divide Vector2<T> left by T right
      *
      * Usage example :
      * @code
@@ -221,14 +221,14 @@ namespace acd
      * @code
      * Vector2i a(1, 2);
      *
-     * --a;
+     * ++a; // a.x = 2; a.y = 3
      * @endcode
      *
      * @tparam T
      * @param left
      */
     template <typename T>
-    inline void operator ++(const Vector2<T>& left);
+    inline void operator ++(Vector2<T>& left);
 
     /**
      * @brief Sub 1 to Vector2<T> left
@@ -244,7 +244,6 @@ namespace acd
      * @param left
      */
     template <typename T>
-    inline void operator --(const Vector2<T>& left);
+    inline void operator --(Vector2<T>& left);
 } // namespace acd
 
-//#include "Vector2.inl"
