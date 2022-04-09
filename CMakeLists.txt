@@ -8,9 +8,9 @@ set(CMAKE_LIBRARY_OUTPUT_DIRECTORY  ../lib)
 
 
 add_subdirectory(
-        #src/graphics/SFML
-        src/graphics/SDL2
-        src/game/Nibbler
+        src/game/Pacman
+        #src/graphics/SDL2
+        #src/game/Nibbler
 )
 
 add_executable(
