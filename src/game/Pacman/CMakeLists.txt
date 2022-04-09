@@ -7,6 +7,8 @@ set(CMAKE_LIBRARY_OUTPUT_DIRECTORY ${PROJECT_SOURCE_DIR}/../../../lib)
 
 add_library(
         pacman SHARED
+        Pacman.cpp
+        Pacman.hpp
         SFMLWindow.hpp
         SFMLWindow.cpp
         Window.hpp
@@ -27,10 +29,11 @@ target_link_libraries(
 
 target_include_directories(
         pacman PRIVATE
-            ../../../error_handling
-            ../../../src/core
-            ../../../src/dynamic_load
-            ../../../include
+        ../../../error_handling
+        ../../../src/core
+        ../../../include
+        ../../../System
+        ../../../Module
             ../interfaces
 )
 target_link_libraries(
