@@ -15,8 +15,9 @@
 #include <SDL2/SDL_ttf.h>
 #include <SDL2/SDL_render.h>
 
-#include "Arcade.hpp"
-#include "../Module/IGraphicsModule.hpp"
+#include "../../../include/Arcade.hpp"
+#include "../../../Module/IGraphicsModule.hpp"
+#include "../../../error_handling/GraphicsError.hpp"
 
 using SDL2Mod = acd::SDL_2::SDL2Module;
 

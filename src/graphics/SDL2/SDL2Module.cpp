@@ -7,7 +7,6 @@
 
 #include <iostream>
 #include "SDL2Module.hpp"
-#include "GraphicsError.hpp"
 
 SDL2Mod::SDL2Module()
 {
