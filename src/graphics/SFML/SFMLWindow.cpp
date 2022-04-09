@@ -39,15 +39,40 @@ void acd::SFML_::SFMLWindow::initWindow()
     this->player();
 }
 
+// void acd::SFML_::SFMLWindow::drawShape(Shape &shape)
+// {
+//     shape = this->_player;
+
+//     sf::CircleShape player(shape.size.x);
+    
+//     player.setPosition(shape.position.x, shape.position.y);
+//     player.setFillColor(sf::Color(255, 255, 0));
+//     this->_window.draw(player);
+// }
+
 void acd::SFML_::SFMLWindow::drawShape(Shape &shape)
 {
-    shape = this->_player;
+    sf::Vector2f size;
+    sf::Color color;
 
-    sf::CircleShape player(shape.size.x);
-    
-    player.setPosition(shape.position.x, shape.position.y);
-    player.setFillColor(sf::Color(255, 255, 0));
-    this->_window.draw(player);
+    size.x = shape.size.x;
+    size.y = shape.size.y;
+    color.r = shape.fill_color.r;
+    color.g = shape.fill_color.g;
+    color.b = shape.fill_color.b;
+    color.a = shape.fill_color.a;
+
+    if (shape.type == RECTANGLE) {
+        sf::RectangleShape obj;
+        obj.setSize(size);
+        obj.setPosition(shape.position.x, shape.position.y);
+        obj.setFillColor(color);
+        this->_window.draw(obj); }
+    else {
+        sf::CircleShape obj(size.x);
+        obj.setPosition(shape.position.x, shape.position.y);
+        obj.setFillColor(color);
+        this->_window.draw(obj); }
 }
 
 void acd::SFML_::SFMLWindow::drawText(Text &text)
@@ -62,6 +87,7 @@ void acd::SFML_::SFMLWindow::clearWindow()
 
 void acd::SFML_::SFMLWindow::displayWindow()
 {
+    this->drawShape(this->_player);
     this->_window.display();
 }
 
@@ -140,7 +166,7 @@ acd::EventType acd::SFML_::SFMLWindow::getKeyPressed(sf::Event &event)
 
 void acd::SFML_::SFMLWindow::player()
 {
-    this->_player.fill_color = acd::Color::DARK_YELLOW();
+    this->_player.fill_color = acd::Color::YELLOW();
     this->_player.position.x = 690;
     this->_player.position.y = 360;
     this->_player.size = 10;
