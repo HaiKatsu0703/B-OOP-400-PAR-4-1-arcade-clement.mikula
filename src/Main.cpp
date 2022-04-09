@@ -7,15 +7,16 @@
 
 #include <cstring>
 
-#include "Arcade.hpp"
-#include "CommandLineError.hpp"
-#include "GraphicsError.hpp"
+#include "../include/Arcade.hpp"
+#include "../error_handling/CommandLineError.hpp"
+#include "../error_handling/GraphicsError.hpp"
+#include "../error_handling/DynamicError.hpp"
 #include "../dynamic_load/DynamicLoader.hpp"
-#include "GameError.hpp"
-#include "SystemError.hpp"
-#include "IGameModule.hpp"
-#include "IGraphicsModule.hpp"
-#include "game_loop.hpp"
+#include "../error_handling/GameError.hpp"
+#include "../error_handling/SystemError.hpp"
+#include "../Module/IGameModule.hpp"
+#include "../Module/IGraphicsModule.hpp"
+#include "core/game_loop.hpp"
 
 void errorHandling(int ac)
 {

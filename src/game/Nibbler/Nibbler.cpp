@@ -58,7 +58,7 @@ void acd::Nibbler::startGame()
 {
     acd::Vector2i menuTitlePosition(WINDOW_WIDTH, 0);
     acd::Text menuTitle{menuTitlePosition,
-                        "Arcade",
+                        "Nibbler is cool!",
                         acd::Color::WHITE(),
                         50};
 
@@ -66,6 +66,8 @@ void acd::Nibbler::startGame()
         _gameInfo.clear();
     _gameInfo.push_back(menuTitle);
     initSnake();
+    _inMenu = false;
+    _inGame = true;
 }
 
 void acd::Nibbler::addBlock(const Color &fillColor,
@@ -101,38 +103,38 @@ void acd::Nibbler::initSnake()
 
 void acd::Nibbler::moveSnake(const EventType &direction)
 {
-    std::vector<Shape>::reverse_iterator rit = _snake.rbegin();
+    size_t it = _snake.size();
     switch(direction) {
         case MOVE_FORWARD:
             if (_lastDirection != direction && _lastDirection != EventType::MOVE_BACKWARD) {
-                _snake.front().position.y -= SNAKE_BLOCK;
-                for (rit = _snake.rbegin(); rit != _snake.rend() - 1; rit++) {
-                    rit->position = rit++->position;
+                for (; it > 0; --it) {
+                    _snake.at(it).position = _snake.at(it - 1).position;
                 }
+                _snake.front().position.y -= SNAKE_BLOCK;
             }
             break;
         case MOVE_BACKWARD:
             if (_lastDirection != direction && _lastDirection != EventType::MOVE_FORWARD) {
-                _snake.front().position.y += SNAKE_BLOCK;
-                for (rit = _snake.rbegin(); rit != _snake.rend() - 1; rit++) {
-                    rit->position = rit++->position;
+                for (; it > 0; --it) {
+                    _snake.at(it).position = _snake.at(it - 1).position;
                 }
+                _snake.front().position.y += SNAKE_BLOCK;
             }
             break;
         case MOVE_LEFT:
             if (_lastDirection != direction && _lastDirection != EventType::MOVE_RIGHT) {
-                _snake.front().position.x -= SNAKE_BLOCK;
-                for (rit = _snake.rbegin(); rit != _snake.rend() - 1; rit++) {
-                    rit->position = rit++->position;
+                for (; it > 0; --it) {
+                    _snake.at(it).position = _snake.at(it - 1).position;
                 }
+                _snake.front().position.x -= SNAKE_BLOCK;
             }
             break;
         case MOVE_RIGHT:
             if (_lastDirection != direction && _lastDirection != EventType::MOVE_LEFT) {
-                _snake.front().position.x += SNAKE_BLOCK;
-                for (rit = _snake.rbegin(); rit != _snake.rend() - 1; rit++) {
-                    rit->position = rit++->position;
+                for (; it > 0; --it) {
+                    _snake.at(it).position = _snake.at(it - 1).position;
                 }
+                _snake.front().position.x += SNAKE_BLOCK;
             }
             break;
         default:

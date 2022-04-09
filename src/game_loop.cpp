@@ -10,16 +10,16 @@
 
 void drawShapes(acd::IGraphicsModule *graphics, const std::vector<acd::Shape> &shapes)
 {
-    for (std::vector<acd::Shape>::const_iterator it = shapes.begin(); it != shapes.end(); ++it) {
-        graphics->drawShape(*it);
+    for (auto const &it : shapes) {
+        graphics->drawShape(it);
     }
 }
 
 void drawTextLayer(acd::IGraphicsModule *graphics, std::vector<acd::Text> &text)
 {
-    for (std::vector<acd::Text>::const_iterator i = text.begin(); i != text.end(); ++i)
+    for (auto const &it : text)
     {
-        graphics->drawText(*i);
+        graphics->drawText(it);
     }
 }
 

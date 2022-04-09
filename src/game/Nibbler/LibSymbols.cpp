@@ -7,7 +7,7 @@
 
 
 #include "Arcade.hpp"
-#include "../../Module/IGameModule.hpp"
+#include "IGameModule.hpp"
 #include "Nibbler.hpp"
 
 extern "C" acd::IGameModule *newGameModule()

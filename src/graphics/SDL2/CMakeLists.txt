@@ -3,7 +3,7 @@ cmake_minimum_required(VERSION 3.17)
 project(arcade)
 
 set(CMAKE_CXX_STANDARD 20)
-set(CMAKE_LIBRARY_OUTPUT_DIRECTORY ../../../../lib)
+set(CMAKE_LIBRARY_OUTPUT_DIRECTORY ${PROJECT_SOURCE_DIR}/../../../lib)
 
 add_library(
         sdl2 SHARED

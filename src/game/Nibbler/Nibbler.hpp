@@ -10,10 +10,10 @@
 #include <string>
 #include <vector>
 
-#include "../System/Vector2.hpp"
-#include "../System/Rect.hpp"
-#include "../src/core/core.hpp"
-#include "../../Module/IGameModule.hpp"
+#include "../../../System/Vector2.hpp"
+#include "../../../System/Rect.hpp"
+#include "../../core/core.hpp"
+#include "../../../Module/IGameModule.hpp"
 
 #define SNAKE_BLOCK 15
 
