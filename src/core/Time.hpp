@@ -33,6 +33,8 @@ namespace acd
              */
             int asMilliseconds() const;
 
+            void setTime(int amount);
+
         private:
             int _milliseconds;
     }; // class ITimes

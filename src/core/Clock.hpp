@@ -26,7 +26,7 @@ namespace acd
 
             /**
              * @brief Get the elapsed time
-             * This function return the elapsed time since the las call to
+             * This function return the elapsed time since the last call to
              * restart() (or the construction instance if restart() hasn't
              * bean called).
              *
@@ -39,7 +39,7 @@ namespace acd
              *
              * @return Time
              */
-            Time restart() const;
+            void restart();
 
         private:
             Time _savedTime;
