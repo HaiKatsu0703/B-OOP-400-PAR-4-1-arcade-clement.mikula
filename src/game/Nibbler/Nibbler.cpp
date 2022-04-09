@@ -67,6 +67,7 @@ void acd::Nibbler::startGame()
     _gameInfo.push_back(menuTitle);
     initSnake();
     initFood();
+    initGameMap();
     _inMenu = false;
     _inGame = true;
     _lastDirection = EventType::MOVE_FORWARD;
@@ -127,7 +128,6 @@ void acd::Nibbler::moveSnake(const EventType &direction)
         case MOVE_LEFT:
             if (_lastDirection != direction && _lastDirection != EventType::MOVE_RIGHT) {
                 for (; it > 0; --it) {
-                    std::cout << it << std::endl;
                     _snake.at(it).position = _snake.at(it - 1).position;
                 }
                 _snake.front().position.x -= SNAKE_BLOCK;
@@ -163,25 +163,31 @@ acd::Vector2i acd::Nibbler::generateFoodPos()
 
 void acd::Nibbler::initGameMap()
 {
-    Vector2i rect{WINDOW_WIDTH - 2 * 10, WINDOW_HEIGHT - 80};
     Shape boundaries {
-            {70, 10},
-            {WINDOW_WIDTH - 2 * 10, WINDOW_HEIGHT - 80},
-            {70, 10, rect},
+            {10, 55},
+            _boundaries,
+            {10, 55, _boundaries},
             Color::BLACK(),
-            Color::DARK_GREEN(),
+            Color::WHITE(),
             ShapeType::RECTANGLE
     };
 
     _map.push_back(boundaries);
 }
 
+void acd::Nibbler::pauseMenu()
+{
+    return;
+}
+
 std::vector<acd::Shape> acd::Nibbler::getRenderShape() const
 {
-    std::vector<Shape> toRender(_snake);
+    std::vector<Shape> toRender(_map);
 
-    toRender.insert(_snake.end(), _map.begin(), _map.end());
     toRender.push_back(_food);
+    for (auto it : _snake) {
+        toRender.push_back(it);
+    }
     return toRender;
 }
 

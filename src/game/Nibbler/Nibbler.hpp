@@ -66,8 +66,9 @@ namespace acd
                 ShapeType::RECTANGLE
         };
 
-        Vector2i _boundaries{WINDOW_WIDTH - 2 * 10, WINDOW_HEIGHT - 80};
+        Vector2i _boundaries{WINDOW_WIDTH - 20, WINDOW_HEIGHT - 65};
         std::vector<Shape> _map;
+
         std::vector<Text> _gameInfo;
         EventType _lastDirection;
 
