@@ -15,6 +15,7 @@ add_library(
         Game.cpp
         Player.hpp
         Player.cpp
+        LibSymbols.cpp
 )
 
 target_link_libraries(

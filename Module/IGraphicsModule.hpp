@@ -27,7 +27,7 @@ namespace acd
     {
         public:
             virtual ~IGraphicsModule() = default;
-
+            virtual void closeWindow() = 0;
             /// SHAPE MANAGEMENT >
                 /**
                  * @brief Draw the shape on the given window
@@ -46,7 +46,7 @@ namespace acd
                  *
                  * @param window
                  */
-                virtual void drawShape(const Shape &shape) = 0;
+                virtual void drawShape(Shape &shape) = 0;
             /// SHAPE MANAGEMENT <
 
             /// TEXT MANAGEMENT >
@@ -67,7 +67,7 @@ namespace acd
                  *
                  * @param window
                  */
-                virtual void drawText(const Text &text) = 0;
+                virtual void drawText(Text &text) = 0;
             /// TEXT MANAGEMENT <
 
             /// WINDOW MANAGEMENT >

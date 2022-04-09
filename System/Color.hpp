@@ -20,7 +20,7 @@ namespace acd {
          * @param b blue color [0-255]
          * @param a transparency [0-255]
          */
-        Color(uint8 r, uint8 g, uint8 b, uint8 a = 255) : r(r), g(g), b(b),
+        Color(uint8 r=255, uint8 g=255, uint8 b=255, uint8 a=255) : r(r), g(g), b(b),
                                                           a(a) {};
 
         /**
