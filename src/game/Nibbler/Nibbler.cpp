@@ -58,7 +58,7 @@ void acd::Nibbler::startGame()
 {
     acd::Vector2i menuTitlePosition(WINDOW_WIDTH, 0);
     acd::Text menuTitle{menuTitlePosition,
-                        "Nibbler is cool!",
+                        "Nibbler",
                         acd::Color::WHITE(),
                         50};
 
@@ -66,6 +66,7 @@ void acd::Nibbler::startGame()
         _gameInfo.clear();
     _gameInfo.push_back(menuTitle);
     initSnake();
+    initFood();
     _inMenu = false;
     _inGame = true;
 }
@@ -111,6 +112,7 @@ void acd::Nibbler::moveSnake(const EventType &direction)
                     _snake.at(it).position = _snake.at(it - 1).position;
                 }
                 _snake.front().position.y -= SNAKE_BLOCK;
+
             }
             break;
         case MOVE_BACKWARD:
@@ -142,12 +144,46 @@ void acd::Nibbler::moveSnake(const EventType &direction)
     }
 
 }
+void acd::Nibbler::moveShape(Shape &shape, const Vector2i &position)
+{
+    shape.position = position;
+}
+
+void acd::Nibbler::initFood()
+{
+    _food.position = generateFoodPos();
+    _food.size = {10, 10};
+    _food.rect = {10, 10, _food.position};
+    _food.outline_color = Color::DARK_RED();
+    _food.fill_color = Color::RED();
+    _food.type = ShapeType::RECTANGLE;
+}
+acd::Vector2i acd::Nibbler::generateFoodPos()
+{
+
+}
+
+void acd::Nibbler::initGameMap()
+{
+    Vector2i rect{WINDOW_WIDTH - 2 * 10, WINDOW_HEIGHT - 80};
+    Shape boundaries {
+            {70, 10},
+            {WINDOW_WIDTH - 2 * 10, WINDOW_HEIGHT - 80},
+            {70, 10, rect},
+            Color::BLACK(),
+            Color::DARK_GREEN(),
+            ShapeType::RECTANGLE
+    };
+
+    _map.push_back(boundaries);
+}
 
 std::vector<acd::Shape> acd::Nibbler::getRenderShape() const
 {
     std::vector<Shape> toRender(_snake);
-    toRender.insert(_snake.end(), _map.begin(), _map.end());
 
+    toRender.insert(_snake.end(), _map.begin(), _map.end());
+    toRender.push_back(_food);
     return toRender;
 }
 

@@ -41,15 +41,21 @@ namespace acd
                       const Vector2i &position);
 
         void initSnake();
-
+        void initFood();
         void moveSnake(const EventType &direction);
-        void moveShape(const Vector2i &position);
+        Vector2i generateFoodPos();
+
+        void moveShape(Shape &shape, const Vector2i &position);
+
+        void handleCollision(int headCoords);
 
         void startMenu();
         void pauseMenu();
+        void initGameMap();
 
     private:
         std::vector<Shape> _snake;
+        Shape _food;
         std::vector<Shape> _map;
         std::vector<Text> _gameInfo;
         EventType _lastDirection;
