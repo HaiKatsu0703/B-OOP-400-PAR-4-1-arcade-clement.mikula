@@ -81,10 +81,10 @@ namespace acd {
         static Color DARK_YELLOW() { return Color(128, 128, 0, 255); };
         static Color TRANSPARENT() { return Color(0, 0, 0, 0); };
 
-        bool operator==(const Color &lhs, const Color &rhs)
+        bool operator==(const Color &rhs)
         {
-            if ((lhs.r != rhs.r) || (lhs.g != rhs.g) ||
-                (lhs.b != rhs.b) || (lhs.a != rhs.a))
+            if ((r != rhs.r) || (g != rhs.g) ||
+                (b != rhs.b) || (a != rhs.a))
                 return false;
             return true;
         }

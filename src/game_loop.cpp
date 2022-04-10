@@ -31,14 +31,12 @@ void game_loop(acd::IGraphicsModule *graphics, acd::IGameModule *game)
 
     while (graphics->isOpenWindow()) {
         graphics->pollEventWindow(event);
-        if (event == acd::EventType::CLOSE_WINDOW)
-            break;
-        //shapeMap = game->getRenderShape();
-        //textMap = game->getRenderText();
+        shapeMap = game->getRenderShape();
+        textMap = game->getRenderText();
         graphics->clearWindow();
         drawShapes(graphics, shapeMap);
         drawTextLayer(graphics, textMap);
         graphics->displayWindow();
-        //game->update(event);
+        game->update(event);
     }
 }
