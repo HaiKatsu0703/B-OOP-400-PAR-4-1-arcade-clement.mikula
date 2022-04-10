@@ -41,5 +41,6 @@ void game_loop(acd::IGraphicsModule *graphics, acd::IGameModule *game)
             graphics->closeWindow();
         }
         game->update(event);
+        game->update();
     }
 }
