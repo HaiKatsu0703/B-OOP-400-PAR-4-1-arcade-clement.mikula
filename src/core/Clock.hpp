@@ -7,6 +7,7 @@
 
 #pragma once
 
+#include <chrono>
 #include "Time.hpp"
 
 namespace acd
@@ -21,7 +22,8 @@ namespace acd
     class Clock
     {
         public:
-        
+
+            Clock();
             ~Clock();
 
             /**
@@ -43,5 +45,6 @@ namespace acd
 
         private:
             Time _savedTime;
+            std::chrono::time_point<std::chrono::steady_clock> _start;
     };
 }

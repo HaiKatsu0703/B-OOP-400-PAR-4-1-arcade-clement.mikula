@@ -31,8 +31,8 @@ void game_loop(acd::IGraphicsModule *graphics, acd::IGameModule *game)
 
     while (graphics->isOpenWindow()) {
         graphics->pollEventWindow(event);
-        shapeMap = game->getRenderShape();
         textMap = game->getRenderText();
+        shapeMap = game->getRenderShape();
         graphics->clearWindow();
         drawShapes(graphics, shapeMap);
         drawTextLayer(graphics, textMap);
@@ -41,5 +41,6 @@ void game_loop(acd::IGraphicsModule *graphics, acd::IGameModule *game)
             graphics->closeWindow();
         }
         game->update(event);
+        game->update();
     }
 }

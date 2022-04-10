@@ -189,7 +189,7 @@ void SDL2Mod::drawText(Text &text)
         throw GraphicsError("SDL2: Failed to query the attributes of a texture");
     _allTextures.push_back(newTexture);
 
-    position.x = (text.position.x - position.w) / 2;
+    position.x = text.position.x - position.w / 2;
 
     TTF_CloseFont(font);
     SDL_FreeSurface(newText);
