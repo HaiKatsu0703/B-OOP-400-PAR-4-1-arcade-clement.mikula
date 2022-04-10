@@ -9,14 +9,6 @@ add_library(
         pacman SHARED
         Pacman.cpp
         Pacman.hpp
-        SFMLWindow.hpp
-        SFMLWindow.cpp
-        Window.hpp
-        Window.cpp
-        Game.hpp
-        Game.cpp
-        Player.hpp
-        Player.cpp
         LibSymbols.cpp
 )
 

@@ -8,13 +8,13 @@
 #include <iostream>
 #include "Arcade.hpp"
 #include "SFMLWindow.hpp"
-#include <map>
 #include "GraphicsError.hpp"
+#include <fstream>
+#include <sstream>
 
 acd::SFML_::SFMLWindow::SFMLWindow()
 {
     std::cout << "The game has started" << std::endl;
-    this->_game.init_player();
 }
 
 acd::SFML_::SFMLWindow::~SFMLWindow()
@@ -36,19 +36,10 @@ void acd::SFML_::SFMLWindow::initWindow()
     video.height = 720;
     video.bitsPerPixel = 32;
     this->_window.create(video, "Arcade");
+    this->get_map();
     this->player();
+    int player1 = 0;
 }
-
-// void acd::SFML_::SFMLWindow::drawShape(Shape &shape)
-// {
-//     shape = this->_player;
-
-//     sf::CircleShape player(shape.size.x);
-    
-//     player.setPosition(shape.position.x, shape.position.y);
-//     player.setFillColor(sf::Color(255, 255, 0));
-//     this->_window.draw(player);
-// }
 
 void acd::SFML_::SFMLWindow::drawShape(Shape &shape)
 {
@@ -77,7 +68,21 @@ void acd::SFML_::SFMLWindow::drawShape(Shape &shape)
 
 void acd::SFML_::SFMLWindow::drawText(Text &text)
 {
+    sf::Text str;
+    std::string content;
+    sf::Color color;
 
+    content = text.string;
+    color.r = text.color.r;
+    color.g = text.color.g;
+    color.b = text.color.b;
+    color.a = text.color.a;
+
+    str.setString(content);
+    str.setFillColor(color);
+    str.setCharacterSize(text.character_size);
+    str.setPosition(text.position.x, text.position.y);
+    this->_window.draw(str);
 }
 
 void acd::SFML_::SFMLWindow::clearWindow()
@@ -85,8 +90,53 @@ void acd::SFML_::SFMLWindow::clearWindow()
     this->_window.clear();
 }
 
+void acd::SFML_::SFMLWindow::create_block()
+{
+    acd::Shape obj;
+    int y = 80;
+    int x = 340;
+
+    for (int i = 0; this->_map[i] != '\0'; i++) {
+        this->_map[i] == '\n' ? x = 320 : 0;
+        this->_map[i] == '\n' ? y += 40 : 0;
+        this->_map[i] == 'x' ? obj.fill_color = acd::Color::WHITE() : 0;
+        this->_map[i] != 'x' ? obj.fill_color = acd::Color::BLACK() : 0;
+        obj.type = RECTANGLE;
+        obj.position.x = x;
+        obj.position.y = y;
+        obj.size.x = 20;
+        obj.size.y = 40;
+        x += 20;
+        this->drawShape(obj);
+    }
+}
+
+
+void acd::SFML_::SFMLWindow::create_coins()
+{
+    acd::Shape obj;
+    int y = 40;
+    int x = 340;
+
+    for (int i = 0; this->_map[i] != '\0'; i++) {
+        this->_map[i] == '\n' ? x = 320 : 0;
+        this->_map[i] == '\n' ? y += 40 : 0;
+        if (this->_map[i] == 'o') {
+            obj.fill_color = acd::Color::DARK_YELLOW();
+            obj.type = CIRCLE;
+            obj.position.x = x;
+            obj.position.y = y;
+            obj.size.x = 5;
+            x += 20;
+        }
+        this->drawShape(obj);
+    }
+}
+
 void acd::SFML_::SFMLWindow::displayWindow()
 {
+    this->create_block();
+    //this->create_coins();
     this->drawShape(this->_player);
     this->_window.display();
 }
@@ -116,19 +166,19 @@ bool acd::SFML_::SFMLWindow::pollEventWindow(EventType &event)
             // key pressed
             case sf::Event::KeyPressed:
                 if (sf::Keyboard::isKeyPressed(sf::Keyboard::Up)) {
-                    this->_player.position.y -= 15;
+                    this->_player.position.y -= 20;
                     event = acd::EventType::MOVE_FORWARD;
                 }
                 if (sf::Keyboard::isKeyPressed(sf::Keyboard::Down)) {
-                    this->_player.position.y += 15;
+                    this->_player.position.y += 20;
                     event = acd::EventType::MOVE_BACKWARD;
                 }
                 if (sf::Keyboard::isKeyPressed(sf::Keyboard::Left)) {
-                    this->_player.position.x -= 15;
+                    this->_player.position.x -= 20;
                     event = acd::EventType::MOVE_LEFT;
                 }
                 if (sf::Keyboard::isKeyPressed(sf::Keyboard::Right)) {
-                    this->_player.position.x += 15;
+                    this->_player.position.x += 20;
                     event = acd::EventType::MOVE_RIGHT;
                 }
                 break;
@@ -166,8 +216,34 @@ acd::EventType acd::SFML_::SFMLWindow::getKeyPressed(sf::Event &event)
 
 void acd::SFML_::SFMLWindow::player()
 {
+    int x = 0;
+    int y = 0;
+
+    for (int i = 0; this->_map[i] != '\0'; i++) {
+        this->_map[i] == '\n' ? y++ : 0;
+        this->_map[i] == '\n' ? x = 0 : 0;
+        if (this->_map[i] == 'P') {
+            this->_player.position.x = (x * 40) + 20;
+            this->_player.position.y = (y * 40) + 40;        
+        }
+        x++;
+    }
     this->_player.fill_color = acd::Color::YELLOW();
-    this->_player.position.x = 690;
-    this->_player.position.y = 360;
     this->_player.size = 10;
 }
+
+//bool acd::SFML_::SFMLWindow::get_map()
+//{
+//    std::ifstream test_file("../assets/map_0.txt");
+//    std::ostringstream data;
+//    std::string str;
+//
+//    if (test_file)
+//        if (test_file.is_open()) {
+//            data << test_file.rdbuf();
+//            str = data.str();
+//            this->_map = str;
+//            return true;
+//        }
+//    return false;
+//}
