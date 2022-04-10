@@ -1,20 +1,20 @@
 /*
 ** EPITECH PROJECT, 2022
-** Arcade
+** ARCADE
 ** File description:
-** SDL2
+** NCursesWindow
 */
 
 #pragma once
 
+// #include "Arcade.hpp"
 #include <string>
-#include <SDL2/SDL.h>
-#include "Arcade.hpp"
-#include "IWindow.hpp"
-#include "../../System/Vector2.hpp"
+#include "/home/clement/EPITECH/EPITECH_2022/ARCADE/include/Arcade.hpp"
+#include "/home/clement/EPITECH/EPITECH_2022/ARCADE/src/graphics/NCURSES/Window.hpp"
+#include "/home/clement/EPITECH/EPITECH_2022/ARCADE/src/graphics/interfaces/IWindow.hpp"
 
-
-class acd::SDL_2::Window : public acd::IWindow {
+class acd::NCurses::Window : public acd::IWindow
+{
 public:
     Window(Vector2i resolution, const std::string &title);
     ~Window();
@@ -33,8 +33,6 @@ public:
     bool pollEvent(const EventType &event);
     void display();
 
-
 private:
-    SDL_Window *_window;
-    Vector2i _resolution;
+
 };
