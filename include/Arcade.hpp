@@ -55,6 +55,7 @@ namespace acd {
     }
 
     class Nibbler;
+    class Pacman;
     class Player;
 
 

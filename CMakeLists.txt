@@ -4,7 +4,6 @@ project(arcade)
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ..)
-set(CMAKE_LIBRARY_OUTPUT_DIRECTORY  ../lib)
 
 
 add_subdirectory(
@@ -13,7 +12,7 @@ add_subdirectory(
 )
 
 add_subdirectory(
-        src/graphics/NCURSES
+        src/game/Pacman
         src/game/Nibbler
 )
 
