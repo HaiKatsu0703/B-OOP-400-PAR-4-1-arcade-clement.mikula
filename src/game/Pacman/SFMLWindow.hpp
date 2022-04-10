@@ -37,10 +37,11 @@ class acd::SFML_::SFMLWindow : public acd::IGraphicsModule
         void closeWindow() override;
         void player();
         bool get_map();
+        void create_block();
 
     private:
         acd::Shape _player;
-        acd::Text _map;
+        std::string _map;
         sf::RenderWindow _window;
         LibType _type = GRAPHIC_LIB;
         GraphicsLib _name = SFML;
