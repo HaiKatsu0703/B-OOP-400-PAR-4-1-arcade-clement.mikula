@@ -31,6 +31,7 @@ public:
     void initWindow() override;
     void displayWindow() override;
     void clearWindow() override;
+    void closeWindow() override;
     void setOpenWindow(bool open) override;
     bool isOpenWindow() override;
     bool pollEventWindow(EventType &event) override;

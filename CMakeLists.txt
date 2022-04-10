@@ -8,16 +8,22 @@ set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ..)
 
 add_subdirectory(
         src/graphics/SFML
+)
+
+add_subdirectory(
         src/graphics/SDL2
 )
 
 add_subdirectory(
-        src/game/Pacman
-        src/game/Nibbler
+        src/graphics/ncurses
 )
 
 add_subdirectory(
-        src/graphics/ncurses
+        src/game/Pacman
+)
+
+add_subdirectory(
+        src/game/Nibbler
 )
 
 add_executable(
@@ -54,7 +60,6 @@ target_include_directories(
             error_handling
             include
             Module
-            src/core
             src/dynamic_load
             src/game
             src/graphics
