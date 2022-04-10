@@ -68,23 +68,4 @@ private:
             {Color::CYAN(), COLOR_PAIR(15)},
             {Color::TRANSPARENT(), A_INVIS}
     };
-
-    std::map<Color, short> _ncursesColor {
-            {Color::BLACK(), COLOR_BLACK},
-            {Color::WHITE(), COLOR_WHITE},
-            {Color::GRAY(), COLOR_WHITE},
-            {Color::DARK_GRAY(), COLOR_WHITE},
-            {Color::LIGHT_GRAY(), COLOR_WHITE},
-            {Color::RED(), COLOR_RED},
-            {Color::DARK_RED(), COLOR_RED},
-            {Color::GREEN(), COLOR_GREEN},
-            {Color::DARK_GREEN(), COLOR_GREEN},
-            {Color::BLUE(), COLOR_BLUE},
-            {Color::DARK_BLUE(), COLOR_BLUE},
-            {Color::YELLOW(), COLOR_YELLOW},
-            {Color::DARK_YELLOW(), COLOR_YELLOW},
-            {Color::MAGENTA(), COLOR_MAGENTA},
-            {Color::CYAN(), COLOR_CYAN},
-            {Color::TRANSPARENT(), COLOR_BLACK}
-    };
 };
