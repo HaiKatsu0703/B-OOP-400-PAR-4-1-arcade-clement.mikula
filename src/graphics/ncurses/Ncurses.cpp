@@ -34,7 +34,6 @@ void acd::NCurses::initWindow()
         throw GraphicsError("This terminal doesn't support color.");
     start_color();
     initColorPairs();
-
     //while (rows < GET_ROW(WINDOW_HEIGHT) || columns < GET_COL(WINDOW_WIDTH)) {
     //    getmaxyx(stdscr, rows, columns);
     //    mvprintw(rows / 2, (columns - msg.length()) / 2, msg.c_str());
@@ -57,6 +56,7 @@ void acd::NCurses::initColorPairs()
 void  acd::NCurses::displayWindow()
 {
     refresh();
+    getch();
 }
 
 void acd::NCurses::clearWindow()
@@ -76,6 +76,17 @@ bool acd::NCurses::isOpenWindow()
 
 bool acd::NCurses::pollEventWindow(EventType &event)
 {
+    int ch = getch();
+    switch (ch) {
+        case KEY_ENTER: // touche pour quitter la fenêtre ( à changer )
+            _open = false;
+            event = EventType::CLOSE_WINDOW;
+            break;
+
+            // définir les autres touches de clavier et l'EventType associé
+        default:
+            break;
+    }
     return true;
 }
 
