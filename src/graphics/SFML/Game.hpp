@@ -31,6 +31,7 @@ class acd::SFML_::Game
         void init_player();
         void set_player_pos(sf::Vector2f pos);
         sf::Vector2f get_player_pos();
+        sf::Sprite get_player();
         bool get_map(int map);
         bool check_map();
 

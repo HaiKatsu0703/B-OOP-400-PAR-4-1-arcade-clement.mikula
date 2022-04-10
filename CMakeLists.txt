@@ -13,7 +13,11 @@ add_subdirectory(
 )
 add_subdirectory(
         # src/graphics/SFML
+        # src/graphics/SFML
         src/graphics/SDL2
+)
+
+add_subdirectory(
         src/game/Nibbler
 )
 
@@ -59,22 +63,3 @@ target_include_directories(
             System
 )
 
-add_library(
-        nibbler SHARED
-        src/game/Nibbler/Nibbler.cpp
-        src/game/Nibbler/Nibbler.hpp
-        src/game/Nibbler/LibSymbols.cpp
-)
-
-target_include_directories(
-        nibbler PRIVATE
-        error_handling
-        include
-        Module
-        src/core
-        src/dynamic_load
-        src/game
-        System
-)
-
-set_target_properties(nibbler PROPERTIES PREFIX "arcade_")

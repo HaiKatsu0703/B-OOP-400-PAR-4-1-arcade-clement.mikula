@@ -56,7 +56,7 @@ namespace acd
 
     private:
         std::vector<Shape> _snake;
-        Vector2i _foodSize{10, 10};
+        Vector2i _foodSize{15, 15};
         Shape _food {
                 {0, 0},
                 _foodSize,

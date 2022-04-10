@@ -32,6 +32,11 @@ void acd::Nibbler::update(EventType last_event)
                 _lastDirection = last_event;
             }
             break;
+        case NONE:
+            if (_inGame) {
+                moveSnake(_lastDirection);
+            }
+            break;
         case ACTION:
             if (_inMenu) {
                 std::cout << "Action in menu request" << std::endl;
@@ -41,7 +46,6 @@ void acd::Nibbler::update(EventType last_event)
             if (_inMenu) {
                 std::cout << "Confirm in menu request" << std::endl;
             }
-
             break;
         case PAUSE:
             if (_inGame)
@@ -51,6 +55,9 @@ void acd::Nibbler::update(EventType last_event)
             startGame();
             break;
         default:
+            if (_inGame) {
+                moveSnake(_lastDirection);
+            }
             break;
     }
 }
@@ -65,8 +72,8 @@ void acd::Nibbler::startGame()
     if (!_gameInfo.empty())
         _gameInfo.clear();
     _gameInfo.push_back(menuTitle);
+    generateFoodPos();
     initSnake();
-    initFood();
     initGameMap();
     _inMenu = false;
     _inGame = true;
@@ -158,7 +165,7 @@ void acd::Nibbler::initFood()
 
 acd::Vector2i acd::Nibbler::generateFoodPos()
 {
-    return {0, 0};
+    return {10 + rand() % _boundaries.x, 65 / 2 + rand() % _boundaries.y};
 }
 
 void acd::Nibbler::initGameMap()

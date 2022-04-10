@@ -101,25 +101,27 @@ bool SDL2Mod::pollEventWindow(EventType &event)
                 break;
 
             case SDL_KEYDOWN:
-                if (_keyStates.contains(_event.key.keysym.sym))
-                {
+                if (_keyStates.contains(_event.key.keysym.sym)) {
                     _keyStates[_event.key.keysym.sym] = true;
                 }
 
                 break;
 
             case SDL_KEYUP:
-                if (_keyStates.contains(_event.key.keysym.sym)){
+                if (_keyStates.contains(_event.key.keysym.sym)) {
                     _keyStates[_event.key.keysym.sym] = false;
                     event = _eventMap[_event.key.keysym.sym];
                 }
                 break;
-            }
+            default:
+                event = acd::EventType::NONE;
+                break;
         }
+    }
     return true;
 }
 
-void SDL2Mod::drawShape(const Shape &shape)
+void SDL2Mod::drawShape(Shape &shape)
 {
     if (_renderer == nullptr)
         throw std::logic_error("SDL2 Renderer not initialized.");
@@ -157,7 +159,7 @@ void SDL2Mod::drawCircle(const Shape &shape)
                shape.fill_color.b, shape.fill_color.a);
 }
 
-void SDL2Mod::drawText(const Text &text)
+void SDL2Mod::drawText(Text &text)
 {
     TTF_Font *font = TTF_OpenFont(FONT_PATH, text.character_size);
 
