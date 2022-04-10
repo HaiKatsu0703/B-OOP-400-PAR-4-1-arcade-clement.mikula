@@ -29,6 +29,11 @@ SDL2Mod::SDL2Module::~SDL2Module()
     TTF_Quit();
 }
 
+void SDL2Mod::closeWindow()
+{
+    _isWindowOpen = false;
+}
+
 void SDL2Mod::initWindow()
 {
     Uint32 flags = SDL_WINDOW_RESIZABLE
@@ -104,7 +109,6 @@ bool SDL2Mod::pollEventWindow(EventType &event)
                 if (_keyStates.contains(_event.key.keysym.sym)) {
                     _keyStates[_event.key.keysym.sym] = true;
                 }
-
                 break;
 
             case SDL_KEYUP:

@@ -37,6 +37,9 @@ void game_loop(acd::IGraphicsModule *graphics, acd::IGameModule *game)
         drawShapes(graphics, shapeMap);
         drawTextLayer(graphics, textMap);
         graphics->displayWindow();
+        if (event == acd::EventType::CLOSE_WINDOW) {
+            graphics->closeWindow();
+        }
         game->update(event);
     }
 }
