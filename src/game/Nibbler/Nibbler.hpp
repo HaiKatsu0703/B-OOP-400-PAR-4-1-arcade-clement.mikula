@@ -9,14 +9,17 @@
 
 #include <string>
 #include <vector>
+#include <sstream>
+#include <iomanip>
 
 #include "../../../System/Color.hpp"
 #include "../../../System/Vector2.hpp"
 #include "../../../System/Rect.hpp"
-#include "../../core/core.hpp"
 #include "../../../Module/IGameModule.hpp"
+#include "../../core/core.hpp"
 
 #define SNAKE_BLOCK 15
+#define FONT_SIZE 50
 
 namespace acd
 {
@@ -48,11 +51,14 @@ namespace acd
 
         void moveShape(Shape &shape, const Vector2i &position);
 
-        void handleCollision(int headCoords);
+        void handleCollision(const Vector2i &headPos);
 
         void startMenu();
         void pauseMenu();
+        void gameOverScreen();
+        void initText();
         void initGameMap();
+        const std::string getScore();
 
     private:
         std::vector<Shape> _snake;
@@ -67,12 +73,17 @@ namespace acd
         };
 
         Vector2i _boundaries{WINDOW_WIDTH - 20, WINDOW_HEIGHT - 65};
-        std::vector<Shape> _map;
 
-        std::vector<Text> _gameInfo;
+        std::vector<Shape> _gameShapes;
+        std::vector<Text> _menuText;
+        std::vector<Shape> _menuShapes;
+        std::vector<Text> _gameText;
         EventType _lastDirection;
 
         bool _inMenu = true;
         bool _inGame = false;
+        bool _gameOver = false;
+
+        size_t _score = 0;
     }; // class GraphicsModule
 } // namespace acd

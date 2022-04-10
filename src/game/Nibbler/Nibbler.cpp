@@ -14,20 +14,22 @@ acd::Nibbler::Nibbler()
 
 acd::Nibbler::~Nibbler() {
     _snake.clear();
-    _map.clear();
-    _gameInfo.clear();
+    _gameShapes.clear();
+    _gameText.clear();
+    _menuText.clear();
+    _menuShapes.clear();
 }
 
 void acd::Nibbler::update()
 {
-    acd::Vector2i scorePos(WINDOW_WIDTH - 10, 0);
+    acd::Vector2i scorePos(WINDOW_WIDTH - 20, 0);
     acd::Text score(scorePos, getScore(), acd::Color::MAGENTA(), FONT_SIZE - 10);
 
     if (_inGame) {
-        _gameInfo.push_back(score);
+        _gameText.push_back(score);
     }
     if(_inMenu) {
-        startMenu();
+        pauseMenu();
     }
     if(_gameOver) {
         gameOverScreen();
@@ -54,6 +56,7 @@ void acd::Nibbler::update(EventType last_event)
         case ACTION:
             if (_inMenu) {
                 _inMenu = false;
+                _inGame = true;
             }
             break;
         case CONFIRM:
@@ -224,8 +227,6 @@ void acd::Nibbler::initGameMap()
 
     initFood();
     _gameShapes.push_back(_food);
-
-
 }
 
 void acd::Nibbler::pauseMenu()
@@ -262,7 +263,21 @@ const std::string acd::Nibbler::getScore()
 
 void acd::Nibbler::gameOverScreen()
 {
-
+    acd::Vector2i textPos(WINDOW_WIDTH / 2, WINDOW_HEIGHT / 2);
+    acd::Vector2i instPos(WINDOW_WIDTH / 2, WINDOW_HEIGHT / 2 + 40);
+    acd::Text string{textPos,
+                     "Game over",
+                     acd::Color::WHITE(),
+                     FONT_SIZE};
+    acd::Text inst{instPos,
+                   "Press R to restart game",
+                   acd::Color::WHITE(),
+                   FONT_SIZE - 20};
+    _menuText.clear();
+    _menuShapes.clear();
+    initText();
+    _menuText.push_back(string);
+    _menuText.push_back(inst);
 }
 
 void acd::Nibbler::handleCollision(const Vector2i &headPos)
@@ -275,9 +290,10 @@ std::vector<acd::Shape> acd::Nibbler::getRenderShape() const
     std::vector<Shape> toRender;
 
     if (_inGame) {
-        for (auto it: _snake) {
+        for (auto it: _snake)
             toRender.push_back(it);
-        }
+        for (auto it: _gameShapes)
+            toRender.push_back(it);
     }
     if (_inMenu) {
         for (auto it: _menuShapes)

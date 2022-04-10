@@ -60,7 +60,6 @@ target_include_directories(
             error_handling
             include
             Module
-            src/core
             src/dynamic_load
             src/game
             src/graphics
