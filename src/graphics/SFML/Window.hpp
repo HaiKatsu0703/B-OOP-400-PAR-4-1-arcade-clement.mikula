@@ -15,7 +15,7 @@
 #include "Game.hpp"
 #include "Player.hpp"
 
-class Window
+class acd::SFML_::Window
 {
     public:
         Window() {};
@@ -26,4 +26,5 @@ class Window
 
     private:
     sf::RenderWindow _window;
+    Game _game;
 };

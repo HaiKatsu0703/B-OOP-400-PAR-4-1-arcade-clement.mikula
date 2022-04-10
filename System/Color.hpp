@@ -20,7 +20,7 @@ namespace acd {
          * @param b blue color [0-255]
          * @param a transparency [0-255]
          */
-        Color(uint8 r, uint8 g, uint8 b, uint8 a = 255) : r(r), g(g), b(b),
+        Color(uint8 r=255, uint8 g=255, uint8 b=255, uint8 a=255) : r(r), g(g), b(b),
                                                           a(a) {};
 
         /**
@@ -80,5 +80,13 @@ namespace acd {
         static Color DARK_RED() { return Color(128, 0, 0, 255); };
         static Color DARK_YELLOW() { return Color(128, 128, 0, 255); };
         static Color TRANSPARENT() { return Color(0, 0, 0, 0); };
+
+        bool operator==(const Color &rhs)
+        {
+            if ((r != rhs.r) || (g != rhs.g) ||
+                (b != rhs.b) || (a != rhs.a))
+                return false;
+            return true;
+        }
     };
 }

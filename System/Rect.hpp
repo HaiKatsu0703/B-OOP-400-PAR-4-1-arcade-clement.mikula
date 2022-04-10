@@ -39,7 +39,7 @@ namespace acd
              * @param width
              * @param position
              */
-            Rect(T height=0, T width=0, Vector2<T> &position=Vector2<T>(0, 0)) : height(height), width(width), position(position) {}
+            Rect(T height=0, T width=0, const Vector2<T> &position=Vector2<T>(0, 0)) : height(height), width(width), position(position) {}
 
             T height;
             T width;
