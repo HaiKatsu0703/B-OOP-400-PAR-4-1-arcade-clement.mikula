@@ -35,10 +35,10 @@ class acd::SFML_::SFMLWindow : public acd::IGraphicsModule
         bool pollEventWindow(EventType &event) override;
         acd::EventType getKeyPressed(sf::Event &event);
         void closeWindow() override;
-        void player();
-        bool get_map();
-        void create_block();
-        void create_coins();
+        //void player();
+        //bool get_map();
+        //void create_block();
+        //void create_coins();
 
     private:
         acd::Shape _player;

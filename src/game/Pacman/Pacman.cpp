@@ -33,26 +33,25 @@ void acd::Pacman::update(EventType last_event)
 
 void acd::Pacman::startGame()
 {
-    //this->_window.player();
-    //std::cout << "STARTTTTTTTTTTTTTTTTTTTTTT GAAAAAAAAAAAAAAAAAMMMMMMMMMME" << std::endl;
+    if (!_gameInfo.empty())
+        _gameInfo.clear();
+    this->get_map();
+    this->initGameMap();
+    this->init_player();
 }
 
 std::vector<acd::Shape> acd::Pacman::getRenderShape() const
 {
+    std::vector<Shape> all(this->_map);
+
+    for (int i = 0; this->_pacman.size(); i++)
+        all.push_back(this->_pacman[i]);
+    return all;
 }
 
 std::vector<acd::Text> acd::Pacman::getRenderText() const
 {
     return _gameInfo;
-}
-
-void acd::Pacman::init_player()
-{
-
-    //this->_player.fill_color = acd::Color::YELLOW();
-    //this->_player.position.x = 690;
-    //this->_player.position.y = 360;
-    //this->_player.size = 10;
 }
 
 void acd::Pacman::initGameMap()
@@ -90,4 +89,26 @@ bool acd::Pacman::get_map()
             return true;
         }
     return false;
+}
+
+void acd::Pacman::init_player()
+{
+    acd::Shape player;
+    acd::Vector2i pos;
+    int x = 0;
+    int y = 0;
+
+    for (int i = 0; this->tmp_map[i] != '\0'; i++) {
+        this->tmp_map[i] == '\n' ? y++ : 0;
+        this->tmp_map[i] == '\n' ? x = 0 : 0;
+        if (this->tmp_map[i] == 'P') {
+            pos.x = (x * 40) + 20;
+            pos.y = (y * 40) + 40;
+            player.position = pos;      
+        }
+        x++;
+    }
+    player.fill_color = acd::Color::YELLOW();
+    player.size = 10;
+    this->_pacman.push_back(player);
 }
