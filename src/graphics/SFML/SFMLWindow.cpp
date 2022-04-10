@@ -143,6 +143,7 @@ void acd::SFML_::SFMLWindow::displayWindow()
 
 void acd::SFML_::SFMLWindow::setOpenWindow(bool open)
 {
+    this->_is_open = open;
 }
 
 bool acd::SFML_::SFMLWindow::isOpenWindow()
@@ -160,6 +161,7 @@ bool acd::SFML_::SFMLWindow::pollEventWindow(EventType &event)
         switch (events.type) {
             // window closed
             case sf::Event::Closed:
+                this->_is_open = false;
                 event = acd::EventType::CLOSE_WINDOW;
                 break;
 

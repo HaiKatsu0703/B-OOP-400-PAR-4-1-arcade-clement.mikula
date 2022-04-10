@@ -28,7 +28,16 @@ void acd::Pacman::update()
 
 void acd::Pacman::update(EventType last_event)
 {
-
+    switch(last_event) {
+        case MOVE_FORWARD:
+            this->_pacman[0].position.y += 20;
+        case MOVE_BACKWARD:
+            this->_pacman[0].position.y += 20;
+        case MOVE_LEFT:
+            this->_pacman[0].position.x -= 20;
+        case MOVE_RIGHT:
+                this->_pacman[0].position.x += 20;
+    }
 }
 
 void acd::Pacman::startGame()
@@ -44,8 +53,8 @@ std::vector<acd::Shape> acd::Pacman::getRenderShape() const
 {
     std::vector<Shape> all(this->_map);
 
-    for (int i = 0; this->_pacman.size(); i++)
-        all.push_back(this->_pacman[i]);
+    //std::cout << this->_pacman[0].position.x << std::endl;
+    all.push_back(this->_pacman[0]);
     return all;
 }
 

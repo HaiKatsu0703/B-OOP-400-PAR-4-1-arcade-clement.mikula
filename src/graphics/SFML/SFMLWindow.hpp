@@ -14,7 +14,6 @@
 
 #include "../../Module/IGraphicsModule.hpp"
 #include "Arcade.hpp"
-#include "Game.hpp"
 #include <iostream>
 
 using SFMLWindow = acd::SFML_::SFMLWindow;
@@ -47,7 +46,7 @@ class acd::SFML_::SFMLWindow : public acd::IGraphicsModule
         LibType _type = GRAPHIC_LIB;
         GraphicsLib _name = SFML;
         sf::Event _event;
-        Game _game;
+        bool _is_open;
 };
 
 #endif /* !SFMLWINDOW_HPP_ */

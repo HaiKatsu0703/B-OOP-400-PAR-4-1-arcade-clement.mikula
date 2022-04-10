@@ -12,13 +12,6 @@ add_library(
         LibSymbols.cpp
 )
 
-target_link_libraries(
-        pacman
-            sfml-graphics
-            sfml-window
-            sfml-system
-)
-
 target_include_directories(
         pacman PRIVATE
         ../../../error_handling
