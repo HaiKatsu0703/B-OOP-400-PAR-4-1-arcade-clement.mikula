@@ -9,22 +9,7 @@ add_library(
         pacman SHARED
         Pacman.cpp
         Pacman.hpp
-        SFMLWindow.hpp
-        SFMLWindow.cpp
-        Window.hpp
-        Window.cpp
-        Game.hpp
-        Game.cpp
-        Player.hpp
-        Player.cpp
         LibSymbols.cpp
-)
-
-target_link_libraries(
-        pacman
-            sfml-graphics
-            sfml-window
-            sfml-system
 )
 
 target_include_directories(

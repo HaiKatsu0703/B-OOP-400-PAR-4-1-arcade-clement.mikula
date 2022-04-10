@@ -35,8 +35,13 @@ namespace acd
         std::vector<Shape> getRenderShape() const;
         std::vector<Text> getRenderText() const;
         void init_player();
+        bool get_map();
+        void initGameMap();
     
     private:
-        acd::Shape _player;
+        std::vector<Shape> _pacman;
+        std::vector<Shape> _map;
+        std::string tmp_map;
+        std::vector<Text> _gameInfo;
     }; // class GraphicsModule
 } // namespace acd
