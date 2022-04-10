@@ -44,6 +44,8 @@ void initArcade(const std::string &graphicLib, const std::string &gameLib)
     acd::IGraphicsModule *(*initModule)();
     acd::IGameModule *(*initGame)();
 
+    srand(time(0));
+
     initModule = dl.load_sym<acd::IGraphicsModule *(*)()>("newGraphicsModule");
     acd::IGraphicsModule * graphics = initModule();
 

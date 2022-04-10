@@ -6,6 +6,7 @@
 */
 
 #include "Window.hpp"
+#include "Game.hpp"
 
 void acd::SFML_::Window::setWindow()
 {

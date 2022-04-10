@@ -8,16 +8,16 @@
 #include <iostream>
 #include "core/game_loop.hpp"
 
-void drawShapes(acd::IGraphicsModule *graphics, const std::vector<acd::Shape> &shapes)
+void drawShapes(acd::IGraphicsModule *graphics, std::vector<acd::Shape> &shapes)
 {
-    for (auto const &it : shapes) {
+    for (auto &it : shapes) {
         graphics->drawShape(it);
     }
 }
 
 void drawTextLayer(acd::IGraphicsModule *graphics, std::vector<acd::Text> &text)
 {
-    for (auto const &it : text)
+    for (auto &it : text)
     {
         graphics->drawText(it);
     }

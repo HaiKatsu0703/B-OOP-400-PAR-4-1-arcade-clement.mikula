@@ -55,23 +55,23 @@ namespace acd
      *
      * This structure is used by the game
      */
-    typedef struct {
+    struct Shape {
         acd::Vector2i   position;
         acd::Vector2i   size;
         acd::IntRect    rect;
         acd::Color      fill_color;
         acd::Color      outline_color;
         ShapeType       type;
-    } Shape;
+    };
 
     /**
      * @brief Text structure
      */
-    typedef struct {
+    struct Text {
         acd::Vector2i   position;
         std::string     string;
         acd::Color      color;
         unsigned int    character_size;
-    } Text;
+    };
 } // namespace acd
 
