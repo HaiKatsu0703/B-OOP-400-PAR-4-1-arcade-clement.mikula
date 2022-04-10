@@ -16,6 +16,10 @@ add_subdirectory(
         src/game/Nibbler
 )
 
+add_subdirectory(
+        src/graphics/ncurses
+)
+
 add_executable(
         arcade
             include/Arcade.hpp

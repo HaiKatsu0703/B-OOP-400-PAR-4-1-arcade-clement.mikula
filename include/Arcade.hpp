@@ -46,13 +46,9 @@ namespace acd {
 
     namespace SDL_2 {
         class SDL2Module;
-        class Window;
     }
 
-    namespace NCurses {
-        class Window;
-        class Module;
-    }
+    class NCurses;
 
     class Nibbler;
     class Pacman;
