@@ -43,8 +43,7 @@ namespace acd
         void addBlock(const Color &fillColor,
                       const Color &outlineColor,
                       const Vector2i &position);
-        void addBlock(const Color &fillColor,
-                      const Color &outlineColor);
+        void addBlock();
 
         void initSnake();
         void initFood();
@@ -73,6 +72,15 @@ namespace acd
                 Color::DARK_RED(),
                 Color::RED(),
                 ShapeType::RECTANGLE
+        };
+
+        Shape _body {
+                acd::Vector2i(0, 0),
+                _snakeSize,
+                acd::IntRect(0, 0, _snakeSize),
+                Color::DARK_GREEN(),
+                Color::DARK_GREEN(),
+                acd::ShapeType::RECTANGLE
         };
 
         Vector2i _boundaries{WINDOW_WIDTH - 20, WINDOW_HEIGHT - 65};

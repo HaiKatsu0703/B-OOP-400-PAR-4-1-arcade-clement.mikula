@@ -28,6 +28,7 @@ void acd::Nibbler::update()
     if (_inGame) {
         initText();
         _gameText.push_back(score);
+        _clock++;
     }
     if(_gameOver) {
         gameOverScreen();
@@ -120,45 +121,32 @@ void acd::Nibbler::addBlock(const Color &fillColor,
                             const Color &outlineColor,
                             const Vector2i &position)
 {
-    acd::Shape body {
-            position,
-            _snakeSize,
-            acd::IntRect(0, 0, _snakeSize),
-            fillColor,
-            outlineColor,
-            acd::ShapeType::RECTANGLE};
+    _body.fill_color = fillColor;
+    _body.outline_color = outlineColor;
+    _body.position = position;
 
-    _snake.push_back(body);
+    _snake.push_back(_body);
 }
 
-void acd::Nibbler::addBlock(const Color &fillColor, const Color &outlineColor)
+void acd::Nibbler::addBlock()
 {
-    acd::Shape body {
-            acd::Vector2i(0, 0),
-            _snakeSize,
-            acd::IntRect(0, 0, _snakeSize),
-            fillColor,
-            outlineColor,
-            acd::ShapeType::RECTANGLE};
-    std::vector<Shape>::iterator it = _snake.begin();
-
     if (_lastDirection == EventType::MOVE_FORWARD) {
-        body.position.y = _snake.front().position.y + SNAKE_BLOCK;
-        body.position.x = _snake.front().position.x;
+        _body.position.y = _snake.front().position.y + SNAKE_BLOCK;
+        _body.position.x = _snake.front().position.x;
     }
     if (_lastDirection == EventType::MOVE_BACKWARD) {
-        body.position.y = _snake.front().position.y - SNAKE_BLOCK;
-        body.position.x = _snake.front().position.x;
+        _body.position.y = _snake.front().position.y - SNAKE_BLOCK;
+        _body.position.x = _snake.front().position.x;
     }
     if (_lastDirection == EventType::MOVE_RIGHT) {
-        body.position.x = _snake.front().position.x + SNAKE_BLOCK;
-        body.position.y = _snake.front().position.y;
+        _body.position.x = _snake.front().position.x + SNAKE_BLOCK;
+        _body.position.y = _snake.front().position.y;
     }
     if (_lastDirection == EventType::MOVE_LEFT) {
-        body.position.x = _snake.front().position.x - SNAKE_BLOCK;
-        body.position.y = _snake.front().position.y;
+        _body.position.x = _snake.front().position.x - SNAKE_BLOCK;
+        _body.position.y = _snake.front().position.y;
     }
-    _snake.insert(it, body);
+    _snake.push_back(_body);
 }
 
 void acd::Nibbler::initSnake()
@@ -166,8 +154,10 @@ void acd::Nibbler::initSnake()
     acd::Vector2i headPos(WINDOW_WIDTH / 2 - SNAKE_BLOCK / 2,
                        WINDOW_HEIGHT / 2 - SNAKE_BLOCK / 2);
 
-    if(!_snake.empty())
-        _snake.clear();
+    if(_snake.size() > 4) {
+        _snake.resize(4);
+        return;
+    }
     addBlock(acd::Color::GREEN(), acd::Color::GREEN(), headPos);
 
     for (int i = 1; i <= 4; i++)
@@ -183,7 +173,7 @@ void acd::Nibbler::moveSnake(const EventType &direction)
         case MOVE_FORWARD:
             if (_lastDirection != direction && _lastDirection != EventType::MOVE_BACKWARD) {
                 for (; it > 0; --it) {
-                    _snake.at(it).position = _snake.at(it - 1).position;
+                    _snake[it].position = _snake[it - 1].position;
                 }
                 _snake.front().position.y -= SNAKE_BLOCK;
             }
@@ -191,7 +181,7 @@ void acd::Nibbler::moveSnake(const EventType &direction)
         case MOVE_BACKWARD:
             if (_lastDirection != direction && _lastDirection != EventType::MOVE_FORWARD) {
                 for (; it > 0; --it) {
-                    _snake.at(it).position = _snake.at(it - 1).position;
+                    _snake[it].position = _snake[it - 1].position;
                 }
                 _snake.front().position.y += SNAKE_BLOCK;
             }
@@ -199,7 +189,7 @@ void acd::Nibbler::moveSnake(const EventType &direction)
         case MOVE_LEFT:
             if (_lastDirection != direction && _lastDirection != EventType::MOVE_RIGHT) {
                 for (; it > 0; --it) {
-                    _snake.at(it).position = _snake.at(it - 1).position;
+                    _snake[it].position = _snake[it - 1].position;
                 }
                 _snake.front().position.x -= SNAKE_BLOCK;
             }
@@ -207,7 +197,7 @@ void acd::Nibbler::moveSnake(const EventType &direction)
         case MOVE_RIGHT:
             if (_lastDirection != direction && _lastDirection != EventType::MOVE_LEFT) {
                 for (; it > 0; --it) {
-                    _snake.at(it).position = _snake.at(it - 1).position;
+                    _snake[it].position = _snake[it - 1].position;
                 }
                 _snake.front().position.x += SNAKE_BLOCK;
             }
@@ -215,8 +205,8 @@ void acd::Nibbler::moveSnake(const EventType &direction)
         default:
             break;
     }
-
 }
+
 void acd::Nibbler::moveShape(Shape &shape, const Vector2i &position)
 {
     shape.position = position;
