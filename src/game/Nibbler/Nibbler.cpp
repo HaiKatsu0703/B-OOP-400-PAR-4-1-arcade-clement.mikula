@@ -28,8 +28,8 @@ void acd::Nibbler::update()
     if (_inGame) {
         initText();
         _gameText.push_back(score);
-        _clock++;
     }
+
     if(_gameOver) {
         gameOverScreen();
     }
