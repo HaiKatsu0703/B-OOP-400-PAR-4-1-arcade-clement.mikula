@@ -26,6 +26,7 @@ void acd::Nibbler::update()
     acd::Text score(scorePos, getScore(), acd::Color::MAGENTA(), FONT_SIZE - 10);
 
     if (_inGame) {
+        _gameText.clear();
         initText();
         _gameText.push_back(score);
     }
