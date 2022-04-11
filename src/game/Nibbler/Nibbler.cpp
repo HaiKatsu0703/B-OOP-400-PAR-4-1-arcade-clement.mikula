@@ -22,14 +22,12 @@ acd::Nibbler::~Nibbler() {
 
 void acd::Nibbler::update()
 {
-    acd::Vector2i scorePos(WINDOW_WIDTH - 20, 0);
+    acd::Vector2i scorePos(WINDOW_WIDTH - 100, 0);
     acd::Text score(scorePos, getScore(), acd::Color::MAGENTA(), FONT_SIZE - 10);
 
     if (_inGame) {
+        initText();
         _gameText.push_back(score);
-    }
-    if(_inMenu) {
-        pauseMenu();
     }
     if(_gameOver) {
         gameOverScreen();
@@ -113,25 +111,54 @@ void acd::Nibbler::startMenu()
                         acd::Color::WHITE(),
                         FONT_SIZE - 20};
 
+    _menuText.clear();
     initText();
-    _gameText.push_back(startText);
-
+    _menuText.push_back(startText);
 }
 
 void acd::Nibbler::addBlock(const Color &fillColor,
                             const Color &outlineColor,
                             const Vector2i &position)
 {
-    acd::Vector2i block(SNAKE_BLOCK, SNAKE_BLOCK);
     acd::Shape body {
-            acd::Vector2i(position.x, position.y),
-            acd::Vector2i(SNAKE_BLOCK, SNAKE_BLOCK),
-            acd::IntRect(0, 0, block),
+            position,
+            _snakeSize,
+            acd::IntRect(0, 0, _snakeSize),
             fillColor,
             outlineColor,
             acd::ShapeType::RECTANGLE};
 
     _snake.push_back(body);
+}
+
+void acd::Nibbler::addBlock(const Color &fillColor, const Color &outlineColor)
+{
+    acd::Shape body {
+            acd::Vector2i(0, 0),
+            _snakeSize,
+            acd::IntRect(0, 0, _snakeSize),
+            fillColor,
+            outlineColor,
+            acd::ShapeType::RECTANGLE};
+    std::vector<Shape>::iterator it = _snake.begin();
+
+    if (_lastDirection == EventType::MOVE_FORWARD) {
+        body.position.y = _snake.front().position.y + SNAKE_BLOCK;
+        body.position.x = _snake.front().position.x;
+    }
+    if (_lastDirection == EventType::MOVE_BACKWARD) {
+        body.position.y = _snake.front().position.y - SNAKE_BLOCK;
+        body.position.x = _snake.front().position.x;
+    }
+    if (_lastDirection == EventType::MOVE_RIGHT) {
+        body.position.x = _snake.front().position.x + SNAKE_BLOCK;
+        body.position.y = _snake.front().position.y;
+    }
+    if (_lastDirection == EventType::MOVE_LEFT) {
+        body.position.x = _snake.front().position.x - SNAKE_BLOCK;
+        body.position.y = _snake.front().position.y;
+    }
+    _snake.insert(it, body);
 }
 
 void acd::Nibbler::initSnake()
@@ -159,7 +186,6 @@ void acd::Nibbler::moveSnake(const EventType &direction)
                     _snake.at(it).position = _snake.at(it - 1).position;
                 }
                 _snake.front().position.y -= SNAKE_BLOCK;
-                std::cout << "{" << _snake.front().position.x << " ," << _snake.front().position.y << "}" << std::endl;
             }
             break;
         case MOVE_BACKWARD:
@@ -168,8 +194,6 @@ void acd::Nibbler::moveSnake(const EventType &direction)
                     _snake.at(it).position = _snake.at(it - 1).position;
                 }
                 _snake.front().position.y += SNAKE_BLOCK;
-                std::cout << "{" << _snake.front().position.x << " ," << _snake.front().position.y << "}" << std::endl;
-                handleCollision(_snake.front().position);
             }
             break;
         case MOVE_LEFT:
@@ -178,7 +202,6 @@ void acd::Nibbler::moveSnake(const EventType &direction)
                     _snake.at(it).position = _snake.at(it - 1).position;
                 }
                 _snake.front().position.x -= SNAKE_BLOCK;
-                std::cout << "{" << _snake.front().position.x << " ," << _snake.front().position.y << "}" << std::endl;
             }
             break;
         case MOVE_RIGHT:
@@ -187,7 +210,6 @@ void acd::Nibbler::moveSnake(const EventType &direction)
                     _snake.at(it).position = _snake.at(it - 1).position;
                 }
                 _snake.front().position.x += SNAKE_BLOCK;
-                std::cout << "{" << _snake.front().position.x << " ," << _snake.front().position.y << "}" << std::endl;
             }
             break;
         default:
@@ -259,8 +281,6 @@ const std::string acd::Nibbler::getScore()
     return stream.str();
 }
 
-
-
 void acd::Nibbler::gameOverScreen()
 {
     acd::Vector2i textPos(WINDOW_WIDTH / 2, WINDOW_HEIGHT / 2);
@@ -280,9 +300,14 @@ void acd::Nibbler::gameOverScreen()
     _menuText.push_back(inst);
 }
 
-void acd::Nibbler::handleCollision(const Vector2i &headPos)
+void acd::Nibbler::handleCollision(const Shape &head)
 {
-
+    if (head.position.x < _food.position.x + _foodSize.x &&
+        head.position.x + head.size.x > _food.position.x &&
+        head.position.y < _food.position.y + _foodSize.y &&
+        head.size.y + head.position.y > _foodSize.y) {
+        generateFoodPos();
+    }
 }
 
 std::vector<acd::Shape> acd::Nibbler::getRenderShape() const
@@ -290,9 +315,9 @@ std::vector<acd::Shape> acd::Nibbler::getRenderShape() const
     std::vector<Shape> toRender;
 
     if (_inGame) {
-        for (auto it: _snake)
-            toRender.push_back(it);
         for (auto it: _gameShapes)
+            toRender.push_back(it);
+        for (auto it: _snake)
             toRender.push_back(it);
     }
     if (_inMenu) {

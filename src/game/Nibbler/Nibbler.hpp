@@ -43,6 +43,8 @@ namespace acd
         void addBlock(const Color &fillColor,
                       const Color &outlineColor,
                       const Vector2i &position);
+        void addBlock(const Color &fillColor,
+                      const Color &outlineColor);
 
         void initSnake();
         void initFood();
@@ -51,7 +53,7 @@ namespace acd
 
         void moveShape(Shape &shape, const Vector2i &position);
 
-        void handleCollision(const Vector2i &headPos);
+        void handleCollision(const Shape &head);
 
         void startMenu();
         void pauseMenu();
@@ -62,7 +64,8 @@ namespace acd
 
     private:
         std::vector<Shape> _snake;
-        Vector2i _foodSize{15, 15};
+        Vector2i _snakeSize{SNAKE_BLOCK, SNAKE_BLOCK};
+        Vector2i _foodSize{10, 10};
         Shape _food {
                 {0, 0},
                 _foodSize,
