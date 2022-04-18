@@ -29,6 +29,11 @@ SDL2Mod::SDL2Module::~SDL2Module()
     TTF_Quit();
 }
 
+void SDL2Mod::closeWindow()
+{
+    _isWindowOpen = false;
+}
+
 void SDL2Mod::initWindow()
 {
     Uint32 flags = SDL_WINDOW_RESIZABLE
@@ -104,7 +109,6 @@ bool SDL2Mod::pollEventWindow(EventType &event)
                 if (_keyStates.contains(_event.key.keysym.sym)) {
                     _keyStates[_event.key.keysym.sym] = true;
                 }
-
                 break;
 
             case SDL_KEYUP:
@@ -185,7 +189,7 @@ void SDL2Mod::drawText(Text &text)
         throw GraphicsError("SDL2: Failed to query the attributes of a texture");
     _allTextures.push_back(newTexture);
 
-    position.x = (text.position.x - position.w) / 2;
+    position.x = text.position.x - position.w / 2;
 
     TTF_CloseFont(font);
     SDL_FreeSurface(newText);

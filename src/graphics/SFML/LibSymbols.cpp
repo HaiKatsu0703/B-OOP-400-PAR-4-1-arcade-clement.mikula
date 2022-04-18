@@ -6,9 +6,8 @@
 */
 
 #include "SFMLWindow.hpp"
-#include "GraphicsError.hpp"
+#include "Arcade.hpp"
 
 extern "C" acd::IGraphicsModule *newGraphicsModule() {
     return new SFMLWindow;
 }
-

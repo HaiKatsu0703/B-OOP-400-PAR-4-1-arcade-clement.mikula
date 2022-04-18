@@ -14,7 +14,6 @@
 
 #include "../../Module/IGraphicsModule.hpp"
 #include "Arcade.hpp"
-#include "Game.hpp"
 #include <iostream>
 
 using SFMLWindow = acd::SFML_::SFMLWindow;
@@ -35,15 +34,19 @@ class acd::SFML_::SFMLWindow : public acd::IGraphicsModule
         bool pollEventWindow(EventType &event) override;
         acd::EventType getKeyPressed(sf::Event &event);
         void closeWindow() override;
-        void player();
+        //void player();
+        //bool get_map();
+        //void create_block();
+        //void create_coins();
 
     private:
         acd::Shape _player;
+        std::string _map;
         sf::RenderWindow _window;
         LibType _type = GRAPHIC_LIB;
         GraphicsLib _name = SFML;
         sf::Event _event;
-        Game _game;
+        bool _is_open;
 };
 
 #endif /* !SFMLWINDOW_HPP_ */

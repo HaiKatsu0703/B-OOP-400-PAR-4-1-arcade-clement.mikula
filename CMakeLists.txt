@@ -4,17 +4,25 @@ project(arcade)
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ..)
-set(CMAKE_LIBRARY_OUTPUT_DIRECTORY  ../lib)
 
 
 add_subdirectory(
         src/graphics/NCURSES
         src/graphics/SFML
 )
+
 add_subdirectory(
         # src/graphics/SFML
         # src/graphics/SFML
         src/graphics/SDL2
+)
+
+add_subdirectory(
+        src/graphics/ncurses
+)
+
+add_subdirectory(
+        src/game/Pacman
 )
 
 add_subdirectory(
@@ -55,7 +63,6 @@ target_include_directories(
             error_handling
             include
             Module
-            src/core
             src/dynamic_load
             src/game
             src/graphics

@@ -31,6 +31,7 @@ public:
     void initWindow() override;
     void displayWindow() override;
     void clearWindow() override;
+    void closeWindow() override;
     void setOpenWindow(bool open) override;
     bool isOpenWindow() override;
     bool pollEventWindow(EventType &event) override;
@@ -81,7 +82,7 @@ private:
     };
 
     std::map<SDL_Keycode, bool> _keyStates {
-            {SDLK_q, false},
+            {SDLK_q, false},        // CLOSE_WINDOW
             {SDLK_UP, false},       // MOVE_FORWARD
             {SDLK_DOWN, false},     // MOVE_BACKWARD
             {SDLK_LEFT, false},     // MOVE_LEFT

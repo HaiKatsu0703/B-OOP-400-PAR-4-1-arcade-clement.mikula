@@ -14,11 +14,27 @@ acd::Nibbler::Nibbler()
 
 acd::Nibbler::~Nibbler() {
     _snake.clear();
-    _map.clear();
-    _gameInfo.clear();
+    _gameShapes.clear();
+    _gameText.clear();
+    _menuText.clear();
+    _menuShapes.clear();
 }
 
-void acd::Nibbler::update() {}
+void acd::Nibbler::update()
+{
+    acd::Vector2i scorePos(WINDOW_WIDTH - 100, 0);
+    acd::Text score(scorePos, getScore(), acd::Color::MAGENTA(), FONT_SIZE - 10);
+
+    if (_inGame) {
+        _gameText.clear();
+        initText();
+        _gameText.push_back(score);
+    }
+
+    if(_gameOver) {
+        gameOverScreen();
+    }
+}
 
 void acd::Nibbler::update(EventType last_event)
 {
@@ -39,17 +55,22 @@ void acd::Nibbler::update(EventType last_event)
             break;
         case ACTION:
             if (_inMenu) {
-                std::cout << "Action in menu request" << std::endl;
+                _inMenu = false;
+                _inGame = true;
             }
             break;
         case CONFIRM:
             if (_inMenu) {
-                std::cout << "Confirm in menu request" << std::endl;
+                _inMenu = false;
+                _inGame = true;
             }
             break;
         case PAUSE:
-            if (_inGame)
+            if (_inGame) {
                 pauseMenu();
+                _inMenu = true;
+                _inGame = false;
+            }
             break;
         case RESTART:
             startGame();
@@ -61,39 +82,72 @@ void acd::Nibbler::update(EventType last_event)
             break;
     }
 }
-void acd::Nibbler::startGame()
+
+void acd::Nibbler::initText()
 {
-    acd::Vector2i menuTitlePosition(WINDOW_WIDTH, 0);
-    acd::Text menuTitle{menuTitlePosition,
+    acd::Vector2i gameTitlePos(WINDOW_WIDTH / 2, 0);
+    acd::Text gameTitle{gameTitlePos,
                         "Nibbler",
                         acd::Color::WHITE(),
-                        50};
+                        FONT_SIZE};
 
-    if (!_gameInfo.empty())
-        _gameInfo.clear();
-    _gameInfo.push_back(menuTitle);
-    generateFoodPos();
-    initSnake();
+    if (_inGame)
+        _gameText.push_back(gameTitle);
+    if (_inMenu)
+        _menuText.push_back(gameTitle);
+}
+
+void acd::Nibbler::startGame()
+{
+    startMenu();
     initGameMap();
-    _inMenu = false;
-    _inGame = true;
+    initSnake();
     _lastDirection = EventType::MOVE_FORWARD;
+}
+
+void acd::Nibbler::startMenu()
+{
+    acd::Vector2i startPos(WINDOW_WIDTH / 2, WINDOW_HEIGHT / 2);
+    acd::Text startText{startPos,
+                        "Press enter key",
+                        acd::Color::WHITE(),
+                        FONT_SIZE - 20};
+
+    _menuText.clear();
+    initText();
+    _menuText.push_back(startText);
 }
 
 void acd::Nibbler::addBlock(const Color &fillColor,
                             const Color &outlineColor,
                             const Vector2i &position)
 {
-    acd::Vector2i block(SNAKE_BLOCK, SNAKE_BLOCK);
-    acd::Shape body {
-            acd::Vector2i(position.x, position.y),
-            acd::Vector2i(SNAKE_BLOCK, SNAKE_BLOCK),
-            acd::IntRect(0, 0, block),
-            fillColor,
-            outlineColor,
-            acd::ShapeType::RECTANGLE};
+    _body.fill_color = fillColor;
+    _body.outline_color = outlineColor;
+    _body.position = position;
 
-    _snake.push_back(body);
+    _snake.push_back(_body);
+}
+
+void acd::Nibbler::addBlock()
+{
+    if (_lastDirection == EventType::MOVE_FORWARD) {
+        _body.position.y = _snake.front().position.y + SNAKE_BLOCK;
+        _body.position.x = _snake.front().position.x;
+    }
+    if (_lastDirection == EventType::MOVE_BACKWARD) {
+        _body.position.y = _snake.front().position.y - SNAKE_BLOCK;
+        _body.position.x = _snake.front().position.x;
+    }
+    if (_lastDirection == EventType::MOVE_RIGHT) {
+        _body.position.x = _snake.front().position.x + SNAKE_BLOCK;
+        _body.position.y = _snake.front().position.y;
+    }
+    if (_lastDirection == EventType::MOVE_LEFT) {
+        _body.position.x = _snake.front().position.x - SNAKE_BLOCK;
+        _body.position.y = _snake.front().position.y;
+    }
+    _snake.push_back(_body);
 }
 
 void acd::Nibbler::initSnake()
@@ -101,8 +155,10 @@ void acd::Nibbler::initSnake()
     acd::Vector2i headPos(WINDOW_WIDTH / 2 - SNAKE_BLOCK / 2,
                        WINDOW_HEIGHT / 2 - SNAKE_BLOCK / 2);
 
-    if(!_snake.empty())
-        _snake.clear();
+    if(_snake.size() > 4) {
+        _snake.resize(4);
+        return;
+    }
     addBlock(acd::Color::GREEN(), acd::Color::GREEN(), headPos);
 
     for (int i = 1; i <= 4; i++)
@@ -118,16 +174,15 @@ void acd::Nibbler::moveSnake(const EventType &direction)
         case MOVE_FORWARD:
             if (_lastDirection != direction && _lastDirection != EventType::MOVE_BACKWARD) {
                 for (; it > 0; --it) {
-                    _snake.at(it).position = _snake.at(it - 1).position;
+                    _snake[it].position = _snake[it - 1].position;
                 }
                 _snake.front().position.y -= SNAKE_BLOCK;
-
             }
             break;
         case MOVE_BACKWARD:
             if (_lastDirection != direction && _lastDirection != EventType::MOVE_FORWARD) {
                 for (; it > 0; --it) {
-                    _snake.at(it).position = _snake.at(it - 1).position;
+                    _snake[it].position = _snake[it - 1].position;
                 }
                 _snake.front().position.y += SNAKE_BLOCK;
             }
@@ -135,7 +190,7 @@ void acd::Nibbler::moveSnake(const EventType &direction)
         case MOVE_LEFT:
             if (_lastDirection != direction && _lastDirection != EventType::MOVE_RIGHT) {
                 for (; it > 0; --it) {
-                    _snake.at(it).position = _snake.at(it - 1).position;
+                    _snake[it].position = _snake[it - 1].position;
                 }
                 _snake.front().position.x -= SNAKE_BLOCK;
             }
@@ -143,7 +198,7 @@ void acd::Nibbler::moveSnake(const EventType &direction)
         case MOVE_RIGHT:
             if (_lastDirection != direction && _lastDirection != EventType::MOVE_LEFT) {
                 for (; it > 0; --it) {
-                    _snake.at(it).position = _snake.at(it - 1).position;
+                    _snake[it].position = _snake[it - 1].position;
                 }
                 _snake.front().position.x += SNAKE_BLOCK;
             }
@@ -151,8 +206,8 @@ void acd::Nibbler::moveSnake(const EventType &direction)
         default:
             break;
     }
-
 }
+
 void acd::Nibbler::moveShape(Shape &shape, const Vector2i &position)
 {
     shape.position = position;
@@ -160,12 +215,14 @@ void acd::Nibbler::moveShape(Shape &shape, const Vector2i &position)
 
 void acd::Nibbler::initFood()
 {
-    _food.position = generateFoodPos();
+    Vector2i pos = generateFoodPos();
+    _food.position.x = pos.x;
+    _food.position.y = pos.y;
 }
 
 acd::Vector2i acd::Nibbler::generateFoodPos()
 {
-    return {10 + rand() % _boundaries.x, 65 / 2 + rand() % _boundaries.y};
+    return {10 + (rand() % _boundaries.x), 65 / 2 + (rand() % _boundaries.y)};
 }
 
 void acd::Nibbler::initGameMap()
@@ -179,26 +236,98 @@ void acd::Nibbler::initGameMap()
             ShapeType::RECTANGLE
     };
 
-    _map.push_back(boundaries);
+    _gameShapes.push_back(boundaries);
+
+    initFood();
+    _gameShapes.push_back(_food);
 }
 
 void acd::Nibbler::pauseMenu()
 {
+    acd::Vector2i textPos(WINDOW_WIDTH / 2, WINDOW_HEIGHT / 2 - FONT_SIZE - 20);
+    acd::Vector2i instPos(WINDOW_WIDTH / 2, WINDOW_HEIGHT / 2);
+    acd::Text string{textPos,
+                        "Pause",
+                        acd::Color::WHITE(),
+                        FONT_SIZE - 20};
+    acd::Text inst{instPos,
+                   "Press space to resume game",
+                   acd::Color::WHITE(),
+                   FONT_SIZE - 20};
+
+    _menuText.clear();
+    _menuShapes.clear();
+    initText();
+    _menuText.push_back(string);
+    _menuText.push_back(inst);
+
     return;
+}
+
+const std::string acd::Nibbler::getScore()
+{
+    std::ostringstream stream;
+    std::string score(std::to_string(_score));
+    stream << std::setw(5) << std::setfill('0') << score;
+    return stream.str();
+}
+
+void acd::Nibbler::gameOverScreen()
+{
+    acd::Vector2i textPos(WINDOW_WIDTH / 2, WINDOW_HEIGHT / 2);
+    acd::Vector2i instPos(WINDOW_WIDTH / 2, WINDOW_HEIGHT / 2 + 40);
+    acd::Text string{textPos,
+                     "Game over",
+                     acd::Color::WHITE(),
+                     FONT_SIZE};
+    acd::Text inst{instPos,
+                   "Press R to restart game",
+                   acd::Color::WHITE(),
+                   FONT_SIZE - 20};
+    _menuText.clear();
+    _menuShapes.clear();
+    initText();
+    _menuText.push_back(string);
+    _menuText.push_back(inst);
+}
+
+void acd::Nibbler::handleCollision(const Shape &head)
+{
+    if (head.position.x < _food.position.x + _foodSize.x &&
+        head.position.x + head.size.x > _food.position.x &&
+        head.position.y < _food.position.y + _foodSize.y &&
+        head.size.y + head.position.y > _foodSize.y) {
+        generateFoodPos();
+    }
 }
 
 std::vector<acd::Shape> acd::Nibbler::getRenderShape() const
 {
-    std::vector<Shape> toRender(_map);
+    std::vector<Shape> toRender;
 
-    toRender.push_back(_food);
-    for (auto it : _snake) {
-        toRender.push_back(it);
+    if (_inGame) {
+        for (auto it: _gameShapes)
+            toRender.push_back(it);
+        for (auto it: _snake)
+            toRender.push_back(it);
+    }
+    if (_inMenu) {
+        for (auto it: _menuShapes)
+            toRender.push_back(it);
     }
     return toRender;
 }
 
 std::vector<acd::Text> acd::Nibbler::getRenderText() const
 {
-    return _gameInfo;
+    std::vector<Text> toRender;
+    if (_inGame) {
+        for (auto it : _gameText)
+            toRender.push_back(it);
+    }
+    if (_inMenu) {
+        for (auto it : _menuText)
+            toRender.push_back(it);
+    }
+    return toRender;
 }
