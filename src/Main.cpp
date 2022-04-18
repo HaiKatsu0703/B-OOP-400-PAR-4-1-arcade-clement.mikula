@@ -80,19 +80,7 @@ int main(int ac, char **av)
 
     try {
         initArcade(av[1], av[2]);
-    } catch (const acd::DynamicError &err){
-        std::cerr << err.what() << std::endl;
-        return ERROR;
-    } catch (const acd::GameError &err){
-        std::cerr << err.what() << std::endl;
-        return ERROR;
-    } catch (const acd::GraphicsError &err){
-        std::cerr << err.what() << std::endl;
-        return ERROR;
-    } catch (const acd::SystemError &err){
-        std::cerr << err.what() << std::endl;
-        return ERROR;
-    } catch (const std::exception &err) {
+    } catch (const std::exception &err){
         std::cerr << err.what() << std::endl;
         return ERROR;
     }

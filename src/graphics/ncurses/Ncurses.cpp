@@ -9,7 +9,11 @@
 
 acd::NCurses::NCurses()
 {
-    initscr();
+    _win = initscr();
+    if (nodelay(_win, true) != OK)
+    {
+        throw GraphicsError("nodelay activation failed see the ncurses CTor for more information\n")
+    }
 }
 
 acd::NCurses::~NCurses()
@@ -34,11 +38,11 @@ void acd::NCurses::initWindow()
         throw GraphicsError("This terminal doesn't support color.");
     start_color();
     initColorPairs();
-    //while (rows < GET_ROW(WINDOW_HEIGHT) || columns < GET_COL(WINDOW_WIDTH)) {
-    //    getmaxyx(stdscr, rows, columns);
-    //    mvprintw(rows / 2, (columns - msg.length()) / 2, msg.c_str());
+    // while (rows < GET_ROW(WINDOW_HEIGHT) || columns < GET_COL(WINDOW_WIDTH)) {
+    //     getmaxyx(stdscr, rows, columns);
+    //     mvprintw(rows / 2, (columns - msg.length()) / 2, msg.c_str());
     //
-    //}
+    // }
 }
 
 void acd::NCurses::initColorPairs()
@@ -53,7 +57,7 @@ void acd::NCurses::initColorPairs()
     init_pair(8, COLOR_CYAN, COLOR_BLACK);
 }
 
-void  acd::NCurses::displayWindow()
+void acd::NCurses::displayWindow()
 {
     refresh();
     getch();
@@ -77,15 +81,16 @@ bool acd::NCurses::isOpenWindow()
 bool acd::NCurses::pollEventWindow(EventType &event)
 {
     int ch = getch();
-    switch (ch) {
-        case KEY_ENTER: // touche pour quitter la fenêtre ( à changer )
-            _open = false;
-            event = EventType::CLOSE_WINDOW;
-            break;
+    switch (ch)
+    {
+    case KEY_ENTER: // touche pour quitter la fenêtre ( à changer )
+        _open = false;
+        event = EventType::CLOSE_WINDOW;
+        break;
 
-            // définir les autres touches de clavier et l'EventType associé
-        default:
-            break;
+        // définir les autres touches de clavier et l'EventType associé
+    default:
+        break;
     }
     return true;
 }
@@ -119,9 +124,12 @@ void acd::NCurses::drawShape(Shape &shape)
     h.front() = RECT_CHAR;
     h.back() = RECT_CHAR;
 
-    try {
+    try
+    {
         in.assign(charCount - 2, RECT_CHAR);
-    } catch (const std::length_error &err) {
+    }
+    catch (const std::length_error &err)
+    {
         printShapeExterior(w, h, shape, origin);
         return;
     }
@@ -158,4 +166,3 @@ void acd::NCurses::drawText(Text &text)
     mvprintw(text.position.y, text.position.x, text.string.c_str());
     attroff(getColorPair(text.color));
 }
-
