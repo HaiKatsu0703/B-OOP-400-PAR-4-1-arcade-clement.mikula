@@ -5,16 +5,15 @@
 ** SFMLWindow
 */
 
-#ifndef SFMLWINDOW_HPP_
-#define SFMLWINDOW_HPP_
+#pragma once
 
+#include <iostream>
 #include <SFML/Window.hpp>
 #include <SFML/Graphics.hpp>
-#include <SFML/System.hpp>
 
-#include "../../Module/IGraphicsModule.hpp"
+#include <SFML/System.hpp>
 #include "Arcade.hpp"
-#include <iostream>
+#include "IGraphicsModule.hpp"
 
 using SFMLWindow = acd::SFML_::SFMLWindow;
 
@@ -48,5 +47,3 @@ class acd::SFML_::SFMLWindow : public acd::IGraphicsModule
         sf::Event _event;
         bool _is_open;
 };
-
-#endif /* !SFMLWINDOW_HPP_ */

@@ -10,10 +10,10 @@
 
 NCursesMod::Module()
 {
-    std::cout << "Init NCurses Module" << std::endl;
+    std::cout << "Init NCurses module" << std::endl;
 }
 
 NCursesMod::~Module()
 {
-    std::cout << "Quit NCurses Module" << std::endl;
+    std::cout << "Quit NCurses module" << std::endl;
 }

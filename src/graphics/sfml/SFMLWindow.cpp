@@ -20,7 +20,7 @@ acd::SFML_::SFMLWindow::SFMLWindow()
 acd::SFML_::SFMLWindow::~SFMLWindow()
 {
     this->_window.close();
-    std::cout << "Bye SFML Window :c !" << std::endl;
+    std::cout << "Bye sfml Window :c !" << std::endl;
 }
 
 void acd::SFML_::SFMLWindow::closeWindow()

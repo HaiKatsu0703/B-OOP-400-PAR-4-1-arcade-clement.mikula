@@ -2,7 +2,7 @@
 ** EPITECH PROJECT, 2022
 ** Arcade
 ** File description:
-** Nibbler
+** nibbler
 */
 
 #pragma once
@@ -12,11 +12,11 @@
 #include <sstream>
 #include <iomanip>
 
-#include "../../../System/Color.hpp"
-#include "../../../System/Vector2.hpp"
-#include "../../../System/Rect.hpp"
-#include "../../../Module/IGameModule.hpp"
-#include "../../core/core.hpp"
+#include "Color.hpp"
+#include "Vector2.hpp"
+#include "Rect.hpp"
+#include "IGameModule.hpp"
+#include "core.hpp"
 
 #define SNAKE_BLOCK 15
 #define FONT_SIZE 50
@@ -24,9 +24,9 @@
 namespace acd
 {
     /**
-     * @class acd::Nibbler
+     * @class acd::nibbler
      *
-     * @brief This class handles the rules of the Nibbler
+     * @brief This class handles the rules of the nibbler
      * game.
      */
     class Nibbler : public IGameModule

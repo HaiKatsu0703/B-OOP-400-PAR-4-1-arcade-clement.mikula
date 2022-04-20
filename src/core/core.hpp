@@ -9,10 +9,10 @@
 
 #include <string>
 
-// System directory
-#include "../../System/Rect.hpp"
-#include "../../System/Vector2.hpp"
-#include "../../System/Color.hpp"
+// system directory
+#include "Rect.hpp"
+#include "Vector2.hpp"
+#include "Color.hpp"
 
 #define WINDOW_WIDTH 1000
 #define WINDOW_HEIGHT 1000

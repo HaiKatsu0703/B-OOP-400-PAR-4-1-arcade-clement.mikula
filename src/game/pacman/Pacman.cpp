@@ -2,7 +2,7 @@
 ** EPITECH PROJECT, 2022
 ** B-OOP-400-PAR-4-1-arcade-clement.mikula
 ** File description:
-** Pacman
+** pacman
 */
 
 #include <iostream>

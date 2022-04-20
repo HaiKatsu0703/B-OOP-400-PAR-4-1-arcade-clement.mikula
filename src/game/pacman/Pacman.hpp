@@ -2,7 +2,7 @@
 ** EPITECH PROJECT, 2022
 ** B-OOP-400-PAR-4-1-arcade-clement.mikula
 ** File description:
-** Pacman
+** pacman
 */
 
 #pragma once
@@ -10,18 +10,18 @@
 #include <string>
 #include <vector>
 
-#include "../../../System/Color.hpp"
-#include "../../../System/Vector2.hpp"
-#include "../../../System/Rect.hpp"
-#include "../../core/core.hpp"
-#include "../../../Module/IGameModule.hpp"
+#include "Color.hpp"
+#include "Vector2.hpp"
+#include "Rect.hpp"
+#include "core.hpp"
+#include "IGameModule.hpp"
 
 namespace acd
 {
     /**
-     * @class acd::Pacman
+     * @class acd::pacman
      *
-     * @brief This class handles the rules of the Pacman
+     * @brief This class handles the rules of the pacman
      * game.
      */
     class Pacman : public IGameModule

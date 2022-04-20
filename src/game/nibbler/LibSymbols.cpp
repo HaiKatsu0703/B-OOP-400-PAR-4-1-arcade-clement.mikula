@@ -2,7 +2,7 @@
 ** EPITECH PROJECT, 2022
 ** Arcade
 ** File description:
-** Nibbler lib symbols
+** nibbler lib symbols
 */
 
 

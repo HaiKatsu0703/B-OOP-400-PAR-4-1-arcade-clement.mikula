@@ -25,19 +25,18 @@ target_link_libraries(
             sfml-system
 )
 
-target_include_directories(
-        sfml PRIVATE
-            ../../../error_handling
-            ../../../src/core
-            ../../../src/dynamic_load
-            ../../../include
-            ../interfaces
-)
-target_link_libraries(
-        sfml
-            sfml-graphics
-            sfml-window
-            sfml-system
-)
+target_include_directories(sfml PRIVATE
+        ../interfaces
+        ../../../error_handling
+        ../../../include
+        ../../../module
+        ../../../src/core
+        ../../../src/dynamic_load
+        ../../../system)
+
+target_link_libraries(sfml
+        sfml-graphics
+        sfml-window
+        sfml-system)
 
 set_target_properties(sfml PROPERTIES PREFIX "arcade_")
