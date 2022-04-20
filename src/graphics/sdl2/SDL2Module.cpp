@@ -12,7 +12,7 @@ SDL2Mod::SDL2Module()
 {
     if (SDL_Init(SDL_INIT_EVERYTHING) < 0)
         throw GraphicsError(SDL_GetError());
-    std::cout << "Init SDL2 Module" << std::endl;
+    std::cout << "Init sdl2 module" << std::endl;
 
     if (TTF_Init() < 0)
         throw GraphicsError(SDL_GetError());
@@ -128,7 +128,7 @@ bool SDL2Mod::pollEventWindow(EventType &event)
 void SDL2Mod::drawShape(Shape &shape)
 {
     if (_renderer == nullptr)
-        throw std::logic_error("SDL2 Renderer not initialized.");
+        throw std::logic_error("sdl2 Renderer not initialized.");
 
     if (shape.type == ShapeType::RECTANGLE) {
         drawRectangle(shape);
@@ -168,25 +168,25 @@ void SDL2Mod::drawText(Text &text)
     TTF_Font *font = TTF_OpenFont(FONT_PATH, text.character_size);
 
     if (font == nullptr)
-        throw GraphicsError("SDL2: Failed to open the specified font.");
+        throw GraphicsError("sdl2: Failed to open the specified font.");
 
     SDL_Surface *newText = TTF_RenderText_Blended(font,
                                                 text.string.c_str(),
                                                 convertColor(text.color));
 
     if (newText == nullptr)
-        throw GraphicsError("SDL2: Failed to create a text Surface.");
+        throw GraphicsError("sdl2: Failed to create a text Surface.");
     SDL_Texture *newTexture = SDL_CreateTextureFromSurface(_renderer,
                                                            newText);
 
     if (newTexture == nullptr)
-        throw GraphicsError("SDL2: Failed to create a text Texture.");
+        throw GraphicsError("sdl2: Failed to create a text Texture.");
 
     SDL_Rect position{text.position.x,
                       text.position.y};
 
     if (SDL_QueryTexture(newTexture, nullptr, nullptr, &position.w, &position.h) < 0)
-        throw GraphicsError("SDL2: Failed to query the attributes of a texture");
+        throw GraphicsError("sdl2: Failed to query the attributes of a texture");
     _allTextures.push_back(newTexture);
 
     position.x = text.position.x - position.w / 2;

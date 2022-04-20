@@ -7,7 +7,7 @@
 
 #include <iostream>
 #include <chrono>
-#include "core/game_loop.hpp"
+#include "game_loop.hpp"
 
 void drawShapes(acd::IGraphicsModule *graphics, std::vector<acd::Shape> &shapes)
 {
