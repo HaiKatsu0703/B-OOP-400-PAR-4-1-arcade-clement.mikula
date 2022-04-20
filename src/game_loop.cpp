@@ -41,17 +41,17 @@ void game_loop(acd::IGraphicsModule *graphics, acd::IGameModule *game)
         if (timeout > 100) {
             game->update(acd::EventType::NONE);
         }
-        graphics->pollEventWindow(event);
         game->update(event);
+        game->update();
         textMap = game->getRenderText();
         shapeMap = game->getRenderShape();
         graphics->clearWindow();
         drawShapes(graphics, shapeMap);
         drawTextLayer(graphics, textMap);
         graphics->displayWindow();
+        graphics->pollEventWindow(event);
         if (event == acd::EventType::CLOSE_WINDOW) {
             graphics->closeWindow();
         }
-        game->update();
     }
 }
