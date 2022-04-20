@@ -12,11 +12,9 @@ SDL2Mod::SDL2Module()
 {
     if (SDL_Init(SDL_INIT_EVERYTHING) < 0)
         throw GraphicsError(SDL_GetError());
-    std::cout << "Init sdl2 module" << std::endl;
 
     if (TTF_Init() < 0)
         throw GraphicsError(SDL_GetError());
-    std::cout << "Init SDL2_ttf module" << std::endl;
 }
 
 SDL2Mod::SDL2Module::~SDL2Module()
