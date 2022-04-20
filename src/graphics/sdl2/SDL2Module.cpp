@@ -49,7 +49,6 @@ void SDL2Mod::initWindow()
     }
 
     SDL_SetWindowTitle(_window, WINDOW_TITLE);
-    std::cout << "SDL2Window correctly initialized" << std::endl;
 
     initRenderer();
     SDL_SetRenderDrawBlendMode(_renderer, SDL_BLENDMODE_BLEND);
@@ -163,6 +162,9 @@ void SDL2Mod::drawCircle(const Shape &shape)
 
 void SDL2Mod::drawText(Text &text)
 {
+    if (text.string.empty())
+        return;
+
     TTF_Font *font = TTF_OpenFont(FONT_PATH, text.character_size);
 
     if (font == nullptr)
