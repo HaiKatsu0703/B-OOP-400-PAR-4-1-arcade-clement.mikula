@@ -10,13 +10,12 @@
 #include <string>
 
 #include "DynamicLoader.hpp"
-#include "DynamicError.hpp"
 
-acd::DynamicLoader::DynamicLoader(std::string const &file, int flags) :
-        handle(dlopen(file.c_str(), flags))
+acd::DynamicLoader::DynamicLoader(std::string const &file) :
+        handle(dlopen(file.c_str(), RTLD_LAZY | RTLD_LOCAL))
         {
     std::cout << "Opening library" << std::endl;
-    if (handle == NULL)
+    if (handle == nullptr)
         throw acd::DynamicError(dlerror());
 }
 

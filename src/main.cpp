@@ -11,7 +11,7 @@
 #include "CommandLineError.hpp"
 #include "GraphicsError.hpp"
 #include "DynamicError.hpp"
-#include "DynamicLoader.hpp"
+#include "dynamic_load/DynamicLoader.hpp"
 #include "GameError.hpp"
 #include "SystemError.hpp"
 #include "IGameModule.hpp"
@@ -39,12 +39,12 @@ void usage()
 
 void initArcade(const std::string &graphicLib, const std::string &gameLib)
 {
-    acd::DynamicLoader dl(graphicLib, RTLD_LAZY | RTLD_LOCAL);
-    acd::DynamicLoader gl(gameLib, RTLD_LAZY | RTLD_LOCAL);
+    acd::DynamicLoader dl(graphicLib);
+    acd::DynamicLoader gl(gameLib);
     acd::IGraphicsModule *(*initModule)();
     acd::IGameModule *(*initGame)();
 
-    srand(time(0));
+    srand(time(nullptr));
 
     initModule = dl.load_sym<acd::IGraphicsModule *(*)()>("newGraphicsModule");
     acd::IGraphicsModule * graphics = initModule();
