@@ -2,7 +2,7 @@
 ** EPITECH PROJECT, 2022
 ** Arcade
 ** File description:
-** Nibbler.cpp
+** nibbler.cpp
 */
 
 #include <iostream>
@@ -87,7 +87,7 @@ void acd::Nibbler::initText()
 {
     acd::Vector2i gameTitlePos(WINDOW_WIDTH / 2, 0);
     acd::Text gameTitle{gameTitlePos,
-                        "Nibbler",
+                        "nibbler",
                         acd::Color::WHITE(),
                         FONT_SIZE};
 

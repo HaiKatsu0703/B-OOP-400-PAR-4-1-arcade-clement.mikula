@@ -20,7 +20,7 @@ namespace acd
      *
      * @param T
      *
-     * @ingroup System
+     * @ingroup system
      */
     template <typename T>
     class Vector2

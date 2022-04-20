@@ -12,9 +12,9 @@ namespace acd
     /**
      * @class acd::Time
      *
-     * @brief Time class is used to get the System time value
+     * @brief Time class is used to get the system time value
      *
-     * @ingroup System
+     * @ingroup system
      */
     class Time
     {

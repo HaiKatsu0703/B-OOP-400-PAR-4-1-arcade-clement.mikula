@@ -16,12 +16,12 @@ target_link_libraries(
         ncurses
 )
 
-target_include_directories(
-        curses PRIVATE
-            ../../../error_handling
-            ../../core
-            ../../../include
-            ../../../Module
+target_include_directories(curses PRIVATE
+        ../../core
+        ../../../error_handling
+        ../../../include
+        ../../../module
+        ../../../system
 )
 
 set_target_properties(curses PROPERTIES PREFIX "arcade_n")
