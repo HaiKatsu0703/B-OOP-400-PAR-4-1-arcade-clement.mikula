@@ -11,6 +11,7 @@
 #include <vector>
 #include <sstream>
 #include <iomanip>
+#include <map>
 
 #include "Color.hpp"
 #include "Vector2.hpp"
@@ -18,8 +19,10 @@
 #include "IGameModule.hpp"
 #include "core.hpp"
 
-#define SNAKE_BLOCK 15
+#define BLOCK 15
 #define FONT_SIZE 50
+#define SCORE_TEXT  _gameText[1].string
+
 
 namespace acd
 {
@@ -54,17 +57,18 @@ namespace acd
 
         void handleCollision(const Shape &head);
 
-        void startMenu();
+        void titleScreen();
         void pauseMenu();
         void gameOverScreen();
-        void initText();
+        void initMenuText();
+        void initGameText();
         void initGameMap();
-        const std::string getScore();
+        void updateScore();
 
     private:
         std::vector<Shape> _snake;
-        Vector2i _snakeSize{SNAKE_BLOCK, SNAKE_BLOCK};
-        Vector2i _foodSize{10, 10};
+        Vector2i _snakeSize{BLOCK, BLOCK};
+        Vector2i _foodSize{BLOCK, BLOCK};
         Shape _food {
                 {0, 0},
                 _foodSize,
@@ -86,15 +90,17 @@ namespace acd
         Vector2i _boundaries{WINDOW_WIDTH - 20, WINDOW_HEIGHT - 65};
 
         std::vector<Shape> _gameShapes;
-        std::vector<Text> _menuText;
         std::vector<Shape> _menuShapes;
+        std::vector<Text> _menuText;
         std::vector<Text> _gameText;
+
         EventType _lastDirection;
+
+        size_t _score = 0;
 
         bool _inMenu = true;
         bool _inGame = false;
         bool _gameOver = false;
 
-        size_t _score = 0;
     }; // class GraphicsModule
 } // namespace acd
