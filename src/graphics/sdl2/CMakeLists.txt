@@ -3,13 +3,15 @@ cmake_minimum_required(VERSION 3.17)
 project(arcade)
 
 set(CMAKE_CXX_STANDARD 20)
-set(CMAKE_LIBRARY_OUTPUT_DIRECTORY ${PROJECT_SOURCE_DIR}/../../../lib)
-
-add_library(sdl2 SHARED
+set(PROJECT_ROOT ${PROJECT_SOURCE_DIR}/../../../)
+set(CMAKE_LIBRARY_OUTPUT_DIRECTORY ${PROJECT_ROOT}/lib)
+set(SOURCE_FILES
         SDL2Module.cpp
         SDL2Module.hpp
-        LibSymbols.cpp
-)
+        LibSymbols.cpp)
+
+add_library(sdl2 SHARED ${SOURCE_FILES})
+
 
 target_link_libraries(
         sdl2
