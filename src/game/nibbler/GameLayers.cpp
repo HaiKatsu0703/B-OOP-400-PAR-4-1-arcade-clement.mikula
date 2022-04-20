@@ -29,6 +29,7 @@ void acd::Nibbler::initGameMap()
             {10, 55},
             _boundaries,
             {10, 55, _boundaries},
+            "",
             Color::BLACK(),
             Color::WHITE(),
             ShapeType::RECTANGLE
