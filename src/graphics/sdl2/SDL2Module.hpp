@@ -15,6 +15,7 @@
 #include <SDL2/SDL_ttf.h>
 #include <SDL2/SDL_render.h>
 #include <SDL2/SDL2_gfxPrimitives.h>
+#include <SDL2/SDL_image.h>
 
 #include "Arcade.hpp"
 #include "IGraphicsModule.hpp"
@@ -36,6 +37,8 @@ public:
     bool isOpenWindow() override;
     bool pollEventWindow(EventType &event) override;
     void drawShape(Shape &shape) override;
+    void rectFromFile(const Vector2i &position,
+                      const IntRect &section, const std::string &path);
     void drawText(Text &text) override;
 
     void initRenderer();

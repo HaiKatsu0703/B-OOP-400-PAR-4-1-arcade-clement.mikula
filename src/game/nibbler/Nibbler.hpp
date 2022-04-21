@@ -73,6 +73,7 @@ namespace acd
                 {0, 0},
                 _foodSize,
                 {10, 10, _foodSize},
+                "",
                 Color::DARK_RED(),
                 Color::RED(),
                 ShapeType::RECTANGLE
@@ -82,12 +83,13 @@ namespace acd
                 acd::Vector2i(0, 0),
                 _snakeSize,
                 acd::IntRect(0, 0, _snakeSize),
+                "",
                 Color::DARK_GREEN(),
                 Color::DARK_GREEN(),
                 acd::ShapeType::RECTANGLE
         };
 
-        Vector2i _boundaries{WINDOW_WIDTH - 20, WINDOW_HEIGHT - 65};
+        Vector2i _boundaries{900, 900};
 
         std::vector<Shape> _gameShapes;
         std::vector<Shape> _menuShapes;
