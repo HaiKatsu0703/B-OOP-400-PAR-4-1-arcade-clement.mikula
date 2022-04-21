@@ -53,12 +53,17 @@ namespace acd
     /**
      * @brief Shape structure
      *
-     * This structure is used by the game
+     * This structure is used by the game.
+     * The IntRect defines the section to use from an image source file.
+     * The image path must be defined in the variable source_image.
+     * If it is an empty string, a basic shape will be created with the fill
+     * color and the outline color given below.
      */
     struct Shape {
         acd::Vector2i   position;
         acd::Vector2i   size;
         acd::IntRect    rect;
+        std::string     source_image;
         acd::Color      fill_color;
         acd::Color      outline_color;
         ShapeType       type;

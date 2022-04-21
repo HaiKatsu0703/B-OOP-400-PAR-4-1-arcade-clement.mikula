@@ -9,7 +9,7 @@ add_library(sdl2 SHARED
         SDL2Module.cpp
         SDL2Module.hpp
         LibSymbols.cpp
-)
+        DrawShapes.cpp)
 
 target_link_libraries(
         sdl2
