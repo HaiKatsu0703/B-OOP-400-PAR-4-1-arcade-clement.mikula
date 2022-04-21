@@ -2,17 +2,17 @@
 ** EPITECH PROJECT, 2022
 ** Arcade
 ** File description:
-** Ncurses Module
+** Ncurses module
 */
 
 #pragma once
 
 #include <ncurses.h>
 #include <map>
-#include "../../../include/Arcade.hpp"
-#include "../../../Module/IGraphicsModule.hpp"
-#include "../../../System/Color.hpp"
-#include "../../../error_handling/GraphicsError.hpp"
+#include "Arcade.hpp"
+#include "IGraphicsModule.hpp"
+#include "Color.hpp"
+#include "GraphicsError.hpp"
 
 #define RECT_CHAR       '+'
 #define RECT_NO_FILL    ' '

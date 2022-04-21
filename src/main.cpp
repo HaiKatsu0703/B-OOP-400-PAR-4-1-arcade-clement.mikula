@@ -7,16 +7,16 @@
 
 #include <cstring>
 
-#include "../include/Arcade.hpp"
-#include "../error_handling/CommandLineError.hpp"
-#include "../error_handling/GraphicsError.hpp"
-#include "../error_handling/DynamicError.hpp"
-#include "../dynamic_load/DynamicLoader.hpp"
-#include "../error_handling/GameError.hpp"
-#include "../error_handling/SystemError.hpp"
-#include "../Module/IGameModule.hpp"
-#include "../Module/IGraphicsModule.hpp"
-#include "core/game_loop.hpp"
+#include "Arcade.hpp"
+#include "CommandLineError.hpp"
+#include "GraphicsError.hpp"
+#include "DynamicError.hpp"
+#include "dynamic_load/DynamicLoader.hpp"
+#include "GameError.hpp"
+#include "SystemError.hpp"
+#include "IGameModule.hpp"
+#include "IGraphicsModule.hpp"
+#include "game_loop.hpp"
 
 void errorHandling(int ac)
 {
@@ -39,12 +39,12 @@ void usage()
 
 void initArcade(const std::string &graphicLib, const std::string &gameLib)
 {
-    acd::DynamicLoader dl(graphicLib, RTLD_LAZY | RTLD_LOCAL);
-    acd::DynamicLoader gl(gameLib, RTLD_LAZY | RTLD_LOCAL);
+    acd::DynamicLoader dl(graphicLib);
+    acd::DynamicLoader gl(gameLib);
     acd::IGraphicsModule *(*initModule)();
     acd::IGameModule *(*initGame)();
 
-    srand(time(0));
+    srand(time(nullptr));
 
     initModule = dl.load_sym<acd::IGraphicsModule *(*)()>("newGraphicsModule");
     acd::IGraphicsModule * graphics = initModule();

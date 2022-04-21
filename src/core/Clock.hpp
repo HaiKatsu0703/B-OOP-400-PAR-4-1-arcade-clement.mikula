@@ -17,7 +17,7 @@ namespace acd
      *
      * @brief Clock is used to measure elapsed time
      *
-     * @ingroup System
+     * @ingroup system
      */
     class Clock
     {

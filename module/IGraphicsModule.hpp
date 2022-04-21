@@ -9,19 +9,19 @@
 
 #include <string>
 
-#include "../System/Vector2.hpp"
-#include "../System/Rect.hpp"
-#include "../src/core/core.hpp"
+#include "Vector2.hpp"
+#include "Rect.hpp"
+#include "core.hpp"
 
 namespace acd
 {
     /**
      * @class acd::IGraphicsModule
      *
-     * @brief This class handles the use of a graphic Module within
+     * @brief This class handles the use of a graphic module within
      * the core of the Arcade Machine.
      *
-     * @ingroup Module
+     * @ingroup module
      */
     class IGraphicsModule
     {
@@ -77,12 +77,12 @@ namespace acd
                 virtual void clearWindow() = 0;
 
                 /**
-                 * @brief Display the graphics Module in the window initialised
+                 * @brief Display the graphics module in the window initialised
                  */
                 virtual void displayWindow() = 0;
 
                 /**
-                 * @brief Initialize the graphic Module with the window
+                 * @brief Initialize the graphic module with the window
                  */
                 virtual void initWindow() = 0;
 

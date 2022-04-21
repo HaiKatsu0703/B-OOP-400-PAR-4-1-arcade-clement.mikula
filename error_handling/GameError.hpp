@@ -14,7 +14,7 @@
 /**
  * @class acd::GameError
  *
- * @brief Detect errors related to the use of a game Module.
+ * @brief Detect errors related to the use of a game module.
  */
 class acd::GameError : public std::exception
 {

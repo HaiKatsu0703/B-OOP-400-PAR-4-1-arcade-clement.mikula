@@ -17,8 +17,8 @@ target_include_directories(
         ../../../error_handling
         ../../../src/core
         ../../../include
-        ../../../System
-        ../../../Module
+        ../../../system
+        ../../../module
             ../interfaces
 )
 

@@ -8,7 +8,6 @@ lib/*.so
 arcade
 CMakeCache.txt
 cmake_install.cmake
-pacman
 src/*.o
 EDIT.txt
 QUESTIONS.txt

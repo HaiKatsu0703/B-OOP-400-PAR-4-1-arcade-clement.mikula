@@ -10,19 +10,19 @@
 #include <string>
 #include <vector>
 
-#include "../System/Vector2.hpp"
-#include "../System/Rect.hpp"
-#include "../src/core/core.hpp"
+#include "Vector2.hpp"
+#include "Rect.hpp"
+#include "core.hpp"
 
 namespace acd
 {
     /**
      * @class acd::IGameModule
      *
-     * @brief This class handles the use of a graphic Module within
+     * @brief This class handles the use of a graphic module within
      * the core of the Arcade Machine.
      *
-     * @ingroup Module
+     * @ingroup module
      */
     class IGameModule
     {

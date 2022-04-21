@@ -12,11 +12,11 @@
 #include "core.hpp"
 #include "GameError.hpp"
 #include "SystemError.hpp"
-#include "../../Module/IGameModule.hpp"
-#include "../../Module/IGraphicsModule.hpp"
-#include "../../System/Rect.hpp"
-#include "../../System/Color.hpp"
-#include "../../System/Vector2.hpp"
+#include "IGameModule.hpp"
+#include "IGraphicsModule.hpp"
+#include "Rect.hpp"
+#include "Color.hpp"
+#include "Vector2.hpp"
 
 using clock_ = std::chrono::steady_clock;
 void game_loop(acd::IGraphicsModule *graphics, acd::IGameModule *game);

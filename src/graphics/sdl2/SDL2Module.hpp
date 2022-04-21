@@ -16,9 +16,9 @@
 #include <SDL2/SDL_render.h>
 #include <SDL2/SDL2_gfxPrimitives.h>
 
-#include "../../../include/Arcade.hpp"
-#include "../../../Module/IGraphicsModule.hpp"
-#include "../../../error_handling/GraphicsError.hpp"
+#include "Arcade.hpp"
+#include "IGraphicsModule.hpp"
+#include "GraphicsError.hpp"
 
 using SDL2Mod = acd::SDL_2::SDL2Module;
 

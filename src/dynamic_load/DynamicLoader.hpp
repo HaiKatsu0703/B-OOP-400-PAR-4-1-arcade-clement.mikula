@@ -23,10 +23,10 @@ class acd::DynamicLoader {
     public:
     /**
      *
-     * @param file shared object containing the symbols of a Module
+     * @param file shared object containing the symbols of a module
      * @param flags
      */
-        DynamicLoader(std::string const &file, int flags);
+        DynamicLoader(std::string const &file);
 
         /**
          * @brief frees memory associated with the dynamic loader

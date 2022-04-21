@@ -2,7 +2,7 @@
 ** EPITECH PROJECT, 2022
 ** Arcade
 ** File description:
-** Ncurses Module
+** Ncurses module
 */
 
 #include "Ncurses.hpp"

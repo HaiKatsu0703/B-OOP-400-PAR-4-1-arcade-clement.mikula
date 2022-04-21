@@ -7,21 +7,18 @@
 
 #include <iostream>
 #include <chrono>
-#include "core/game_loop.hpp"
+#include "game_loop.hpp"
 
 void drawShapes(acd::IGraphicsModule *graphics, std::vector<acd::Shape> &shapes)
 {
-    for (auto &it : shapes) {
+    for (auto &it : shapes)
         graphics->drawShape(it);
-    }
 }
 
 void drawTextLayer(acd::IGraphicsModule *graphics, std::vector<acd::Text> &text)
 {
     for (auto &it : text)
-    {
         graphics->drawText(it);
-    }
 }
 
 void game_loop(acd::IGraphicsModule *graphics, acd::IGameModule *game)
@@ -41,17 +38,17 @@ void game_loop(acd::IGraphicsModule *graphics, acd::IGameModule *game)
         if (timeout > 100) {
             game->update(acd::EventType::NONE);
         }
-        graphics->pollEventWindow(event);
         game->update(event);
+        game->update();
         textMap = game->getRenderText();
         shapeMap = game->getRenderShape();
         graphics->clearWindow();
         drawShapes(graphics, shapeMap);
         drawTextLayer(graphics, textMap);
         graphics->displayWindow();
+        graphics->pollEventWindow(event);
         if (event == acd::EventType::CLOSE_WINDOW) {
             graphics->closeWindow();
         }
-        game->update();
     }
 }
