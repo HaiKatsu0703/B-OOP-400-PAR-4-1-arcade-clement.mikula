@@ -26,7 +26,9 @@ public:
      */
     GraphicsError(std::string const &message): _message(message) {}
 
-    const char *what() const noexcept
+    virtual ~GraphicsError() = default;
+
+    virtual const char *what() const noexcept
     { return _message.c_str(); }
 
 private:

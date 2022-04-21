@@ -19,17 +19,18 @@ void acd::Nibbler::initGameText()
     acd::Text scoreText{scorePos, "00000",
                          acd::Color::MAGENTA(), FONT_SIZE - 10};
 
-        _gameText.push_back(gameTitle);
-        _gameText.push_back(scoreText);
+    _gameText.push_back(gameTitle);
+    _gameText.push_back(scoreText);
 }
 
 void acd::Nibbler::initGameMap()
 {
     Shape boundaries {
-            {10, 55},
+            {50, 55},
             _boundaries,
-            {10, 55, _boundaries},
-            "",
+            {_boundaries.x, _boundaries.y, {0, 0}},
+            "assets/nibbler/gri"
+            ".png",
             Color::BLACK(),
             Color::WHITE(),
             ShapeType::RECTANGLE

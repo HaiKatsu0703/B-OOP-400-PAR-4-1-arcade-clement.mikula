@@ -32,6 +32,7 @@ void acd::Nibbler::initMenuText()
 
 void acd::Nibbler::titleScreen()
 {
+
     _menuText[1].string = "";
     _menuText[2].string = "Press enter key";
 }
