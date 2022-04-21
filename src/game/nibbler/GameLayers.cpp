@@ -29,8 +29,7 @@ void acd::Nibbler::initGameMap()
             {50, 55},
             _boundaries,
             {_boundaries.x, _boundaries.y, {0, 0}},
-            "assets/nibbler/gri"
-            ".png",
+            "",
             Color::BLACK(),
             Color::WHITE(),
             ShapeType::RECTANGLE
